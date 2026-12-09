@@ -1,0 +1,8 @@
+/.git/
+/.claude/
+/.gitignore
+/partials/
+/tools/
+/README.md
+/_redirects
+.DS_Store
