@@ -1,0 +1,39 @@
+# Publish the site to GitHub Pages on every push to the production branch.
+# tools/dist.py builds the pages into dist/; only that folder goes online.
+name: Publish site
+
+on:
+  push:
+    branches: [site-rebuild]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one publish at a time; a newer push waits instead of cancelling a running publish
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the site into dist/
+        run: python3 tools/dist.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

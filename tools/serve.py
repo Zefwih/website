@@ -3,7 +3,10 @@
 Like `python3 -m http.server`, but it tells the browser to check for a fresh copy on every
 request, so an edited page never shows up stale from the browser cache.
 
-    python3 tools/serve.py [port]
+    python3 tools/serve.py [port] [folder]
+
+The folder defaults to the project itself; `python3 tools/serve.py 8788 dist` serves the
+published build from tools/dist.py.
 """
 import sys
 from functools import partial
@@ -21,7 +24,8 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8787
-    handler = partial(NoCacheHandler, directory=str(ROOT))
+    folder = ROOT / sys.argv[2] if len(sys.argv) > 2 else ROOT
+    handler = partial(NoCacheHandler, directory=str(folder))
     with ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
-        print(f"Serving {ROOT} at http://localhost:{port}/")
+        print(f"Serving {folder} at http://localhost:{port}/")
         httpd.serve_forever()

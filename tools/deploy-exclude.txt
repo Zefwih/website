@@ -1,6 +1,8 @@
 /.git/
+/.github/
 /.claude/
 /.gitignore
+/dist/
 /partials/
 /tools/
 /README.md

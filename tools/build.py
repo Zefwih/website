@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PARTIALS = ROOT / "partials"
 SITE_URL = "https://zefwih.com"
 DEFAULT_OG = "/assets/img/og-image.jpg"
-SKIP_DIRS = {"partials", "tools", ".git", "node_modules"}
+SKIP_DIRS = {"partials", "tools", "dist", ".git", ".github", "node_modules"}
 
 
 def page_path(file: Path) -> str:

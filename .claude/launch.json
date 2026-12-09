@@ -4,8 +4,21 @@
     {
       "name": "zefwih-site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["tools/serve.py", "8787"],
+      "runtimeArgs": [
+        "tools/serve.py",
+        "8787"
+      ],
       "port": 8787
+    },
+    {
+      "name": "zefwih-dist",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tools/serve.py",
+        "8788",
+        "dist"
+      ],
+      "port": 8788
     }
   ]
 }
