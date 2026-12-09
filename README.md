@@ -123,4 +123,4 @@ A hidden honeypot field (`website`) filters simple bots.
 - No analytics, cookies or trackers are included.
 - YouTube videos are click-to-load facades (local thumbnail → `youtube-nocookie.com` embed only after a click).
 - Steam and Google Forms iframes were replaced with plain links.
-- **To review:** the privacy policy text is carried over unchanged from the old site. It still describes Google Analytics and a newsletter, which this site no longer uses, and it should be updated. The legal notice still cites § 5 TMG, which has been replaced by § 5 DDG, and links the EU ODR platform, which was discontinued in July 2025.
+- **Legal pages:** the privacy policy describes the site as published on GitHub Pages: no cookies or analytics, YouTube only after a click, accessibility settings in the browser's local storage. Before launch, resolve the `TODO(owner)` comments in `privacy-policy/` and `legal-notice/` (email host and processing agreement, the GbR's official name, a possible eGbR register entry). Update the policy whenever hosting or embedded services change.
