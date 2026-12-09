@@ -1,0 +1,20 @@
+# Old WordPress URLs -> new structure (Netlify / Cloudflare Pages format)
+/the-social-engineer                     /projects/the-social-engineer/      301
+/the-social-engineer/                    /projects/the-social-engineer/      301
+/neon-music-drums                        /projects/neon-music-drums/         301
+/neon-music-drums/                       /projects/neon-music-drums/         301
+/fainance-democratized                   /projects/fainance-democratized/    301
+/fainance-democratized/                  /projects/fainance-democratized/    301
+/empathy-workshop                        /workshops/empathy/                 301
+/empathy-workshop/                       /workshops/empathy/                 301
+/inclusive-design-workshop               /workshops/inclusive-design/        301
+/inclusive-design-workshop/              /workshops/inclusive-design/        301
+/ai-workshop-for-companies               /workshops/ai-for-companies/        301
+/ai-workshop-for-companies/              /workshops/ai-for-companies/        301
+/gamification-workshop                   /workshops/gamification/            301
+/gamification-workshop/                  /workshops/gamification/            301
+/social-engineering-awareness-training   /workshops/social-engineering/      301
+/social-engineering-awareness-training/  /workshops/social-engineering/      301
+/wp-admin/*                              /                                   301
+/wp-content/*                            /                                   301
+/feed/*                                  /                                   301

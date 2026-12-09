@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<title>The Social Engineer – Immersive VR Game for Social Engineering Awareness | Zefwih</title>
+<meta name="description" content="The Social Engineer is an immersive, non-violent VR agent game that raises social engineering awareness. Award-winning, published at CHI PLAY 2020, and available on Steam.">
+<meta name="x-og-image" content="/assets/og/tse-artwork-1.jpg">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16181c">
+<script>try{var A=JSON.parse(localStorage.getItem("zefwih-a11y")||"{}"),D=document.documentElement;for(var K in A){var V=A[K];if(V===true)D.classList.add("a11y-"+K);else if(typeof V==="number"&&V!==1){D.classList.add("a11y-"+K);D.style.setProperty("--a11y-"+K,V)}}}catch(e){}</script>
+<link rel="canonical" href="https://zefwih.com/projects/the-social-engineer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zefwih">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Social Engineer – Immersive VR Game for Social Engineering Awareness | Zefwih">
+<meta property="og:description" content="The Social Engineer is an immersive, non-violent VR agent game that raises social engineering awareness. Award-winning, published at CHI PLAY 2020, and available on Steam.">
+<meta property="og:url" content="https://zefwih.com/projects/the-social-engineer/">
+<meta property="og:image" content="https://zefwih.com/assets/og/tse-artwork-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Social Engineer – Immersive VR Game for Social Engineering Awareness | Zefwih">
+<meta name="twitter:description" content="The Social Engineer is an immersive, non-violent VR agent game that raises social engineering awareness. Award-winning, published at CHI PLAY 2020, and available on Steam.">
+<meta name="twitter:image" content="https://zefwih.com/assets/og/tse-artwork-1.jpg">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/icons/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=28ff7bc700">
+<script src="/assets/js/site.js?v=dcdd29263e" defer></script>
+<!-- /@head -->
+</head>
+<body class="theme-games">
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="nav-logo" href="/" aria-label="Zefwih – Home">
+      <img class="logo-on-dark" src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216">
+      <img class="logo-on-light" src="/assets/img/logo-dark.webp" alt="" aria-hidden="true" width="640" height="216" decoding="async">
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="nav-menu" role="list">
+        <li class="nav-item"><a class="nav-link" href="/services/" data-nav="/services/">Services</a></li>
+        <li class="nav-item" data-dropdown>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-workshops" data-nav="/workshops/">
+            Workshops <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-down"/></svg>
+          </button>
+          <div class="dropdown" id="dd-workshops">
+            <a class="dd-link" href="/workshops/empathy/">
+              <img class="dd-thumb" src="/assets/img/team-discussing-2.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">Empathy Workshop</span><span class="dd-desc">Talks and immersive simulations that make other perspectives tangible.</span></span>
+            </a>
+            <a class="dd-link" href="/workshops/inclusive-design/">
+              <img class="dd-thumb" src="/assets/img/insure-project.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">Inclusive Design Workshop</span><span class="dd-desc">Learn to build digital products everyone can use.</span></span>
+            </a>
+            <a class="dd-link" href="/workshops/ai-for-companies/">
+              <img class="dd-thumb" src="/assets/img/ai-abstract.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">AI Workshop for Companies</span><span class="dd-desc">Bring AI into your workflows, responsibly.</span></span>
+            </a>
+            <a class="dd-link" href="/workshops/gamification/">
+              <img class="dd-thumb" src="/assets/img/gamification-workshop.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">Gamification Workshop</span><span class="dd-desc">Game mechanics that make learning and content engaging.</span></span>
+            </a>
+            <a class="dd-link" href="/workshops/social-engineering/">
+              <img class="dd-thumb" src="/assets/img/social-engineering-workshop.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">Social Engineering Training</span><span class="dd-desc">Prepare your team for phishing, manipulation, and human-targeted attacks.</span></span>
+            </a>
+            <a class="dd-link" href="/workshops/#custom">
+              <span class="dd-thumb dd-thumb--rings" aria-hidden="true"></span>
+              <span class="dd-text"><span class="dd-title">Custom Workshop</span><span class="dd-desc">A session built around your topic and goals.</span></span>
+            </a>
+            <div class="dd-footer">
+              <span>As a talk, online, or on-site</span>
+              <a href="/workshops/">All Workshops <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item" data-dropdown>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-highlights" data-nav="/projects/">
+            Highlights <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-down"/></svg>
+          </button>
+          <div class="dropdown" id="dd-highlights">
+            <a class="dd-link" href="/stories/logistics/">
+              <span class="dd-thumb dd-thumb--rings" aria-hidden="true"></span>
+              <span class="dd-text"><span class="dd-title">Success Story: Logistics</span><span class="dd-desc">Human-centered automation for one of the world’s largest logistics companies.</span></span>
+            </a>
+            <a class="dd-link" href="/projects/the-social-engineer/">
+              <img class="dd-thumb" src="/assets/img/tse-artwork-3.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">The Social Engineer</span><span class="dd-desc">An immersive VR game that builds social engineering awareness.</span></span>
+            </a>
+            <a class="dd-link" href="/projects/neon-music-drums/">
+              <img class="dd-thumb" src="/assets/img/nmd-screen-1.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">Neon Music Drums</span><span class="dd-desc">A VR rhythm game set in a colorful space environment.</span></span>
+            </a>
+            <a class="dd-link" href="/projects/fainance-democratized/">
+              <img class="dd-thumb" src="/assets/img/fainance-usable.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">Fainance Democratized</span><span class="dd-desc">AI in finance, made usable for everyone.</span></span>
+            </a>
+            <a class="dd-link" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">
+              <img class="dd-thumb" src="/assets/img/zefwih-research.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">Unity Research Assets <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></span><span class="dd-desc">Our research toolkits on the Unity Asset Store.</span></span>
+            </a>
+            <div class="dd-footer">
+              <span>Projects, games, and research tools</span>
+              <a href="/#highlights">All highlights <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/about/" data-nav="/about/">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/games/" data-nav="/games/">Games</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm magnetic" href="/contact/">Contact <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon i-menu" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-menu"/></svg>
+        <svg class="icon i-close" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <ul class="mm-list" role="list">
+    <li style="--i:0"><a class="mm-link" href="/">Home</a></li>
+    <li style="--i:1"><a class="mm-link" href="/services/">Services</a></li>
+    <li style="--i:2">
+      <a class="mm-link" href="/workshops/">Workshops</a>
+      <ul class="mm-sub" role="list">
+        <li><a href="/workshops/empathy/">Empathy Workshop</a></li>
+        <li><a href="/workshops/inclusive-design/">Inclusive Design Workshop</a></li>
+        <li><a href="/workshops/ai-for-companies/">AI Workshop for Companies</a></li>
+        <li><a href="/workshops/gamification/">Gamification Workshop</a></li>
+        <li><a href="/workshops/social-engineering/">Social Engineering Training</a></li>
+      </ul>
+    </li>
+    <li style="--i:3">
+      <a class="mm-link" href="/#highlights">Highlights</a>
+      <ul class="mm-sub" role="list">
+        <li><a href="/stories/logistics/">Success Story: Logistics</a></li>
+        <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
+        <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
+        <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>
+        <li><a href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">Unity Research Assets <svg class="icon i-up" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+      </ul>
+    </li>
+    <li style="--i:4"><a class="mm-link" href="/about/">About</a></li>
+    <li style="--i:5"><a class="mm-link" href="/games/">Games</a></li>
+  </ul>
+  <div class="mm-cta">
+    <a class="btn btn-primary btn-lg" href="/contact/">Start a project with us <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></a>
+    <a class="btn btn-ghost btn-lg" href="mailto:contact@zefwih.com">contact@zefwih.com</a>
+  </div>
+</div>
+<!-- /@header -->
+
+<main id="main">
+  <section class="cover-hero cover-hero--vignette-tl" aria-labelledby="page-title">
+    <img class="cover-hero-bg" src="/assets/img/tse-artwork-1.webp" alt="" width="1920" height="1081" fetchpriority="high" data-parallax="60">
+    <div class="container">
+      <div class="page-hero-copy hero-in">
+          <a class="back-link" href="/games/" style="--i:0"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg>Games</a>
+        <h1 id="page-title" style="--i:1"><img class="hero-logo" src="/assets/img/tse-logo.webp" alt="The Social Engineer" width="1600" height="534"></h1>
+        <p class="lead" style="--i:2">A VR game that teaches social engineering awareness: you play the attacker, infiltrate companies, and expose their weak spots before criminals do.</p>
+        <div class="btn-group" style="--i:3">
+          <a class="btn btn-primary btn-lg magnetic" href="https://store.steampowered.com/app/2746510/The_Social_Engineer/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" style="transform:none"><use href="/assets/icons/sprite.svg#i-steam"/></svg> Get it on Steam</a>
+          <a class="btn btn-ghost btn-lg" href="#videos"><svg class="icon" aria-hidden="true" style="transform:none"><use href="/assets/icons/sprite.svg#i-play"/></svg> Watch Trailer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="container subnav-inner">
+      <a href="#about">About</a>
+      <a href="#concept">Concept</a>
+      <a href="#videos">Videos</a>
+      <a href="#awards">Awards</a>
+      <a href="#game">Gameplay</a>
+      <a href="#download">Download</a>
+      <a href="#research">Research</a>
+      <a href="#links">Links</a>
+    </div>
+  </nav>
+
+  <!-- ABOUT -->
+  <section class="section sheet sheet--light" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="about-title" class="h2">An agent game without violence</h2>
+      </div>
+      <div class="split split--top">
+        <div class="stack" style="--gap:20px">
+          <p class="lead">Players use social engineering attack methods to obtain confidential information or enter restricted locations – exploiting the human factor as the weak point.</p>
+          <p>The game combines the cons of the Ocean’s films and Mr. Robot with classic stealth games like Hitman, Thief, and Invisible, Inc.</p>
+          <p>Players need <strong>no prior technical or subject knowledge</strong>.</p>
+        </div>
+        <div class="stack" style="--i:1;--gap:16px">
+          <button class="frame ratio-16x9" type="button" data-lightbox="/assets/img/tse-artwork-1.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-artwork-1.webp" alt="Player in VR sneaking through a virtual office" width="1920" height="1081" loading="lazy"></button>
+          <button class="frame ratio-16x9" type="button" data-lightbox="/assets/img/tse-artwork-2.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-artwork-2.webp" alt="Player in VR using the in-game tablet" width="1920" height="1081" loading="lazy"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section class="section sheet" id="concept" aria-labelledby="concept-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="concept-title" class="h2">Learning security from the attacker’s side</h2>
+      </div>
+      <div class="split split--top split--reverse">
+        <div class="stack" style="--gap:20px">
+          <p>Players see the direct impact of social engineering (SE) attacks on a company. Research shows that taking the attacker’s role is an effective way to learn. An Education Mode lets players apply what they learn right away.</p>
+          <p>Players are agents of a security company, hired to test other companies with common SE attacks. Only one contact inside knows about the test – so the agent must get in without being exposed.</p>
+          <p>Each mission has several tasks, each solved by exposing a security flaw; the goal is always confidential information. Players talk to employees of diverse genders and cultural backgrounds and interact with objects.</p>
+          <p>An in-game wiki explains every attack method, and hints help players pick the right one.</p>
+        </div>
+        <div class="stack sticky" style="--i:1;--gap:16px">
+          <button class="frame ratio-3x2" type="button" data-lightbox="/assets/img/tse-artwork-3.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-artwork-3.webp" alt="Player playing The Social Engineer in a room-scale VR setup" width="630" height="430" loading="lazy"></button>
+          <button class="frame ratio-3x2" type="button" data-lightbox="/assets/img/tse-ingame.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-ingame.webp" alt="Collage of in-game views: mission briefing, office floors and tablet" width="630" height="430" loading="lazy"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="section sheet sheet--light" id="videos" aria-labelledby="videos-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="videos-title" class="h2">See it in action</h2>
+      </div>
+      <div class="grid grid-2" data-stagger>
+        <button class="video" type="button" data-youtube="U4q0gFA_eXo" data-title="The Social Engineer – Game Trailer">
+          <img src="/assets/img/video-tse-trailer.webp" alt="" width="1280" height="720" loading="lazy">
+          <span class="video-play"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-play"/></svg></span>
+          <span class="video-meta"><span class="video-title">Game Trailer</span><span class="video-note">Loads from YouTube</span></span>
+        </button>
+        <button class="video" type="button" data-youtube="gs6xWaIIRhk" data-title="The Social Engineer – Gameplay Demo and Walkthrough">
+          <img src="/assets/img/video-tse-gameplay.webp" alt="" width="1280" height="720" loading="lazy">
+          <span class="video-play"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-play"/></svg></span>
+          <span class="video-meta"><span class="video-title">Gameplay Demo and Walkthrough</span><span class="video-note">Loads from YouTube</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section class="section sheet" id="awards" aria-labelledby="awards-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="awards-title" class="h2">Awards, nominations &amp; funding</h2>
+      </div>
+      <div class="stack" style="--gap:16px">
+        <article class="award-row">
+          <div class="award-media"><img src="/assets/img/award-chiplay-2020.webp" alt="CHI PLAY 2020 Audience Choice Award winner laurel" width="794" height="561" loading="lazy"></div>
+          <div class="stack" style="--gap:12px">
+            <span class="award-kicker">Winner · CHI PLAY 2020</span>
+            <h3 class="h3">Audience Choice Award – Student Game Design Competition</h3>
+            <p>The concept competed against <strong>twelve teams</strong> from around the world and was presented at the virtual conference, held November 2–5, 2020.</p>
+            <a class="text-link" href="https://doi.org/10.1145/3383668.3419917" target="_blank" rel="noopener">Read the paper <svg class="icon i-up" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a>
+          </div>
+        </article>
+        <article class="award-row">
+          <div class="award-media"><img src="/assets/img/award-dcp-2021.webp" alt="Deutscher Computerspielpreis Best Prototype Nominee 2021 laurel" width="846" height="432" loading="lazy"></div>
+          <div class="stack" style="--gap:12px">
+            <span class="award-kicker">Finalist · Deutscher Computerspielpreis 2021</span>
+            <h3 class="h3">Young Talent Award – Best Prototype</h3>
+            <p>The German games industry’s prize for the year’s best games. Presented at a virtual ceremony on April 13, 2021.</p>
+            <a class="text-link" href="https://deutscher-computerspielpreis.de/gewinner/the-social-engineer/" target="_blank" rel="noopener">Deutscher Computerspielpreis page (German) <svg class="icon i-up" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a>
+          </div>
+        </article>
+        <article class="award-row">
+          <div class="award-media"><img src="/assets/img/award-g4c-2022-laurels.webp" alt="Games for Change Awards 2022 Best Student Game Nominee laurel" width="768" height="538" loading="lazy"></div>
+          <div class="stack" style="--gap:12px">
+            <span class="award-kicker">Finalist · Games for Change Awards 2022</span>
+            <h3 class="h3">Best Student Game</h3>
+            <p>Celebrating the year’s best games and XR experiences for social impact and learning. Presented at a virtual ceremony on July 15, 2022.</p>
+            <a class="text-link" href="https://www.gamesforchange.org/blog_posts/g4c2022-awards-finalists/" target="_blank" rel="noopener">Official award page <svg class="icon i-up" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a>
+          </div>
+        </article>
+        <article class="award-row">
+          <div class="award-media"><img src="/assets/img/award-xrc-2022.webp" alt="nextReality.Contest Young Talent Nominee 2022 laurel" width="1200" height="675" loading="lazy"></div>
+          <div class="stack" style="--gap:12px">
+            <span class="award-kicker">Finalist · nextReality.Contest 2022</span>
+            <h3 class="h3">Young Talent Award</h3>
+            <p>A leading German award for immersive media and XR projects. Presented in Hamburg on November 4, 2022.</p>
+            <a class="text-link" href="https://nextrealitycontest.de/nominierte/nominierte-2022/" target="_blank" rel="noopener">nextReality.Contest page (German) <svg class="icon i-up" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a>
+          </div>
+        </article>
+        <article class="award-row">
+          <div class="award-media"><img src="/assets/img/logo-bmvi.webp" alt="Funded by the German Federal Ministry of Transport and Digital Infrastructure" width="300" height="173" loading="lazy"></div>
+          <div class="stack" style="--gap:12px">
+            <span class="award-kicker">Funding</span>
+            <h3 class="h3">German Federal Ministry of Transport and Digital Infrastructure</h3>
+            <p>Our Deutscher Computerspielpreis 2021 nomination brought funding to develop The Social Engineer further.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="section sheet sheet--light" id="game" aria-labelledby="game-title">
+    <div class="container relative">
+      <div class="section-head reveal">
+        <h2 id="game-title" class="h2">Inside the game</h2>
+      </div>
+      <div class="grid grid-2" data-stagger>
+        <article class="card" style="grid-row:span 2">
+          <span class="card-label">Game Mechanics</span>
+          <p>A room-scale VR game: move freely, or teleport to cover long distances and switch floors. Your controllers become virtual hands for objects, doors, and people. Your tablet holds a Social Engineering Wiki, a browser, a phone app, a building plan, a photo app, and a help app – and a Mission Instructor assists you during missions.</p>
+          <div class="frame ratio-16x9 mt-s"><img src="/assets/img/se-wiki-simulation.webp" alt="The in-game tablet showing the Social Engineering Wiki" width="1000" height="680" loading="lazy"></div>
+        </article>
+        <article class="card">
+          <span class="card-label">Missions</span>
+          <p><strong>13 missions</strong>, from introductory to challenging:</p>
+          <ul class="checklist">
+            <li>Infiltrate an advertising agency’s business meeting posing as a businessman</li>
+            <li>Pose as a police officer and steal a laptop from a police station</li>
+            <li>Deceive a dock worker so you can operate a crane unnoticed</li>
+            <li>Disguise yourself as a janitor to take pictures of secret photoshoots</li>
+            <li>…and nine more</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-label">Social Engineering Techniques</span>
+          <ul class="checklist">
+            <li>Disguise yourself and pretend to be someone else</li>
+            <li>Sneak into monitored rooms</li>
+            <li>Explore private social media pages</li>
+            <li>Execute baiting attacks with QR codes</li>
+            <li>Hack into computers using manipulated USB sticks</li>
+            <li>Search trash bins for information</li>
+            <li>Use websites and public notices</li>
+            <li>Deceive employees in personal conversations or calls</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="section sheet" id="download" aria-labelledby="download-title">
+    <div class="container">
+      <div class="split split--top">
+        <div class="stack" style="--gap:20px">
+          <div class="steam-card">
+            <svg class="steam-logo" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-steam"/></svg>
+            <h2 id="download-title" class="h2" style="font-size:clamp(1.8rem,3vw,2.6rem)">Get The Social Engineer on Steam</h2>
+            <p>For PC VR headsets.</p>
+            <div class="btn-group">
+              <a class="btn btn-accent btn-lg" href="https://store.steampowered.com/app/2746510/The_Social_Engineer/" target="_blank" rel="noopener">View on Steam <svg class="icon i-up" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-label">Credits</span>
+            <dl class="spec">
+              <div><dt>Publisher &amp; Distributor</dt><dd><img src="/assets/img/zefwih-games-logo.webp" alt="Zefwih Games" width="900" height="307" loading="lazy" style="height:34px;width:auto"></dd></div>
+              <div><dt>Game Development &amp; Programming</dt><dd>Fabian Fischbach, Pascal Jansen, Oliver Schmid</dd></div>
+              <div><dt>Game Concept &amp; Story</dt><dd>Pascal Jansen, Fabian Fischbach</dd></div>
+              <div><dt>Game Concept Advice</dt><dd>Julian Frommel, Tobias Drey</dd></div>
+              <div><dt>Logo Design</dt><dd>Susanne Staudinger</dd></div>
+              <div><dt>Contact</dt><dd><a href="mailto:contact@zefwih.com">contact@zefwih.com</a></dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="stack" style="--i:1;--gap:20px">
+          <div class="card">
+            <span class="card-label">SteamVR System Requirements</span>
+            <dl class="spec">
+              <div><dt>OS</dt><dd>Windows 10 or later</dd></div>
+              <div><dt>Processor</dt><dd>Core i5-4590 / AMD FX 8350 or better</dd></div>
+              <div><dt>Memory</dt><dd>32 GB RAM</dd></div>
+              <div><dt>Graphics</dt><dd>NVIDIA GeForce RTX 3060 or equivalent or better</dd></div>
+              <div><dt>Storage</dt><dd>3 GB available space</dd></div>
+              <div><dt>VR Support</dt><dd><a href="https://store.steampowered.com/app/250820/SteamVR/" target="_blank" rel="noopener">SteamVR</a> — Room Scale HMD, e.g. HTC VIVE (Pro, Cosmos), Oculus Rift, Valve Index, Windows Mixed Reality, Meta Quest (only in combination with Meta Quest Link)</dd></div>
+            </dl>
+          </div>
+          <div class="card">
+            <span class="card-label">Privacy Policy &amp; Safety Guidelines</span>
+            <p>No information, data, or files are stored, transferred, or shared with third parties by the game. The game does not establish an internet connection.</p>
+            <p>More information: <a class="link link-accent" href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener">Steam Privacy Policy</a>, <a class="link link-accent" href="/privacy-policy/">Zefwih Privacy Policy</a></p>
+            <div class="notice"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-warning"/></svg><p>This game includes fast movements and on-screen text that may cause discomfort or eye strain in a few individuals. Take a break if you feel uneasy or experience symptoms of motion sickness, simulator sickness, or eye strain.</p></div>
+            <p class="small muted">All locations, company names, logos, and individuals in the game are fictional. Similarities to real places, companies, or persons are unintended and purely coincidental. All Social Engineering attacks presented in the game are merely gameplay mechanics and should only be carried out in the real world by trained security experts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="section sheet sheet--light" id="research" aria-labelledby="research-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="research-title" class="h2">Grounded in research</h2>
+      </div>
+      <div class="split split--top">
+        <div class="stack" style="--gap:20px">
+          <div class="logo-tile" style="justify-self:start"><img src="/assets/img/logo-uni-ulm.webp" alt="Ulm University" width="600" height="171" loading="lazy" style="max-height:48px"></div>
+          <p>The concept was developed with the Institute of Media Informatics at Ulm University – where the prototype began as a student project – and published as a short paper at CHI PLAY 2020.</p>
+          <p>SE experts from a cybersecurity company helped design the concept and checked every attack method and task for accuracy. Entertaining stories and varied tasks add replay value. The concept extends easily to new scenarios and settings.</p>
+        </div>
+        <div class="stack" style="--i:1;--gap:24px">
+          <div class="card">
+            <span class="card-label">Target Groups</span>
+            <ul class="checklist">
+              <li><span><strong>Companies</strong> – an interactive self-training tool that raises employees’ SE awareness and strengthens information security.</span></li>
+              <li><span><strong>Security experts</strong> – a complement to classroom lectures in SE training sessions.</span></li>
+              <li><span><strong>Interested individuals</strong> – entertainment at home that makes players more alert to SE.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-label">Related Research Papers</span>
+            <ul class="link-list" role="list">
+              <li><a href="https://dl.acm.org/doi/10.1145/3383668.3419917" target="_blank" rel="noopener"><span>P. Jansen and F. Fischbach, “The Social Engineer: An Immersive Virtual Reality Educational Game to Raise Social Engineering Awareness”, CHI PLAY ’20: Extended Abstracts of the 2020 Annual Symposium on Computer-Human Interaction in Play, Nov. 2020. ACM.</span><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+              <li><a href="https://dl.acm.org/doi/10.1145/3334480.3382789" target="_blank" rel="noopener"><span>T. Drey, P. Jansen, F. Fischbach, J. Frommel and E. Rukzio, “Towards Progress Assessment for Adaptive Hints in Educational Virtual Reality Games”, In Extended Abstracts of CHI 2020 (SIGCHI Conference on Human Factors in Computing Systems), Apr. 2020. ACM.</span><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINKS -->
+  <section class="section sheet" id="links" aria-labelledby="links-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="links-title" class="h2">Links, videos &amp; downloads</h2>
+      </div>
+      <div class="grid grid-3" data-stagger>
+        <div class="stack">
+          <span class="card-label">Links</span>
+          <ul class="link-list" role="list">
+            <li><a href="https://store.steampowered.com/app/2746510/The_Social_Engineer/" target="_blank" rel="noopener">The Social Engineer on Steam <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://dl.acm.org/doi/10.1145/3383668.3419917" target="_blank" rel="noopener">CHI PLAY Short Paper <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.uni-ulm.de/en/in/mi/institute/news-institute-of-media-informatics/article/autoui-2020-1-1/" target="_blank" rel="noopener">Press Release Uni Ulm: CHI PLAY <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.uni-ulm.de/en/in/mi/institute/news-institute-of-media-informatics/article/the-social-engineer-nominated-for-deutschen-computerspielpreis-german-computer-game-award/" target="_blank" rel="noopener">Press Release Uni Ulm: Deutscher Computerspielpreis <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.uni-ulm.de/universitaet/hochschulkommunikation/presse-und-oeffentlichkeitsarbeit/unimagazin/online-ausgabe-u-topics/u-topics-wise-2021/james-bond/" target="_blank" rel="noopener">Interview with u-topics (German) <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="stack">
+          <span class="card-label">Videos</span>
+          <ul class="link-list" role="list">
+            <li><a href="https://www.youtube.com/watch?v=Fula7b39ieA" target="_blank" rel="noopener">Game Teaser <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.youtube.com/watch?v=UDr8yJjV3wg" target="_blank" rel="noopener">Gameplay Walkthrough (German) <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.regio-tv.de/mediathek/video/the-social-engeneer-nominiert-fuer-deutschen-computerspielpreis-2021/" target="_blank" rel="noopener">Regional TV Interview (German) <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="stack">
+          <span class="card-label">Downloads</span>
+          <ul class="link-list" role="list">
+            <li><a href="/assets/docs/TheSocialEngineer_Controller.pdf" target="_blank">VR Controls (PDF) <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-download"/></svg></a></li>
+            <li><a href="/assets/docs/TheSocialEngineer_Pitch_Slides.pdf" target="_blank">Pitch Slides (PDF) <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-download"/></svg></a></li>
+            <li><a href="https://zefwih.itch.io/the-mobile-engineer" target="_blank" rel="noopener">The Mobile Engineer quiz app on itch.io <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://apps.apple.com/us/app/the-mobile-engineer/id6479215939" target="_blank" rel="noopener">The Mobile Engineer quiz app on the App Store <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm sheet sheet--light">
+    <div class="container">
+      <div class="cta-band">
+        <div class="stack" style="--gap:24px;justify-items:center">
+          <h2 class="h2">Play it live in our awareness training</h2>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-lg magnetic" href="/workshops/social-engineering/">Workshop details <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="/contact/">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" loading="lazy"></a>
+        <p>Researchers and developers in human–computer interaction. We consult, prototype, and build products for business, culture, entertainment, and research.</p>
+        <div class="icon-links">
+          <a class="icon-btn" href="https://www.linkedin.com/company/zefwih" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-linkedin"/></svg></a>
+          <a class="icon-btn" href="https://www.youtube.com/channel/UCuYWGCbGEwGNTLpWuCRJe-g" target="_blank" rel="noopener" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-youtube"/></svg></a>
+          <a class="icon-btn" href="https://github.com/Zefwih" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-github"/></svg></a>
+          <a class="icon-btn" href="https://store.steampowered.com/publisher/zefwih" target="_blank" rel="noopener" aria-label="Steam"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-steam"/></svg></a>
+          <a class="icon-btn" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener" aria-label="Unity Asset Store"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-unity"/></svg></a>
+          <a class="icon-btn" href="https://twitter.com/zefwih" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-x"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul role="list">
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/about/#team">Team</a></li>
+          <li><a href="/games/">Zefwih Games</a></li>
+          <li><a href="/#awards">Awards</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Workshops</h3>
+        <ul role="list">
+          <li><a href="/workshops/empathy/">Empathy</a></li>
+          <li><a href="/workshops/inclusive-design/">Inclusive Design</a></li>
+          <li><a href="/workshops/ai-for-companies/">AI for Companies</a></li>
+          <li><a href="/workshops/gamification/">Gamification</a></li>
+          <li><a href="/workshops/social-engineering/">Social Engineering</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Highlights</h3>
+        <ul role="list">
+          <li><a href="/stories/logistics/">Success Story: Logistics</a></li>
+          <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
+          <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
+          <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>
+          <li><a href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">Unity Research Assets</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-mark" aria-hidden="true">
+      <img src="/assets/img/logo-light.webp" alt="" width="640" height="216" loading="lazy">
+    </div>
+
+    <div class="footer-bottom">
+      <span>Copyright © <span data-year>2026</span> Zefwih · GbR mit Fabian Fischbach, Pascal Jansen, Colley Mark Allen</span>
+      <nav aria-label="Legal">
+        <a href="/legal-notice/">Legal Notice</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "zefwih-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["tools/serve.py", "8787"],
+      "port": 8787
+    }
+  ]
+}
