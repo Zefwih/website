@@ -15,7 +15,9 @@ Edit partials/*.html, then run:
 The head region is filled from partials/head.html, using the page's own
 <title> and <meta name="description">. To use a custom social image on a
 page, add <meta name="x-og-image" content="/assets/img/....webp"> next to
-its description (outside the region).
+its description (outside the region). Pages with
+<meta name="x-brand" content="games"> get the Zefwih Games logo in the
+header and footer.
 
 CSS/JS URLs get a ?v=<content hash> so long browser caching stays safe:
 re-run the build after editing assets/css/site.css or assets/js/site.js.
@@ -57,6 +59,19 @@ def meta(text: str, name: str) -> str | None:
     return html.unescape(m.group(1)) if m else None
 
 
+def games_logo(part: str) -> str:
+    """Swap the Zefwih logo for the Zefwih Games logo (pages with <meta name="x-brand" content="games">)."""
+    part = part.replace(
+        'src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216"',
+        'src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220"',
+    )
+    part = part.replace(
+        'src="/assets/img/logo-dark.webp" alt="" aria-hidden="true" width="640" height="216"',
+        'src="/assets/img/games-logo-dark.webp" alt="" aria-hidden="true" width="660" height="220"',
+    )
+    return part
+
+
 def asset_version(rel: str) -> str:
     """Short content hash, so browsers re-fetch CSS/JS only when it changed."""
     return hashlib.sha1((ROOT / rel).read_bytes()).hexdigest()[:10]
@@ -94,9 +109,13 @@ def main() -> None:
             .replace("{{description}}", html.escape(desc, quote=True))
             .replace("{{image}}", og)
         )
+        hdr, ftr = header, footer
+        if meta(text, "x-brand") == "games":
+            # Zefwih Games pages show the sub-brand logo in the header and footer
+            hdr, ftr = games_logo(hdr), games_logo(ftr)
         new = region("head", head, text)
-        new = region("header", header, new)
-        new = region("footer", footer, new)
+        new = region("header", hdr, new)
+        new = region("footer", ftr, new)
         if only and file.resolve() not in only:
             pass
         elif new != text:

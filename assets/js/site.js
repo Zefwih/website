@@ -371,6 +371,19 @@
   }
 
   /* ---------------------------------------------------------------------- */
+  /* Pop-ups: [data-popup="id"] opens <dialog class="popup" id="id">        */
+  /* ---------------------------------------------------------------------- */
+  $$("[data-popup]").forEach((t) => {
+    const dlg = document.getElementById(t.getAttribute("data-popup"));
+    if (!dlg || typeof dlg.showModal !== "function") return;
+    t.addEventListener("click", (e) => { e.preventDefault(); dlg.showModal(); });
+  });
+  $$("dialog.popup").forEach((dlg) => {
+    // a click on the dimmed backdrop or the close button closes it; Esc works natively
+    dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest(".popup-close")) dlg.close(); });
+  });
+
+  /* ---------------------------------------------------------------------- */
   /* Tabs                                                                   */
   /* ---------------------------------------------------------------------- */
   $$("[role=tablist]").forEach((list) => {
@@ -521,7 +534,7 @@
   const WHITE = [255, 255, 255];
   const PALETTES = {
     brand: { outer: [38, 150, 227], mid: [236, 243, 255], inner: [129, 172, 205], hi: [92, 200, 255], warn: [255, 196, 87], alert: [255, 107, 107], dust: [175, 215, 255], ink: [14, 16, 20] },
-    games: { outer: [255, 122, 26], mid: [255, 240, 228], inner: [255, 176, 110], hi: [255, 186, 112], warn: [255, 226, 120], alert: [255, 107, 107], dust: [255, 205, 170], ink: [10, 7, 4] },
+    games: { outer: [219, 105, 29], mid: [255, 199, 156], inner: [126, 83, 50], hi: [255, 199, 156], warn: [255, 226, 120], alert: [255, 107, 107], dust: [255, 205, 170], ink: [10, 7, 4] },
   };
   const MONO = "500 10px 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
@@ -1081,12 +1094,13 @@
       if (stage) {
         // phones & tablets: the rings get their own stage above the copy (.hero.has-lenses)
         layout = "stage";
-        R = small ? Math.min(W * 0.27, 104) : Math.min(W * 0.17, 128);
+        // phones: a bigger, face-on mark (see BOLD below), so it reads clearly on a small screen
+        R = small ? Math.min(W * 0.33, 128) : Math.min(W * 0.17, 128);
         LS = 0.84; CX = W * 0.5; CY = 72 + R * LS + 16; alphaScale = 1;
-        const gap = small ? 1.17 : 1.45;
-        SPREAD = [[-gap, 0.08, 0.5, 0], [0, -0.1, 0.5, 0], [gap, 0.08, 0.5, 0]];
+        const gap = small ? 0.95 : 1.45, lens = small ? 0.42 : 0.5;
+        SPREAD = [[-gap, 0.08, lens, 0], [0, -0.1, lens, 0], [gap, 0.08, lens, 0]];
       } else if (W < 760) {
-        LS = 1; layout = "mobile"; CX = W * 0.5; CY = Math.max(150, H * 0.2); R = Math.min(W * 0.36, H * 0.17); alphaScale = 0.55;
+        LS = 1; layout = "mobile"; CX = W * 0.5; CY = Math.max(160, H * 0.21); R = Math.min(W * 0.4, H * 0.19); alphaScale = 0.85;
       } else if (W < 1100) {
         LS = 1; layout = "tablet"; CX = W * 0.72; CY = H * 0.4; R = Math.min(W, H) * 0.28; alphaScale = 0.8;
       } else {
@@ -1194,7 +1208,7 @@
     window.addEventListener("pointerup", () => { if (pressed) { pressed = false; setTimeout(() => { if (!pressed) ptr = null; }, 1600); } });
 
     // ambient dust
-    const dust = Array.from({ length: window.innerWidth < 760 ? 36 : 80 }, () => ({
+    const dust = Array.from({ length: window.innerWidth < 760 ? 14 : 80 }, () => ({
       x: (Math.random() - 0.5) * 4.6, y: (Math.random() - 0.5) * 3.2, z: (Math.random() - 0.5) * 2.4,
       s: 0.5 + Math.random() * 1.1, tw: Math.random() * TAU, v: 0.01 + Math.random() * 0.02,
     }));
@@ -1257,7 +1271,9 @@
       const gScale = (0.84 + 0.16 * settle) * (1 + explode * 0.1);
       const Rs = R * gScale;
       const tiltK = 1 - k * 0.35 - sp * 0.4;
-      const G = rotXY(-curY * 0.26 * tiltK + explode * 0.3, curX * 0.34 * tiltK + un * 0.6);
+      // phones: the rings stay almost face-on (a round, square-ish mark), with bolder bands
+      const TK = small ? 0.4 : 1, BOLD = small ? 1.45 : 1;
+      const G = rotXY((-curY * 0.26 * tiltK + explode * 0.3) * TK, (curX * 0.34 * tiltK + un * 0.6) * TK);
 
       // soft backdrop glow
       const glow = ctx.createRadialGradient(CX, CY, 0, CX, CY, Rs * (1.8 + sp * 0.5));
@@ -1295,7 +1311,7 @@
 
       const poses = order.map((i) => {
         const rg = rings[i], e = rg.emph;
-        let amp = lerp(un * 1.3 + 0.035 + explode * 1.0, 0.03, Math.max(k, sp));
+        let amp = lerp(un * 1.3 + 0.035 + explode * 1.0, 0.03, Math.max(k, sp)) * TK;
         let rx = amp * rg.amp[0] * Math.sin(rg.phase), ry = amp * rg.amp[1] * Math.cos(rg.phase);
         // a lens under the pointer turns toward it
         if (sp > 0.5 && ptr && rg.A) {
@@ -1309,7 +1325,7 @@
         const A = [M[0][0] * kk, M[1][0] * kk, M[0][1] * kk, M[1][1] * kk, CX + p[0] * Rs * s, CY + p[1] * Rs * s];
         rg.A = A;
         rg.frame = rg.edge;
-        const frameW = lerp(rg.w * LS, 0.05, sp);
+        const frameW = lerp(rg.w * LS * BOLD, small ? 0.08 : 0.05, sp);
         const radius = rg.edge - frameW / 2;
         const lp = ptr ? local(rg, ptr.x, ptr.y) : null;
         const sceneA = withScenes ? k * lerp(e * 0.9, 1, sp) : 0;
@@ -1317,7 +1333,7 @@
           i, rg, A, frameW, radius,
           opts: {
             r: radius, w: frameW, c: rg.c, pal,
-            fill: lerp(rg.logoFill + e * k * 0.26, 0.12, sp),
+            fill: lerp(rg.logoFill + (small ? 0.12 : 0) + e * k * 0.26, 0.12, sp),
             sheen: rg.sheen * (0.7 + 0.3 * (1 - Math.abs(M[2][2]))) * (1 + e * 0.35 * k) * lerp(1, 0.45 + 0.55 * e, k * (1 - sp)),
             sheenAngle: time * rg.spin * (1 + (hovered === i ? 1.5 : 0)) + rg.ph,
             // at rest the active layer reads solid, the other two recede
@@ -1769,5 +1785,542 @@
     }, { passive: false });
     ["keydown", "pointerdown", "touchstart"].forEach((t) => window.addEventListener(t, stop, { passive: true }));
   })();
+
+
+  /* ---------------------------------------------------------------------- */
+  /* Project heroes: the story drawn in light, step by step                */
+  /* ([data-points="uld|insure|oeffy"])                                     */
+  /* ---------------------------------------------------------------------- */
+  // Each step is a line drawing on a 1000×700 plane, rendered once as glass (a faint wide band, a soft
+  // glow, a crisp line). A scan line wipes from one step to the next; the pointer tilts the plane,
+  // shifts the front layer for depth and moves a light over the lines, and hovering holds the step.
+  const pointRoots = $$("[data-points]");
+  if (pointRoots.length) {
+    const DW = 1000, DH = 700;
+    const C = {
+      w: "#e8eef7", dim: "#62758e", faint: "#3e4b5c", blue: "#5cc8ff", deep: "#2f8fe0", orange: "#ffa24c",
+      green: "#45e0a0", violet: "#9a8cff", coral: "#ff6f61", yellow: "#ffcd57", skin: "#f3d6c3",
+    };
+    const TAU = Math.PI * 2;
+    const pen = (g, c, w = 2.4, dash) => { g.strokeStyle = c; g.fillStyle = c; g.lineWidth = w; g.lineCap = "round"; g.lineJoin = "round"; g.setLineDash(dash || []); };
+    const path = (g, pts, close) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); if (close) g.closePath(); };
+    const line = (g, pts, close) => { path(g, pts, close); g.stroke(); };
+    const fillA = (g, a) => { g.globalAlpha = a; g.fill(); g.globalAlpha = 1; };
+    const rr = (g, x, y, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); };
+    const box = (g, x, y, w, h, r, a = 0) => { rr(g, x, y, w, h, r); if (a) fillA(g, a); g.stroke(); };
+    const ring = (g, x, y, r, a = 0) => { g.beginPath(); g.arc(x, y, r, 0, TAU); if (a) fillA(g, a); g.stroke(); };
+    const dot = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+    const rows = (g, x, y, w, n, gap, seed = 3) => {
+      let s = seed;
+      for (let i = 0; i < n; i++) {
+        s = (s * 9301 + 49297) % 233280;
+        const f = i === n - 1 ? 0.42 : 0.7 + (s / 233280) * 0.3;
+        line(g, [[x, y + i * gap], [x + w * f, y + i * gap]]);
+      }
+    };
+    const at = (cx, cy, rot, s, [x, y]) => [cx + (x * Math.cos(rot) - y * Math.sin(rot)) * s, cy + (x * Math.sin(rot) + y * Math.cos(rot)) * s];
+    const local = (g, cx, cy, rot = 0, s = 1) => { g.save(); g.translate(cx, cy); g.rotate(rot); g.scale(s, s); };
+    const tick = (g, x, y, s = 1) => line(g, [[x - 8 * s, y], [x - 2 * s, y + 6 * s], [x + 9 * s, y - 7 * s]]);
+
+    /* ---------- ARgus (damage checks) ---------- */
+    const U = { TL: [200, 210], TR: [602, 210], SL: [602, 330], BR: [512, 536], BL: [200, 536], D: [130, -78] };
+    const back = (p) => [p[0] + U.D[0], p[1] + U.D[1]];
+    const uldFloor = (g) => {
+      pen(g, C.faint, 1.6);
+      for (const t of [-0.25, -0.55, -0.85]) line(g, [[120 + t * 130, 548 - t * 78], [780 + t * 130, 548 - t * 78]]);
+      for (let x = 140; x <= 780; x += 160) line(g, [[x - 0.85 * 130, 548 + 0.85 * 78], [x, 548]]);
+    };
+    const uldBox = (g) => {
+      const { TL, TR, SL, BR, BL } = U;
+      pen(g, C.w, 2.6);
+      path(g, [TL, TR, SL, BR, BL], true); fillA(g, 0.07); g.stroke();
+      path(g, [TL, back(TL), back(TR), TR], true); fillA(g, 0.05); g.stroke();
+      line(g, [back(TR), back(SL), back(BR), BR]);
+      line(g, [SL, back(SL)]);
+      // door, straps and the ID plate
+      pen(g, C.dim, 1.8);
+      line(g, [[222, 234], [492, 234], [492, 516], [222, 516]], true);
+      for (const y of [304, 384, 464]) line(g, [[222, y], [492, y]]);
+      line(g, [[357, 234], [357, 516]]);
+      pen(g, C.w, 1.8);
+      box(g, 236, 248, 92, 26, 3);
+      rows(g, 246, 261, 70, 1, 0, 7);
+    };
+    const uldBrackets = (g) => {
+      const { TL, TR, BR, BL } = U;
+      pen(g, C.blue, 4.5);
+      const L = (p, dx, dy) => line(g, [[p[0] + dx * 30, p[1]], p, [p[0], p[1] + dy * 30]]);
+      L(TL, 1, 1); L(TR, -1, 1); L(BL, 1, -1); L(BR, -1, -1); L(back(TL), 1, 1); L(back(TR), -1, 1);
+    };
+    const uldDamage = (g, x, y) => {
+      pen(g, C.orange, 2.6);
+      line(g, [[x - 22, y - 10], [x - 8, y + 2], [x - 2, y - 8], [x + 10, y + 6], [x + 20, y - 2]]);
+      ring(g, x, y, 30);
+      pen(g, C.orange, 1.6, [2, 7]);
+      ring(g, x, y, 46);
+      pen(g, C.orange, 2.4);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) line(g, [[x + dx * 52, y + dy * 52], [x + dx * 64, y + dy * 64]]);
+    };
+    const uldContainer = (g) => { uldFloor(g); uldBox(g); };
+
+    /* ---------- inSURE ---------- */
+    const paper = (g, cx, cy, rot, hl) => {
+      local(g, cx, cy, rot);
+      pen(g, C.dim, 2);
+      box(g, -170, -222, 340, 444, 4);
+      pen(g, C.w, 2.4);
+      rr(g, -182, -234, 340, 444, 4); fillA(g, 0.06); g.stroke();
+      g.translate(-12, -12);
+      pen(g, C.w, 5); line(g, [[-140, -186], [30, -186]]);
+      pen(g, C.dim, 2.2); line(g, [[-140, -160], [-40, -160]]);
+      pen(g, C.w, 2);
+      rows(g, -140, -124, 280, 5, 20, 11);
+      pen(g, C.w, 3.2); line(g, [[-140, -6], [-60, -6]]);
+      pen(g, C.w, 2);
+      rows(g, -140, 22, 280, 2, 20, 5);
+      if (hl) {
+        pen(g, C.blue, 2.4); rr(g, -150, 50, 300, 48, 6); fillA(g, 0.22); g.stroke();
+        rows(g, -140, 64, 270, 2, 20, 17);
+      } else rows(g, -140, 62, 280, 2, 20, 17);
+      pen(g, C.w, 2); rows(g, -140, 116, 280, 3, 20, 23);
+      pen(g, C.dim, 2); line(g, [[-140, 196], [0, 196]]);
+      pen(g, C.w, 2); line(g, [[-128, 188], [-112, 170], [-104, 190], [-90, 168], [-80, 186], [-60, 176]]);
+      g.restore();
+    };
+    // A hand holding a phone from below; the screen content is drawn by `screen` in phone coordinates.
+    const phoneInHand = (g, cx, cy, rot, screen) => {
+      local(g, cx, cy, rot);
+      // palm and wrist below the phone
+      g.save(); g.beginPath(); g.rect(-220, 203, 440, 400); g.clip();
+      path(g, [[-84, 196], [-70, 300], [-74, 520], [96, 520], [92, 300], [104, 120]], true);
+      g.fillStyle = C.skin; fillA(g, 0.08); g.restore();
+      pen(g, C.skin, 3);
+      g.beginPath(); g.moveTo(-84, 202); g.bezierCurveTo(-78, 250, -62, 320, -72, 520); g.stroke();
+      g.beginPath(); g.moveTo(104, 112); g.bezierCurveTo(122, 160, 122, 236, 98, 300); g.bezierCurveTo(86, 340, 84, 420, 90, 520); g.stroke();
+      pen(g, C.skin, 1.6, [2, 6]);
+      g.beginPath(); g.moveTo(-40, 252); g.bezierCurveTo(0, 266, 40, 266, 74, 244); g.stroke();
+      // the phone
+      pen(g, C.w, 2.8);
+      rr(g, -100, -200, 200, 400, 30); fillA(g, 0.05); g.stroke();
+      pen(g, C.dim, 1.8); box(g, -88, -188, 176, 376, 22);
+      pen(g, C.w, 2); box(g, -22, -178, 44, 12, 6);
+      screen(g);
+      // fingers around the right edge, thumb over the left edge
+      pen(g, C.skin, 3);
+      for (const y of [-18, 20, 58, 96]) { g.beginPath(); g.arc(101, y, 16, -Math.PI / 2, Math.PI / 2); g.stroke(); }
+      g.beginPath(); g.moveTo(-104, 200); g.bezierCurveTo(-114, 150, -126, 104, -114, 70);
+      g.bezierCurveTo(-106, 50, -84, 50, -82, 74); g.bezierCurveTo(-80, 108, -86, 150, -84, 200); g.stroke();
+      g.restore();
+    };
+    const screenText = (hl) => (g) => {
+      pen(g, C.w, 2.2);
+      rows(g, -66, -126, 132, 3, 26, 5);
+      if (hl) { pen(g, C.blue, 2.6); rr(g, -74, -54, 148, 40, 8); fillA(g, 0.25); g.stroke(); line(g, [[-62, -34], [50, -34]]); }
+      else { pen(g, C.w, 2.2); line(g, [[-66, -34], [40, -34]]); }
+      pen(g, C.w, 2.2); rows(g, -66, 8, 132, 4, 26, 9);
+    };
+    const screenHelp = (g) => {
+      pen(g, C.w, 2); box(g, -70, -150, 140, 96, 10, 0.06);
+      pen(g, C.blue, 2.4); path(g, [[-12, -122], [18, -102], [-12, -82]], true); fillA(g, 0.6); g.stroke();
+      pen(g, C.w, 2); rows(g, -66, -28, 132, 3, 22, 13);
+      pen(g, C.blue, 2);
+      for (let i = 0; i < 4; i++) ring(g, -54 + i * 36, 140, 13, 0.15);
+    };
+    const figure = (g, cx, top, s) => {
+      const L = [[-12, 62], [-40, 70], [-60, 82], [-68, 112], [-74, 176], [-80, 236], [-84, 268], [-74, 270], [-66, 236], [-58, 176], [-52, 138], [-44, 138], [-44, 206], [-40, 276], [-38, 346], [-34, 396], [-18, 396], [-14, 346], [-8, 276], [0, 236]];
+      const R = L.map(([x, y]) => [-x, y]).reverse();
+      local(g, cx, top, 0, s);
+      pen(g, C.blue, 2.6);
+      ring(g, 0, 26, 26, 0.1);
+      path(g, L.concat(R), true); fillA(g, 0.08); g.stroke();
+      pen(g, C.blue, 1.6, [2, 6]); line(g, [[0, 70], [0, 230]]);
+      pen(g, C.orange, 2.6); ring(g, -27, 306, 10, 0.4); ring(g, 0, 150, 12, 0.4);
+      g.restore();
+    };
+    const iconRow = (g, x, y, gap) => {
+      pen(g, C.w, 2.2);
+      ring(g, x, y, 24, 0.05); ring(g, x - 3, y - 3, 9); line(g, [[x + 4, y + 4], [x + 11, y + 11]]);
+      x += gap; ring(g, x, y, 24, 0.05); ring(g, x, y, 11); g.beginPath(); g.arc(x, y, 11, -Math.PI / 2, Math.PI / 2); g.fill();
+      x += gap; ring(g, x, y, 24, 0.05); box(g, x - 5, y - 13, 10, 18, 5); g.beginPath(); g.arc(x, y, 10, 0, Math.PI); g.stroke(); line(g, [[x, y + 10], [x, y + 15]]);
+      x += gap; ring(g, x, y, 24, 0.05); path(g, [[x - 12, y - 5], [x - 6, y - 5], [x + 1, y - 11], [x + 1, y + 11], [x - 6, y + 5], [x - 12, y + 5]], true); g.stroke();
+      g.beginPath(); g.arc(x + 4, y, 8, -0.8, 0.8); g.stroke();
+    };
+
+    /* ---------- Öffy ---------- */
+    const phone = (g, cx, cy, s, screen) => {
+      local(g, cx, cy, 0, s);
+      pen(g, C.w, 2.8 / s);
+      rr(g, -100, -200, 200, 400, 32); fillA(g, 0.05); g.stroke();
+      pen(g, C.dim, 1.8 / s); box(g, -88, -188, 176, 376, 24);
+      pen(g, C.w, 2 / s); box(g, -22, -178, 44, 12, 6);
+      if (screen) screen(g, s);
+      g.restore();
+    };
+    const oeffyMark = (g, x, y, r) => {
+      pen(g, C.w, r * 0.24);
+      ring(g, x, y, r);
+      g.lineWidth = 2; path(g, [[x - r * 0.3, y - r * 0.42], [x + r * 0.5, y], [x - r * 0.3, y + r * 0.42]], true); g.fill();
+      dot(g, x - r * 0.42, y - r * 1.55, r * 0.2); dot(g, x + r * 0.42, y - r * 1.55, r * 0.2);
+    };
+    const icon = (g, kind, x, y, r, c) => {
+      pen(g, c, 2.6);
+      ring(g, x, y, r, 0.12);
+      const k = r / 34;
+      g.lineWidth = 2.4;
+      if (kind === "audio") { g.beginPath(); g.arc(x, y + 4 * k, 16 * k, Math.PI, 0); g.stroke(); box(g, x - 19 * k, y + 2 * k, 8 * k, 14 * k, 3); box(g, x + 11 * k, y + 2 * k, 8 * k, 14 * k, 3); }
+      if (kind === "social") { rr(g, x - 17 * k, y - 13 * k, 34 * k, 22 * k, 8); g.stroke(); line(g, [[x - 6 * k, y + 9 * k], [x - 10 * k, y + 17 * k], [x + 2 * k, y + 9 * k]]); }
+      if (kind === "video") { box(g, x - 18 * k, y - 13 * k, 36 * k, 26 * k, 6); path(g, [[x - 5 * k, y - 7 * k], [x + 8 * k, y], [x - 5 * k, y + 7 * k]], true); g.fill(); }
+      if (kind === "sport") { ring(g, x, y, 15 * k); line(g, [[x - 15 * k, y], [x + 15 * k, y]]); g.beginPath(); g.ellipse(x, y, 6 * k, 15 * k, 0, 0, TAU); g.stroke(); }
+      if (kind === "world") { g.beginPath(); g.arc(x, y - 4 * k, 12 * k, Math.PI * 0.85, Math.PI * 2.15); g.lineTo(x, y + 16 * k); g.closePath(); g.stroke(); ring(g, x, y - 4 * k, 4 * k); }
+      if (kind === "games") { rr(g, x - 19 * k, y - 10 * k, 38 * k, 20 * k, 10); g.stroke(); line(g, [[x - 11 * k, y], [x - 3 * k, y]]); line(g, [[x - 7 * k, y - 4 * k], [x - 7 * k, y + 4 * k]]); dot(g, x + 8 * k, y - 2 * k, 2.4); dot(g, x + 13 * k, y + 3 * k, 2.4); }
+      if (kind === "science") { for (const a of [0, Math.PI / 3, -Math.PI / 3]) { g.beginPath(); g.ellipse(x, y, 17 * k, 6 * k, a, 0, TAU); g.stroke(); } dot(g, x, y, 3); }
+    };
+    const SERVICES = [["audio", "Audio", C.green], ["social", "Social", C.coral], ["video", "Video", C.blue], ["sport", "Sport", C.yellow], ["world", "World", C.green], ["games", "Games", C.violet], ["science", "Science", C.blue]];
+    const servicePos = (i) => { const a = -Math.PI / 2 + (i / 7) * TAU; return [500 + 372 * Math.cos(a), 350 + 238 * Math.sin(a)]; };
+    const person = (g, x, y, s) => {
+      pen(g, C.w, 2.4);
+      ring(g, x, y, 30 * s, 0.08);
+      g.beginPath(); g.moveTo(x - 70 * s, y + 130 * s); g.bezierCurveTo(x - 68 * s, y + 60 * s, x - 40 * s, y + 38 * s, x, y + 38 * s);
+      g.bezierCurveTo(x + 40 * s, y + 38 * s, x + 68 * s, y + 60 * s, x + 70 * s, y + 130 * s); g.stroke();
+    };
+
+    // Each step has a base drawing and an optional front layer (`top`), which floats closer to the viewer.
+    const SCENES = {
+      uld: [
+        { notes: [[256, 248, "Container · AKE 31207", 0, -150]], draw: uldContainer },
+        { notes: [[732, 132, "Corner guards 4/4", 40, -34]], draw: uldContainer, top: uldBrackets },
+        {
+          notes: [[420, 430, "Dent · 21 × 17 cm", -150, 150]],
+          draw: uldContainer,
+          top: (g) => {
+            uldDamage(g, 420, 430);
+            pen(g, C.dim, 1.8, [2, 7]); line(g, [[470, 420], [720, 372]]);
+            pen(g, C.w, 2.2); box(g, 720, 300, 236, 168, 14, 0.06);
+            pen(g, C.orange, 4); line(g, [[744, 330], [860, 330]]);
+            pen(g, C.w, 2); rows(g, 744, 362, 184, 3, 22, 29);
+            pen(g, C.orange, 2.2); box(g, 744, 426, 104, 26, 6, 0.2);
+          },
+        },
+        {
+          notes: [[710, 580, "Report saved · 3 photos", 0, 34]],
+          draw: (g) => {
+            local(g, -34, 170, 0, 0.62); uldContainer(g); g.restore();
+            pen(g, C.green, 3); ring(g, 300, 214, 34, 0.15); tick(g, 300, 214, 1.6);
+          },
+          top: (g) => {
+            pen(g, C.w, 2.4); box(g, 500, 118, 420, 462, 18, 0.05);
+            pen(g, C.w, 4.5); line(g, [[528, 156], [700, 156]]);
+            for (let i = 0; i < 6; i++) {
+              const y = 214 + i * 56, warn = i === 3;
+              pen(g, warn ? C.orange : C.green, 2.4); box(g, 528, y - 15, 30, 30, 7, 0.15);
+              if (warn) { line(g, [[543, y - 7], [543, y + 2]]); dot(g, 543, y + 8, 2.4); } else tick(g, 543, y, 1);
+              pen(g, C.w, 2); line(g, [[576, y], [576 + 170 + ((i * 47) % 90), y]]);
+            }
+            pen(g, C.blue, 2.4); box(g, 528, 532, 150, 32, 8, 0.25);
+          },
+        },
+      ],
+      insure: [
+        { notes: [[300, 160, "Clause 4 · 18 pages", -44, -48]], draw: (g) => paper(g, 470, 370, -0.08) },
+        {
+          notes: [[676, 352, "Clause 4 found", 110, -60]],
+          draw: (g) => paper(g, 400, 390, -0.12, true),
+          top: (g) => phoneInHand(g, 600, 380, 0.08, screenText(true)),
+        },
+        {
+          notes: [[574, 46, "Which conditions to declare", -80, -14], [590, 112, "Back", 110, -10], [575, 205, "Knee", 110, 12]],
+          draw: (g) => paper(g, 400, 450, -0.12),
+          top: (g) => {
+            phoneInHand(g, 590, 510, 0.06, screenText(false));
+            const [ax, ay] = at(590, 510, 0.06, 1, [-80, -186]), [bx, by] = at(590, 510, 0.06, 1, [80, -186]);
+            pen(g, C.blue, 1.4, [2, 9]); line(g, [[ax, ay], [540, 262]]); line(g, [[bx, by], [640, 262]]);
+            figure(g, 590, 20, 0.6);
+          },
+        },
+        {
+          notes: [[837, 140, "Explained in plain language", 0, -30], [822, 434, "Zoom · Contrast · Read aloud", 0, 30]],
+          draw: (g) => paper(g, 400, 410, -0.12),
+          top: (g) => {
+            phoneInHand(g, 560, 400, 0.05, screenHelp);
+            pen(g, C.w, 2.4);
+            rr(g, 712, 140, 250, 172, 18); fillA(g, 0.06); g.stroke();
+            line(g, [[730, 312], [700, 344], [762, 312]]);
+            pen(g, C.w, 2); rows(g, 736, 178, 200, 4, 30, 31);
+            iconRow(g, 714, 410, 72);
+          },
+        },
+      ],
+      oeffy: [
+        {
+          notes: [[586, 160, "One profile · every device", 80, -36]],
+          draw: (g) => phone(g, 500, 350, 1, (p) => {
+            pen(p, C.dim, 2); box(p, -66, 104, 132, 30, 15); box(p, -66, 146, 132, 30, 15);
+            pen(p, C.blue, 2); ring(p, 58, -146, 12, 0.3);
+          }),
+          top: (g) => {
+            local(g, 500, 350);
+            oeffyMark(g, -40, 10, 28);
+            g.font = "700 48px Geist, system-ui, sans-serif"; g.fillStyle = C.w; g.fillText("ffy", -6, 28);
+            g.restore();
+          },
+        },
+        {
+          notes: SERVICES.map((s, i) => { const [x, y] = servicePos(i); return [x, y + 34, s[1], 0, 22]; }),
+          draw: (g) => {
+            SERVICES.forEach((s, i) => {
+              const [x, y] = servicePos(i);
+              const d = Math.hypot(x - 500, y - 350), ux = (x - 500) / d, uy = (y - 350) / d;
+              pen(g, C.faint, 1.6, [2, 8]); line(g, [[500 + ux * 140, 350 + uy * 150], [x - ux * 42, y - uy * 42]]);
+            });
+            phone(g, 500, 350, 0.62, (p) => oeffyMark(p, 0, 20, 40));
+          },
+          top: (g) => SERVICES.forEach((s, i) => { const [x, y] = servicePos(i); icon(g, s[0], x, y, 34, s[2]); }),
+        },
+        {
+          notes: [[132, 428, "07:00 Morning mix", 0, 104], [249, 242, "08:10 News", -60, -36], [500, 150, "15:30 AR walk", 0, -36], [751, 242, "17:00 Co-op game", 60, -36], [868, 428, "20:15 Quiz night", 0, 104]],
+          draw: (g) => {
+            pen(g, C.faint, 1.8); line(g, [[90, 520], [910, 520]]);
+            pen(g, C.dim, 2, [2, 9]); g.beginPath(); g.ellipse(500, 520, 380, 370, 0, Math.PI, TAU); g.stroke();
+            phone(g, 500, 610, 0.36);
+          },
+          top: (g) => {
+            const stops = [1.08, 1.27, 1.5, 1.73, 1.92].map((t) => [500 + 380 * Math.cos(t * Math.PI), 520 + 370 * Math.sin(t * Math.PI)]);
+            stops.slice(1, 4).forEach(([x, y], i) => { pen(g, [C.coral, C.green, C.violet][i], 2.6); ring(g, x, y, 13, 0.5); });
+            const [sx, sy] = stops[0], [mx, my] = stops[4];
+            pen(g, C.yellow, 2.6); ring(g, sx, sy, 16, 0.3);
+            for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; line(g, [[sx + Math.cos(a) * 24, sy + Math.sin(a) * 24], [sx + Math.cos(a) * 33, sy + Math.sin(a) * 33]]); }
+            pen(g, C.blue, 2.6); g.beginPath(); g.arc(mx, my, 20, 0.5 * Math.PI, 1.5 * Math.PI, false); g.arc(mx - 9, my, 15, 1.5 * Math.PI, 0.5 * Math.PI, true); g.closePath(); fillA(g, 0.3); g.stroke();
+          },
+        },
+        {
+          notes: [[500, 110, "Quiz night · 4 players", 0, -30], [301, 590, "Phones are the buzzers", 0, 84]],
+          draw: (g) => {
+            pen(g, C.w, 2.6); box(g, 250, 110, 500, 300, 14, 0.05);
+            line(g, [[440, 410], [420, 446], [580, 446], [560, 410]]);
+            pen(g, C.w, 3.5); line(g, [[296, 160], [560, 160]]);
+            [[296, 200, C.blue], [506, 200, C.coral], [296, 290, C.green], [506, 290, C.yellow]].forEach(([x, y, c]) => { pen(g, c, 2.4); box(g, x, y, 196, 70, 10, 0.12); });
+            pen(g, C.w, 2.4); ring(g, 700, 156, 20); line(g, [[700, 156], [700, 144]]);
+          },
+          top: (g) => {
+            [[330, 520, 0.9], [450, 500, 1], [570, 506, 0.95], [690, 524, 0.85]].forEach(([x, y, s]) => person(g, x, y, s));
+            pen(g, C.blue, 2.2); box(g, 290, 548, 22, 40, 5, 0.3);
+          },
+        },
+      ],
+    };
+
+    pointRoots.forEach((root) => {
+      const stages = SCENES[root.getAttribute("data-points")];
+      const stageEl = $(".pscene-stage", root), canvas = $(".pscene-canvas", root);
+      if (!stages || !canvas || !stageEl) return;
+      const ctx = canvas.getContext("2d");
+      const steps = $$(".pscene-steps button", root);
+      const bars = steps.map((b) => $("i", b));
+      const isStill = () => reduceMotion || doc.classList.contains("a11y-still");
+
+      // Each layer is drawn once into its own canvas, as glass: a wide faint band, a soft glow and a crisp line.
+      let W = 0, H = 0, DPR = 1, sc = 1, ox = 0, oy = 0, cache = [], sheenCv = null;
+      const blank = () => { const c = document.createElement("canvas"); c.width = canvas.width; c.height = canvas.height; return c; };
+      const widen = (g, m) => new Proxy(g, {
+        get: (t, k) => { const v = t[k]; return typeof v === "function" ? v.bind(t) : v; },
+        set: (t, k, v) => { t[k] = k === "lineWidth" ? v * m : v; return true; },
+      });
+      const glass = (fn) => {
+        if (!fn) return null;
+        const m = [DPR * sc, 0, 0, DPR * sc, DPR * ox, DPR * oy];
+        const line1 = blank(), band = blank(), out = blank();
+        const a = line1.getContext("2d"); a.setTransform(...m); fn(a);
+        const b = band.getContext("2d"); b.setTransform(...m); fn(widen(b, 4.5));
+        const o = out.getContext("2d");
+        o.globalAlpha = 0.12; o.drawImage(band, 0, 0);
+        o.globalCompositeOperation = "lighter";
+        if (typeof o.filter === "string") { o.globalAlpha = 0.65; o.filter = `blur(${Math.round(6 * DPR)}px)`; o.drawImage(line1, 0, 0); o.filter = "none"; }
+        else { o.globalAlpha = 0.5; o.shadowColor = "rgba(120,200,255,0.8)"; o.shadowBlur = 10 * DPR; o.drawImage(line1, 0, 0); o.shadowBlur = 0; o.shadowColor = "transparent"; }
+        o.globalAlpha = 1; o.drawImage(line1, 0, 0);
+        return out;
+      };
+      // the front layer's silhouette, at half size, cuts the base away so front objects hide what is behind
+      const solid = (g) => new Proxy(g, {
+        get: (t, k) => { const v = t[k]; return typeof v === "function" ? v.bind(t) : v; },
+        set: (t, k, v) => { if (k === "globalAlpha") return true; t[k] = k === "lineWidth" ? v * 2 : k === "strokeStyle" || k === "fillStyle" ? "#000" : v; return true; },
+      });
+      const silhouette = (fn) => {
+        if (!fn) return null;
+        const c = document.createElement("canvas"); c.width = Math.ceil(canvas.width / 2); c.height = Math.ceil(canvas.height / 2);
+        const g = c.getContext("2d"); g.setTransform(DPR * sc / 2, 0, 0, DPR * sc / 2, DPR * ox / 2, DPR * oy / 2);
+        fn(solid(g));
+        return c;
+      };
+      const layers = (i) => {
+        if (!cache[i]) {
+          cache[i] = [glass(stages[i].draw), glass(stages[i].top), silhouette(stages[i].top)];
+          // keep only the steps on screen or next in line
+          const keep = [i, cur, from, (cur + 1) % stages.length];
+          cache.forEach((_, k) => { if (!keep.includes(k)) delete cache[k]; });
+        }
+        return cache[i];
+      };
+      const resize = () => {
+        const r = canvas.getBoundingClientRect();
+        if (!r.width) return;
+        W = r.width; H = r.height;
+        DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+        sc = Math.min(W / DW, H / DH); ox = (W - DW * sc) / 2; oy = (H - DH * sc) / 2;
+        cache = []; sheenCv = blank();
+      };
+
+      // a little dust, as in the landing page hero
+      const dust = Array.from({ length: window.innerWidth < 760 ? 14 : 30 }, () => ({ x: Math.random() * DW, y: Math.random() * DH, z: Math.random(), ph: Math.random() * TAU }));
+
+      const HOLD = 2.4, MOVE = 0.85;
+      let cur = 0, from = -1, tMove = 0, tHold = 0, time = 0, last = 0, raf = 0, visible = false;
+      let ptr = null, hover = false, px = 0, py = 0, lift = 0;
+      const mark = (i) => {
+        steps.forEach((b, k) => { b.classList.toggle("is-active", k === i); if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+        bars.forEach((b, k) => { if (b) b.style.transform = `scaleX(${k < i ? 1 : 0})`; });
+      };
+      const go = (i) => {
+        if (i === cur && tMove >= MOVE) return;
+        from = cur; cur = i; tMove = isStill() ? MOVE : 0; tHold = 0;
+        mark(i); wake();
+      };
+      steps.forEach((b, k) => b.addEventListener("click", () => go(k)));
+      // a click on the drawing moves on a step, except where the whole block is a link (landing page)
+      if (!root.closest("a")) stageEl.addEventListener("click", () => go((cur + 1) % stages.length));
+
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const put = (img, dx, dy, alpha) => { if (!img) return; ctx.globalAlpha = alpha; ctx.drawImage(img, dx * DPR, dy * DPR); };
+      // offsets in CSS px: the base moves a little with the pointer, the front layer more, and lifts on hover
+      const offs = () => ({ bx: px * 5, by: py * 3, tx: px * 16, ty: py * 10 - lift * 10 });
+      const drawStep = (i, o) => {
+        const [base, top, mask] = layers(i);
+        ctx.globalCompositeOperation = "lighter";
+        put(base, o.bx, o.by, 1);
+        if (mask) { ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = 0.92; ctx.drawImage(mask, o.tx * DPR, o.ty * DPR, mask.width * 2, mask.height * 2); }
+        ctx.globalCompositeOperation = "lighter";
+        put(top, o.tx, o.ty, 1);
+      };
+      // a band of light runs over the lines; on hover it follows the pointer instead
+      const shine = (img, dx, dy, mask, mx = 0, my = 0) => {
+        if (!img) return;
+        const s = sheenCv.getContext("2d");
+        s.globalCompositeOperation = "copy"; s.globalAlpha = 1; s.drawImage(img, 0, 0);
+        s.globalCompositeOperation = "source-atop";
+        let g;
+        if (hover && ptr) {
+          const x = ptr[0] * DPR - dx * DPR, y = ptr[1] * DPR - dy * DPR;
+          g = s.createRadialGradient(x, y, 0, x, y, 170 * DPR);
+          g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(1, "rgba(255,255,255,0)");
+        } else {
+          const w = sheenCv.width, x = (((time * 0.11) % 1.5) - 0.25) * w;
+          g = s.createLinearGradient(x - 140 * DPR, 0, x + 140 * DPR, sheenCv.height * 0.35);
+          g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.5, "rgba(255,255,255,0.85)"); g.addColorStop(1, "rgba(255,255,255,0)");
+        }
+        s.fillStyle = g; s.fillRect(0, 0, sheenCv.width, sheenCv.height);
+        if (mask) { s.globalCompositeOperation = "destination-out"; s.drawImage(mask, (mx - dx) * DPR, (my - dy) * DPR, mask.width * 2, mask.height * 2); }
+        ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.7; ctx.drawImage(sheenCv, dx * DPR, dy * DPR);
+      };
+
+      const draw = () => {
+        if (!W) return;
+        const still = isStill(), o = offs(), cw = canvas.width, ch = canvas.height;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+        ctx.clearRect(0, 0, cw, ch);
+        // dust
+        ctx.globalCompositeOperation = "lighter";
+        for (const d of dust) {
+          const x = (ox + d.x * sc + px * 24 * d.z) * DPR, y = (oy + ((d.y - time * 6 * (0.4 + d.z)) % DH + DH) % DH * sc + py * 14 * d.z) * DPR;
+          ctx.globalAlpha = (0.18 + 0.22 * Math.sin(time * 1.2 + d.ph) ** 2) * (still ? 0.6 : 1);
+          ctx.fillStyle = "#cfe2f5"; ctx.fillRect(x, y, (1 + d.z) * DPR, (1 + d.z) * DPR);
+        }
+        const moveT = still ? 1 : tMove / MOVE;
+        if (moveT < 1) {
+          // the next step is scanned in from the left, the previous one is scanned away
+          const k = ease(moveT), edge = (-0.04 + 1.08 * k) * cw;
+          if (from >= 0) { ctx.save(); ctx.beginPath(); ctx.rect(edge, 0, cw - edge, ch); ctx.clip(); drawStep(from, o); ctx.restore(); }
+          ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.max(0, edge), ch); ctx.clip(); drawStep(cur, o); ctx.restore();
+          ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 1;
+          const y0 = (oy + 30 * sc) * DPR, y1 = (oy + (DH - 30) * sc) * DPR;
+          const trail = ctx.createLinearGradient(edge - 90 * DPR, 0, edge, 0);
+          trail.addColorStop(0, "rgba(92,200,255,0)"); trail.addColorStop(1, "rgba(92,200,255,0.07)");
+          ctx.fillStyle = trail; ctx.fillRect(edge - 90 * DPR, y0, 90 * DPR, y1 - y0);
+          const beam = ctx.createLinearGradient(0, y0, 0, y1);
+          beam.addColorStop(0, "rgba(160,225,255,0)"); beam.addColorStop(0.5, "rgba(160,225,255,0.9)"); beam.addColorStop(1, "rgba(160,225,255,0)");
+          ctx.fillStyle = beam; ctx.fillRect(edge - DPR, y0, 1.5 * DPR, y1 - y0);
+        } else {
+          drawStep(cur, o);
+          if (!still) { const [base, top, mask] = layers(cur); shine(base, o.bx, o.by, mask, o.tx, o.ty); shine(top, o.tx, o.ty); }
+        }
+        // labels with a leader line, once the step has settled; they move with the front layer
+        const st = stages[cur];
+        const na = still ? 1 : moveT < 1 ? 0 : Math.min(1, tHold / 0.3);
+        if (na > 0 && st.notes && W >= 520) {
+          ctx.setTransform(DPR, 0, 0, DPR, o.tx * DPR, o.ty * DPR);
+          ctx.globalCompositeOperation = "source-over";
+          const fs = Math.max(9.5, Math.min(12.5, 11 * sc + 3));
+          ctx.font = `500 ${fs}px "Geist Mono", ui-monospace, Menlo, monospace`;
+          if ("letterSpacing" in ctx) ctx.letterSpacing = "0.06em";
+          for (const [x, y, text, dx, dy] of st.notes) {
+            const x0 = ox + x * sc, y0 = oy + y * sc, x1 = x0 + dx * sc, y1 = y0 + dy * sc;
+            ctx.globalAlpha = na;
+            ctx.strokeStyle = "rgba(200,215,235,0.45)"; ctx.lineWidth = 1;
+            if (dx || Math.abs(dy) > 24) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1 - Math.sign(dy) * fs * 0.2); ctx.stroke(); }
+            ctx.fillStyle = "rgba(225,234,245,0.88)";
+            ctx.textAlign = dx > 20 ? "left" : dx < -20 ? "right" : "center";
+            ctx.textBaseline = dy < 0 ? "bottom" : "top";
+            ctx.fillText(text.toUpperCase(), x1 + (dx > 20 ? 6 : dx < -20 ? -6 : 0), y1 + (dy < 0 ? -4 : 4));
+          }
+          if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+        }
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+      };
+
+      let tiltX = 0, tiltY = 0;
+      const frame = (now) => {
+        raf = 0;
+        const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+        const still = isStill();
+        if (!still) {
+          time += dt;
+          // the pointer tilts the scene; at rest it sways slowly, like the rings on the landing page
+          const tx = ptr ? (ptr[0] / W - 0.5) * 2 : Math.sin(time * 0.23) * 0.4, ty = ptr ? (ptr[1] / H - 0.5) * 2 : Math.cos(time * 0.19) * 0.3;
+          const f = Math.min(1, dt * 3);
+          px += (tx - px) * f; py += (ty - py) * f; lift += ((hover ? 1 : 0) - lift) * Math.min(1, dt * 4);
+          if (Math.abs(tiltX - px) > 0.002 || Math.abs(tiltY - py) > 0.002) {
+            tiltX = px; tiltY = py;
+            stageEl.style.transform = `perspective(1100px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg)`;
+          }
+          if (tMove < MOVE) tMove = Math.min(MOVE, tMove + dt);
+          else if (!hover) {
+            tHold += dt;
+            if (tHold > 0.5 && !cache[(cur + 1) % stages.length]) layers((cur + 1) % stages.length);
+            const bar = bars[cur]; if (bar) bar.style.transform = `scaleX(${Math.min(1, tHold / HOLD)})`;
+            if (tHold >= HOLD) { from = cur; cur = (cur + 1) % stages.length; tMove = 0; tHold = 0; mark(cur); }
+          } else tHold = Math.max(tHold, 0.5);
+        } else {
+          tMove = MOVE; from = cur; px = py = lift = 0; stageEl.style.transform = "";
+          bars.forEach((b, k) => { if (b) b.style.transform = `scaleX(${k <= cur ? 1 : 0})`; });
+        }
+        draw();
+        if (visible && !still && !document.hidden) raf = requestAnimationFrame(frame);
+      };
+      const wake = () => { if (!raf && W) { last = 0; raf = requestAnimationFrame(frame); } };
+
+      stageEl.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); ptr = [e.clientX - r.left, e.clientY - r.top]; hover = e.pointerType === "mouse"; });
+      stageEl.addEventListener("pointerleave", () => { ptr = null; hover = false; });
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }, { rootMargin: "100px" }).observe(root);
+      document.addEventListener("visibilitychange", wake);
+      new MutationObserver(wake).observe(doc, { attributes: true, attributeFilter: ["class"] });
+      const onResize = () => { resize(); draw(); };
+      if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(stageEl);
+      else window.addEventListener("resize", onResize);
+
+      const start = () => { resize(); mark(0); if (isStill()) { tMove = MOVE; from = 0; } root.classList.add("is-ready"); wake(); draw(); };
+      // the drawings and labels use the site's fonts, so wait for them before the first frame
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(start));
+    });
+  }
 
 })();

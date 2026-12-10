@@ -91,12 +91,16 @@
 }
 
 /* Sub-brand themes */
+/* Zefwih Games: the orange scheme of the games logo (#DB691D, #FFC79C, #7E5332) */
 .theme-games {
-  --accent: #ff7a1a;
-  --accent-hi: #ffad66;
-  --accent-glow: rgba(255, 140, 50, 0.35);
-  --grad: linear-gradient(100deg, #ffe3c2 0%, #ffad66 30%, #ff7a1a 65%, #ff4d6d 100%);
-  --grad-soft: linear-gradient(135deg, rgba(255, 140, 50, 0.16), rgba(255, 77, 109, 0.08));
+  --brand: #db691d;
+  --brand-hi: #ffc79c;
+  --brand-lo: #7e5332;
+  --accent: #db691d;
+  --accent-hi: #ffc79c;
+  --accent-glow: rgba(219, 105, 29, 0.35);
+  --grad: linear-gradient(100deg, #ffc79c 0%, #db691d 55%, #7e5332 100%);
+  --grad-soft: linear-gradient(135deg, rgba(219, 105, 29, 0.16), rgba(126, 83, 50, 0.1));
 }
 .theme-neon {
   --accent: #ff3ea5;
@@ -332,7 +336,7 @@ strong { color: var(--text); font-weight: 600; }
   .split, .split--wide-left, .split--wide-right { grid-template-columns: minmax(0, 1fr); }
 }
 
-.stack { display: grid; gap: var(--gap, 20px); align-content: start; }
+.stack:where(:not(html)) { display: grid; gap: var(--gap, 20px); align-content: start; }
 .cluster { display: flex; flex-wrap: wrap; gap: var(--gap, 12px); align-items: center; }
 .sticky { position: sticky; top: calc(var(--nav-h) + 32px); }
 @media (max-width: 900px) { .sticky { position: static; } }
@@ -1006,7 +1010,7 @@ a.card:hover { transform: translateY(-4px); }
 }
 .tile--xl { grid-column: span 4; grid-row: span 2; padding: 34px; }
 .tile--wide { grid-column: span 3; }
-.tile-img, .tile-img-alt {
+.tile-img {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -1015,7 +1019,6 @@ a.card:hover { transform: translateY(-4px); }
   object-fit: cover;
   transition: transform 1.4s var(--ease-out), opacity 0.7s var(--ease-out);
 }
-.tile-img-alt { opacity: 0; }
 .tile::after {
   content: "";
   position: absolute;
@@ -1026,8 +1029,6 @@ a.card:hover { transform: translateY(-4px); }
 }
 .tile:hover { border-color: var(--line-3); }
 .tile:hover .tile-img { transform: scale(1.06); }
-.tile:hover .tile-img-alt { opacity: 1; transform: scale(1.02); }
-.tile:hover .tile-img-alt ~ .tile-img { opacity: 0; }
 .tile-tags { position: absolute; top: 20px; left: 20px; display: flex; flex-wrap: wrap; gap: 6px; }
 .tile-arrow {
   position: absolute;
@@ -2637,7 +2638,7 @@ body::after, .card::after, .frame--glow::before, .btn-primary::after, .steam-car
 
 /* hover: no lifting, tilting or zooming */
 a.card:hover, .award:hover, .icon-btn:hover, .toc a:hover, .story-feature:hover .story-visual { transform: none; }
-.tile:hover .tile-img, .award:hover .award-media img, .video:hover img, .gallery button:hover img,
+.award:hover .award-media img, .video:hover img, .gallery button:hover img,
 .field:hover .field-lens, .crew-member:hover .crew-portrait img, .bio:hover .crew-portrait img { transform: none; scale: none; }
 .gallery button:hover img { filter: none; }
 .video:hover .video-play { transform: none; }
@@ -2669,7 +2670,7 @@ a.back-link:hover .icon:has(> use) { transform: rotate(180deg) translateX(3px); 
 
 /* generous vertical rhythm: sections breathe like a long-form explainer */
 .section { padding-block: clamp(136px, 17vw, 264px); }
-.section-sm { padding-block: clamp(104px, 12.5vw, 184px); }
+.section-sm { padding-block: clamp(136px, 17vw, 264px); } /* same rhythm as .section, so every page spaces its sections like the landing page */
 .section--flush-top { padding-top: 0; }
 .title-row, .section-head { margin-bottom: clamp(56px, 7vw, 112px); }
 #awards .title-row { margin-bottom: clamp(48px, 5.5vw, 88px); }
@@ -2890,3 +2891,246 @@ html:active-view-transition .site-header { view-transition-name: site-header; }
   @supports (height: 100dvh) { html.stack main > .sheet { top: calc(100dvh - var(--h)); } }
 }
 html.a11y-still main > .sheet { position: relative !important; }
+
+/* ==========================================================================
+   Additions: pop-ups, games details, about intro, highlights
+   ========================================================================== */
+
+/* ---------- Pop-ups (dialog) ---------- */
+.popup {
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-box);
+  background: var(--bg-elev);
+  color: var(--text);
+  width: min(680px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(90vh, 880px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.popup::backdrop { background: rgba(8, 9, 12, 0.8); }
+.popup[open] { animation: popup-in 0.35s var(--ease-out); }
+@keyframes popup-in { from { opacity: 0; transform: translateY(14px); } }
+.popup-media { margin: 0; aspect-ratio: 16 / 10; background: var(--bg-elev-2); }
+.popup-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.popup-body { display: grid; gap: 16px; padding: clamp(24px, 4vw, 40px); }
+.popup-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.popup-title { margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.08; }
+.popup-body p { margin: 0; color: var(--text-2); }
+.popup-body .text-link { justify-self: start; }
+.popup-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line-2); border-radius: var(--r-ctl);
+  background: rgba(var(--bg-rgb), 0.82); color: var(--text);
+  cursor: pointer;
+}
+.popup-close:hover { background: var(--text); color: var(--bg); }
+.popup-close .icon { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .popup[open] { animation: none; } }
+
+/* tiles that open a pop-up are buttons */
+button.tile { font: inherit; color: inherit; text-align: left; cursor: pointer; appearance: none; -webkit-appearance: none; width: 100%; }
+.tile-title { display: block; }
+.bento--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bento--3 .tile { grid-column: span 1; }
+@media (max-width: 1024px) { .bento--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .bento--3 { grid-template-columns: minmax(0, 1fr); } }
+.subhead { margin: clamp(72px, 8vw, 120px) 0 clamp(28px, 3vw, 40px); font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 400; letter-spacing: -0.03em; }
+
+/* ---------- Zefwih Games details ---------- */
+.theme-games .sheet--light { --brand-hi: #b0561a; --accent-hi: #b0561a; }
+.theme-games .nav-logo img, .theme-games .footer-brand img { height: 34px; }
+/* service icons: a small playful bounce when the card is hovered or tapped */
+.svc-icon { width: 64px; height: 64px; transform-origin: 50% 80%; }
+.svc:hover .svc-icon, .svc:active .svc-icon { animation: svc-bounce 0.7s var(--ease-out); }
+@keyframes svc-bounce {
+  0% { transform: none; }
+  30% { transform: translateY(-8px) rotate(-8deg); }
+  60% { transform: translateY(0) rotate(5deg); }
+  80% { transform: rotate(-2deg); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .svc:hover .svc-icon, .svc:active .svc-icon { animation: none; } }
+.svc-row { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
+
+/* ---------- Section spacing: every section leaves the landing page's runway before the next one covers it ----------
+   Sections stick by their bottom edge and the next one slides over them, so the bottom padding is the scroll distance
+   the last line stays readable. Landing sections (.section, and .section-sm, which shares its padding) leave about 190px on
+   desktop and 110px on phones; the subpage heroes get the same. */
+:root { --runway: clamp(136px, 17vw, 264px); }
+main > :is(.page-hero, .cover-hero) { padding-bottom: var(--runway); }
+/* The Social Engineer: its in-page menu slides over the hero first and has no rounded overlap, so the hero needs that much less */
+main > .cover-hero:has(+ .subnav) { padding-bottom: calc(var(--runway) - clamp(28px, 4vw, 56px)); }
+/* A framed image marked sticky really stays beside its text on wide screens (.frame's position: relative used to win and
+   kept only the top offset, which pushed the image about 63px down into the runway); on phones it sits in the flow. */
+.frame.sticky { position: sticky; }
+@media (max-width: 900px) { .frame.sticky { position: relative; top: auto; } }
+
+/* ---------- Landing: one hover for every tile (pointer and keyboard) ---------- */
+@media (hover: hover) {
+  .tile:hover .tile-img { transform: scale(1.04); }
+}
+.tile:hover, .tile:focus-visible { border-color: color-mix(in oklab, var(--accent-hi) 55%, transparent); }
+.tile:focus-visible .tile-arrow { background: #fff; color: #000; }
+.tile::after { transition: opacity 0.5s, background 0.5s; }
+.tile:hover::after, .tile:focus-visible::after { opacity: 0.85; }
+html.a11y-still .tile .tile-img, html.a11y-still .tile:hover .tile-img { transform: none; }
+@media (prefers-reduced-motion: reduce) { .tile:hover .tile-img { transform: none; } }
+
+/* ---------- Landing: tile labels sit on photos, so they get a solid dark backing ---------- */
+.tile-tags .chip { background: rgba(14, 16, 20, 0.84); border-color: rgba(255, 255, 255, 0.24); color: #eef3f9; }
+.tile-tags .chip--accent { color: var(--accent-hi); border-color: color-mix(in oklab, var(--accent-hi) 55%, transparent); }
+
+/* ---------- Landing: "About Zefwih" button between the intro statement and the team photo ---------- */
+.intro-cta { margin-top: clamp(28px, 3.5vw, 44px); }
+
+/* ---------- Highlight pages ---------- */
+.row--static { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); cursor: default; }
+.row--static::after { display: none; }
+.row--static .row-desc { max-width: 60ch; }
+@media (max-width: 760px) { .row--static { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+/* featured story with a photo on white instead of the illustration */
+.story-bleed-visual--photo { background: #fff; overflow: hidden; }
+.story-bleed-visual--photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* ARgus: interface panels on a quiet ground */
+.panels { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 16px; }
+.panel { margin: 0; display: grid; place-items: center; padding: clamp(18px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--r-box); background: var(--bg-elev); }
+.panel img { width: 100%; height: auto; }
+.panel--b { grid-column: 2; grid-row: 1 / span 2; }
+.panel--b img { max-width: 300px; }
+@media (max-width: 760px) {
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  .panel--b { grid-column: auto; grid-row: auto; }
+}
+/* ---------- Project heroes: the story as a point cloud ([data-points]) ---------- */
+.project-hero { padding-bottom: clamp(48px, 6vw, 88px); }
+.project-hero-grid { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.pscene { position: relative; margin: 0; }
+.pscene-stage { position: relative; aspect-ratio: 10 / 7; cursor: pointer; will-change: transform; }
+.pscene-canvas { position: absolute; left: -6%; top: -5%; width: 112%; height: 110%; display: block; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+.pscene.is-ready .pscene-canvas { opacity: 1; }
+/* Landing page: the featured highlight shows its project drawing across the full width */
+.story-bleed-visual--scene { overflow: hidden; isolation: isolate; }
+.story-bleed-visual--scene::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(92, 200, 255, 0.06) 1px, transparent 1px) 50% 50% / 48px 48px, linear-gradient(90deg, rgba(92, 200, 255, 0.06) 1px, transparent 1px) 50% 50% / 48px 48px;
+  -webkit-mask: radial-gradient(ellipse at 50% 50%, #000 25%, transparent 72%); mask: radial-gradient(ellipse at 50% 50%, #000 25%, transparent 72%);
+}
+.pscene--bleed { position: absolute; inset: 0; display: grid; justify-items: center; }
+.pscene--bleed .pscene-stage { aspect-ratio: auto; width: min(100%, 1100px); height: 100%; }
+.story-bleed .pscene-stage { cursor: inherit; }
+.pscene-steps { list-style: none; margin: clamp(14px, 2vw, 28px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 18px); }
+.pscene-steps button {
+  position: relative; display: block; width: 100%; padding: 14px 0 0; border: 0; background: none; cursor: pointer; text-align: left;
+  color: var(--muted); font: 500 0.72rem/1.35 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.3s;
+}
+.pscene-steps button::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.14); }
+.pscene-steps button i { position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 2px; background: var(--accent-hi); transform: scaleX(0); transform-origin: left; }
+.pscene-steps button:hover, .pscene-steps button.is-active { color: var(--text); }
+@media (max-width: 900px) {
+  .project-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .project-hero .pscene { order: -1; margin-inline: calc(var(--gutter) * -0.5); margin-bottom: 20px; }
+  .pscene-steps { margin-inline: calc(var(--gutter) * 0.5); }
+}
+
+/* ---------- Device frames for screens ---------- */
+.device { position: relative; margin: 0; }
+.device--phone {
+  padding: 3.4%; border-radius: 14% / 6.6%; background: #0c0e12;
+  box-shadow: inset 0 0 0 1.5px #3b414b, inset 0 0 0 5px #15181d, 0 40px 60px -42px rgba(0, 0, 0, 0.6);
+}
+.device--phone > img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border-radius: 11% / 5.1%; background: #000; }
+.device--phone::after { content: ""; position: absolute; top: 3.3%; left: 50%; width: 4.4%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #000; box-shadow: inset 0 0 0 1.5px #20252d; }
+.device--phone::before { content: ""; position: absolute; right: -1.1%; top: 21%; width: 1.1%; height: 9%; border-radius: 0 3px 3px 0; background: #2b3039; }
+.device--tv { padding: 1.4%; border-radius: 10px; background: #0c0e12; box-shadow: inset 0 0 0 1.5px #3b414b, 0 40px 60px -42px rgba(0, 0, 0, 0.6); }
+.device--tv > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #000; }
+.device--tv::after { content: ""; position: absolute; left: 50%; top: 100%; width: 20%; height: 7%; transform: translateX(-50%); background: #1c2026; clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); }
+.device-cap { margin-top: 16px; color: var(--muted); font: 500 0.72rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+.sheet--light .device-cap { color: #5d626b; }
+
+/* inSURE: four screens as a staggered row of phones */
+.device-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 3vw, 48px); align-items: start; }
+.device-row > figure { margin: 0; }
+.device-row > :nth-child(even) { margin-top: clamp(28px, 6vw, 88px); }
+@media (max-width: 900px) {
+  .device-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 20px; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; }
+  .device-row::-webkit-scrollbar { display: none; }
+  .device-row > figure { flex: 0 0 min(58%, 260px); scroll-snap-align: center; }
+  .device-row > :nth-child(even) { margin-top: 0; }
+}
+
+/* Öffy: the day as a timeline of screens */
+.journey { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 2.3fr); grid-template-rows: auto auto auto; column-gap: clamp(14px, 2vw, 32px); row-gap: 16px; }
+.journey li { grid-row: span 3; display: grid; grid-template-rows: subgrid; }
+.journey li > .device { align-self: end; }
+.journey-time { font: 500 0.74rem/1 var(--font-mono); letter-spacing: 0.08em; color: var(--accent-hi); }
+.journey-text { color: var(--text-2); font-size: 0.95rem; line-height: 1.45; }
+.journey li:last-child .device--tv { margin-bottom: 8%; }
+@media (max-width: 900px) {
+  .journey { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 20px; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; align-items: end; }
+  .journey::-webkit-scrollbar { display: none; }
+  .journey li { flex: 0 0 min(52%, 230px); scroll-snap-align: center; grid-template-rows: auto 1fr auto; gap: 14px; }
+  .journey li:last-child { flex-basis: min(86%, 460px); }
+}
+
+/* ARgus, inSURE: photos framed like the AR camera view */
+.vf-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 32px); }
+@media (max-width: 760px) { .vf-duo { grid-template-columns: minmax(0, 1fr); } }
+.viewfinder { position: relative; margin: 0; padding: clamp(14px, 2vw, 24px); }
+.viewfinder img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-box); background: #fff; }
+.viewfinder::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; --c: var(--accent); --l: clamp(18px, 2.4vw, 30px); --t: 2px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--t), linear-gradient(var(--c), var(--c)) top left / var(--t) var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--t), linear-gradient(var(--c), var(--c)) top right / var(--t) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--t), linear-gradient(var(--c), var(--c)) bottom left / var(--t) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--t), linear-gradient(var(--c), var(--c)) bottom right / var(--t) var(--l);
+  background-repeat: no-repeat;
+}
+.viewfinder-tag {
+  position: absolute; top: calc(clamp(14px, 2vw, 24px) + 12px); left: calc(clamp(14px, 2vw, 24px) + 12px); display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: var(--r-ctl); background: rgba(14, 16, 20, 0.78); color: #e8edf4; font: 500 0.68rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.viewfinder-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-hi); }
+
+/* ARgus: interface panels floating in space, as the headset shows them */
+.hud { position: relative; isolation: isolate; perspective: 1400px; padding: clamp(20px, 4vw, 56px); gap: clamp(16px, 2.4vw, 32px); }
+.hud::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-box); pointer-events: none;
+  background: linear-gradient(rgba(92, 200, 255, 0.07) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(92, 200, 255, 0.07) 1px, transparent 1px) 0 0 / 44px 44px;
+  -webkit-mask: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%); mask: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%);
+}
+.hud .panel {
+  padding: clamp(14px, 2vw, 28px); border-color: rgba(92, 200, 255, 0.3);
+  background: linear-gradient(155deg, rgba(92, 200, 255, 0.08), rgba(255, 255, 255, 0.01) 60%);
+  transition: transform 0.7s var(--ease-out), border-color 0.3s;
+}
+.hud .panel--a { transform: rotateY(16deg) rotateX(3deg); transform-origin: right center; }
+.hud .panel--b { transform: rotateY(-20deg); transform-origin: left center; }
+.hud .panel--c { transform: rotateY(16deg) rotateX(-4deg); transform-origin: right center; }
+.hud .panel:hover { transform: none; border-color: rgba(92, 200, 255, 0.6); }
+@media (max-width: 760px) { .hud .panel { transform: none; } }
+
+/* ---------- Phones: less empty space above section titles, more air under images ---------- */
+@media (max-width: 900px) {
+  .split { row-gap: 56px; }
+}
+@media (max-width: 760px) {
+  .section:not(.section--flush-top) { padding-top: 84px; }
+  .section-sm:not(.section--flush-top) { padding-top: 84px; }
+  .story-bleed-copy { padding-top: 36px; }
+  .stack > :is(.frame, figure, img) + *, .bio-side + * { margin-top: 12px; }
+  .journey { row-gap: 28px; }
+  .page-hero .title-row + .rows { margin-top: 32px; }
+  /* the in-page menu: smaller links that scroll sideways inside the bar */
+  .subnav .subnav-inner { gap: 0; padding-inline: 4px; }
+  .subnav a { padding: 7px 10px; font-size: 0.8rem; }
+}
+
+/* ---------- About: the longer introduction ---------- */
+.about-intro { display: grid; gap: 1.1em; max-width: 62ch; }
+.about-intro p { margin: 0; color: var(--text-2); font-size: clamp(1.02rem, 1.25vw, 1.12rem); line-height: 1.7; }
+.about-intro p:first-child { color: var(--text); font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; }

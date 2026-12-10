@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <title>Secrets of Tannental – cover illustration</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141a26"/>
+      <stop offset="0.45" stop-color="#2c2f45"/>
+      <stop offset="0.78" stop-color="#7a4a3a"/>
+      <stop offset="1" stop-color="#db691d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="1" r="0.6">
+      <stop offset="0" stop-color="#ffc79c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffc79c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8e4f0" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#e8e4f0" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e8e4f0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="win" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd890" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffb35c" stop-opacity="0"/>
+    </radialGradient>
+    <g id="pine"><path d="M0 0 L-34 70 H-14 L-44 130 H-16 L-52 200 H52 L16 130 H44 L14 70 H34 Z"/><rect x="-6" y="198" width="12" height="22"/></g>
+    <g id="house">
+      <rect x="-60" y="-70" width="120" height="90" fill="#e7d2b0"/>
+      <path d="M-74 -68 L0 -140 L74 -68 Z" fill="#7e5332"/>
+      <path d="M-60 -40 H60 M-60 -8 H60 M-20 -70 V20 M20 -70 V20 M-60 -70 L-20 -40 M60 -70 L20 -40" stroke="#5a3a22" stroke-width="6" fill="none"/>
+      <rect x="-48" y="-32" width="20" height="20" fill="#ffc76b"/>
+      <rect x="28" y="-32" width="20" height="20" fill="#ffc76b"/>
+      <rect x="-10" y="-4" width="20" height="24" fill="#5a3a22"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect y="500" width="1600" height="500" fill="url(#glow)"/>
+  <circle cx="1210" cy="190" r="3" fill="#ffe9d6" opacity="0.8"/>
+  <circle cx="340" cy="120" r="2" fill="#ffe9d6" opacity="0.6"/>
+  <circle cx="760" cy="80" r="2.5" fill="#ffe9d6" opacity="0.7"/>
+  <circle cx="1440" cy="110" r="2" fill="#ffe9d6" opacity="0.6"/>
+
+  <!-- far ridges -->
+  <path d="M0 560 C160 470 300 500 420 450 C560 395 700 470 860 430 C1010 390 1140 440 1280 400 C1420 362 1520 420 1600 400 V1000 H0 Z" fill="#3a3348"/>
+  <path d="M0 610 C200 540 360 580 520 540 C700 495 860 560 1040 520 C1220 480 1380 540 1600 500 V1000 H0 Z" fill="#2a2a3b"/>
+
+  <!-- castle ruin on the hill (right) -->
+  <path d="M1120 620 C1200 520 1330 470 1440 480 C1520 488 1570 520 1600 540 V700 H1120 Z" fill="#20212e"/>
+  <g fill="#181a24">
+    <rect x="1330" y="380" width="58" height="120"/>
+    <rect x="1330" y="366" width="14" height="18"/><rect x="1352" y="366" width="14" height="18"/><rect x="1374" y="366" width="14" height="18"/>
+    <path d="M1388 430 H1470 V500 H1388 Z"/>
+    <path d="M1470 500 V420 L1486 430 L1480 452 L1496 470 V500 Z"/>
+  </g>
+  <rect x="1352" y="412" width="12" height="22" rx="6" fill="#db691d" opacity="0.5"/>
+
+  <!-- power plant (left) -->
+  <g>
+    <path d="M150 520 C170 500 210 490 250 470 C230 440 270 420 300 430 C320 400 370 400 380 430 C420 420 440 450 420 470" fill="#cfd3da" opacity="0.18"/>
+    <rect x="236" y="430" width="34" height="190" fill="#4b525d"/>
+    <rect x="236" y="450" width="34" height="8" fill="#e0463a" opacity="0.8"/>
+    <rect x="120" y="540" width="230" height="110" fill="#3d434d"/>
+    <rect x="300" y="500" width="110" height="150" fill="#454c57"/>
+    <g fill="#9fb4c6" opacity="0.55"><rect x="140" y="560" width="40" height="8"/><rect x="196" y="560" width="40" height="8"/><rect x="252" y="560" width="40" height="8"/><rect x="318" y="520" width="74" height="8"/></g>
+    <circle cx="253" cy="434" r="5" fill="#e0463a"/>
+  </g>
+
+  <!-- the red thread between the three places -->
+  <path d="M253 436 C420 560 620 700 800 712 C980 724 1200 600 1358 420" fill="none" stroke="#e0463a" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- forest -->
+  <g fill="#132a25">
+    <use href="#pine" transform="translate(60 520) scale(0.9)"/><use href="#pine" transform="translate(470 560) scale(0.8)"/>
+    <use href="#pine" transform="translate(540 540) scale(0.95)"/><use href="#pine" transform="translate(1060 560) scale(0.9)"/>
+    <use href="#pine" transform="translate(1130 545) scale(1)"/><use href="#pine" transform="translate(1210 575) scale(0.85)"/>
+  </g>
+  <rect y="640" width="1600" height="60" fill="url(#mist)"/>
+  <path d="M0 760 C220 700 420 730 600 700 C800 668 1000 700 1200 690 C1380 680 1500 700 1600 690 V1000 H0 Z" fill="#17302a"/>
+  <g fill="#0f221d">
+    <use href="#pine" transform="translate(30 640) scale(1.3)"/><use href="#pine" transform="translate(130 680) scale(1.1)"/>
+    <use href="#pine" transform="translate(400 690) scale(1.15)"/><use href="#pine" transform="translate(1180 680) scale(1.2)"/>
+    <use href="#pine" transform="translate(1300 650) scale(1.35)"/><use href="#pine" transform="translate(1480 670) scale(1.25)"/>
+  </g>
+
+  <!-- village -->
+  <ellipse cx="800" cy="760" rx="380" ry="120" fill="url(#win)" opacity="0.35"/>
+  <use href="#house" transform="translate(640 790) scale(0.9)"/>
+  <use href="#house" transform="translate(800 770) scale(1.15)"/>
+  <use href="#house" transform="translate(960 795) scale(0.95)"/>
+  <g transform="translate(870 690)">
+    <rect x="-16" y="-60" width="32" height="100" fill="#d9c3a0"/>
+    <path d="M-22 -58 L0 -120 L22 -58 Z" fill="#7e5332"/>
+    <rect x="-6" y="-40" width="12" height="16" fill="#ffc76b"/>
+  </g>
+
+  <!-- river -->
+  <path d="M560 1000 C640 930 760 900 820 860 C880 822 980 830 1040 800" fill="none" stroke="#6d8aa3" stroke-width="22" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- foreground and the team at the edge of the village -->
+  <path d="M0 880 C260 850 520 880 760 870 C1000 860 1280 890 1600 860 V1000 H0 Z" fill="#0d1a17"/>
+  <g fill="#0a0f12">
+    <g transform="translate(470 872)"><circle cy="-78" r="13"/><path d="M-18 -62 C-22 -30 -20 -10 -16 0 H16 C20 -10 22 -30 18 -62 C10 -68 -10 -68 -18 -62 Z"/><rect x="-14" y="-2" width="10" height="30"/><rect x="4" y="-2" width="10" height="30"/></g>
+    <g transform="translate(512 878)"><circle cy="-70" r="12"/><path d="M-16 -56 C-20 -28 -18 -8 -14 0 H14 C18 -8 20 -28 16 -56 C8 -62 -8 -62 -16 -56 Z"/><rect x="-12" y="-2" width="9" height="26"/><rect x="3" y="-2" width="9" height="26"/><rect x="14" y="-44" width="16" height="20" rx="3"/></g>
+    <g transform="translate(430 880)"><circle cy="-66" r="11"/><path d="M-15 -52 C-18 -26 -17 -8 -13 0 H13 C17 -8 18 -26 15 -52 C8 -58 -8 -58 -15 -52 Z"/><rect x="-11" y="-2" width="9" height="24"/><rect x="2" y="-2" width="9" height="24"/></g>
+  </g>
+</svg>

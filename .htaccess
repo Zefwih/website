@@ -20,6 +20,7 @@ DirectoryIndex index.html
   RewriteRule ^ai-workshop-for-companies/?$              /workshops/ai-for-companies/     [R=301,L]
   RewriteRule ^gamification-workshop/?$                  /workshops/gamification/         [R=301,L]
   RewriteRule ^social-engineering-awareness-training/?$  /workshops/social-engineering/   [R=301,L]
+  RewriteRule ^stories/logistics/?$                     /projects/argus/          [R=301,L]
   RewriteRule ^(wp-admin|wp-content|wp-includes|feed)(/.*)?$ / [R=301,L]
 </IfModule>
 

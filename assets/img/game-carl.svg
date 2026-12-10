@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <title>Carl’s Adventure – cover illustration</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8d8577"/>
+      <stop offset="0.38" stop-color="#9aa6b2"/>
+      <stop offset="0.62" stop-color="#ffd59a"/>
+      <stop offset="1" stop-color="#ffb066"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5f574c"/>
+      <stop offset="0.45" stop-color="#6f7a83"/>
+      <stop offset="0.6" stop-color="#d9a066"/>
+      <stop offset="1" stop-color="#e8b36a"/>
+    </linearGradient>
+    <g id="palm">
+      <path d="M0 0 C6 -80 4 -170 -6 -250" stroke="#7e5332" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <g fill="#3f7a4a">
+        <path d="M-6 -250 C-70 -270 -120 -240 -150 -200 C-100 -230 -50 -236 -6 -244 Z"/>
+        <path d="M-6 -250 C60 -276 120 -250 150 -206 C100 -236 50 -240 -6 -244 Z"/>
+        <path d="M-6 -250 C-40 -310 -100 -320 -130 -300 C-80 -300 -40 -284 -6 -250 Z"/>
+        <path d="M-6 -250 C30 -316 90 -326 124 -306 C76 -304 32 -286 -6 -250 Z"/>
+        <path d="M-6 -250 C-60 -250 -96 -200 -100 -160 C-74 -200 -40 -230 -6 -250 Z"/>
+      </g>
+    </g>
+    <g id="tw">
+      <rect x="-50" y="-80" width="100" height="100" fill="#d8ccb8"/>
+      <path d="M-62 -78 L0 -150 L62 -78 Z" fill="#6b5a4a"/>
+      <path d="M-50 -46 H50 M-50 -14 H50 M-16 -80 V20 M16 -80 V20 M-50 -80 L-16 -46 M50 -80 L16 -46 M-50 20 L-16 -14 M50 20 L16 -14" stroke="#5b4a3a" stroke-width="6" fill="none"/>
+      <rect x="-40" y="-40" width="16" height="18" fill="#7c8a96"/>
+      <rect x="24" y="-40" width="16" height="18" fill="#7c8a96"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+
+  <!-- the sun on the right is a film reel -->
+  <g transform="translate(1340 210)">
+    <circle r="120" fill="#ffc79c"/>
+    <circle r="120" fill="none" stroke="#db691d" stroke-width="10"/>
+    <g fill="#db691d">
+      <circle cx="0" cy="-62" r="26"/><circle cx="59" cy="-19" r="26"/><circle cx="36" cy="50" r="26"/><circle cx="-36" cy="50" r="26"/><circle cx="-59" cy="-19" r="26"/>
+      <circle r="14"/>
+    </g>
+  </g>
+
+  <!-- clouds on the left, grey -->
+  <g fill="#b5ada0" opacity="0.7">
+    <ellipse cx="220" cy="180" rx="150" ry="38"/><ellipse cx="300" cy="160" rx="90" ry="40"/>
+    <ellipse cx="560" cy="120" rx="110" ry="28"/>
+  </g>
+
+  <!-- old world: a Swabian market town -->
+  <path d="M0 620 C120 590 260 600 420 610 C520 616 620 600 700 610 V1000 H0 Z" fill="#6e665a"/>
+  <g transform="translate(330 470)">
+    <rect x="-26" y="-180" width="52" height="300" fill="#c9bca6"/>
+    <path d="M-34 -176 L0 -280 L34 -176 Z" fill="#5f4f40"/>
+    <circle cy="-120" r="16" fill="#efe6d4" stroke="#5b4a3a" stroke-width="4"/>
+  </g>
+  <use href="#tw" transform="translate(120 600) scale(1.1)"/>
+  <use href="#tw" transform="translate(240 620)"/>
+  <use href="#tw" transform="translate(440 610) scale(1.05)"/>
+  <use href="#tw" transform="translate(560 630) scale(0.9)"/>
+
+  <!-- new world: palms and a studio gate -->
+  <path d="M900 640 C1040 610 1200 620 1360 600 C1460 588 1540 596 1600 600 V1000 H900 Z" fill="#e8b36a"/>
+  <use href="#palm" transform="translate(1000 640) scale(0.9)"/>
+  <use href="#palm" transform="translate(1530 620) scale(1.05)"/>
+  <g transform="translate(1260 640)">
+    <rect x="-150" y="-220" width="40" height="220" fill="#fff1de"/>
+    <rect x="110" y="-220" width="40" height="220" fill="#fff1de"/>
+    <path d="M-160 -220 C-100 -300 100 -300 160 -220 Z" fill="#fff1de"/>
+    <path d="M-110 -222 C-60 -270 60 -270 110 -222" fill="none" stroke="#db691d" stroke-width="12"/>
+    <rect x="-150" y="-30" width="40" height="30" fill="#db691d"/>
+    <rect x="110" y="-30" width="40" height="30" fill="#db691d"/>
+  </g>
+  <!-- spotlights -->
+  <path d="M1120 640 L980 240 L1040 230 Z" fill="#fff4e0" opacity="0.35"/>
+  <path d="M1400 640 L1500 250 L1560 262 Z" fill="#fff4e0" opacity="0.35"/>
+
+  <!-- the sea between them -->
+  <path d="M640 640 C720 620 820 630 920 640 V700 H640 Z" fill="#6f8fa8"/>
+  <path d="M700 646 H760 M800 652 H860 M680 664 H730" stroke="#dfe8ef" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <g transform="translate(790 628)">
+    <path d="M-50 0 H50 L36 18 H-36 Z" fill="#3b3a45"/>
+    <rect x="-8" y="-36" width="14" height="36" fill="#3b3a45"/>
+    <rect x="-8" y="-36" width="14" height="8" fill="#db691d"/>
+    <path d="M6 -40 C20 -56 40 -58 56 -52" stroke="#d6d0c6" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- the road from one world to the other -->
+  <path d="M0 1000 C200 860 420 790 700 760 C980 730 1240 740 1600 700 V760 C1260 800 1010 800 780 830 C520 864 320 920 220 1000 Z" fill="url(#ground)" opacity="0.95"/>
+  <path d="M0 1000 C200 860 420 790 700 760 C980 730 1240 740 1600 700" fill="none" stroke="#4f483f" stroke-width="4" opacity="0.4"/>
+
+  <!-- Carl: a small traveller in a bowler hat, walking right with his trunk -->
+  <g transform="translate(760 790)">
+    <ellipse cx="0" cy="96" rx="60" ry="10" fill="#3b3a45" opacity="0.25"/>
+    <path d="M-12 40 L-30 92 H-16 L0 52 Z" fill="#2b2a33"/>
+    <path d="M8 40 L22 92 H36 L20 40 Z" fill="#2b2a33"/>
+    <path d="M-22 -40 C-26 0 -22 30 -16 46 H26 C30 30 32 0 26 -40 C14 -50 -10 -50 -22 -40 Z" fill="#3b3a45"/>
+    <path d="M-4 -44 L2 -20 L8 -44 Z" fill="#fff1de"/>
+    <circle cx="2" cy="-62" r="20" fill="#f0c8a0"/>
+    <rect x="-20" y="-88" width="44" height="8" rx="4" fill="#26252c"/>
+    <path d="M-12 -84 C-12 -108 16 -108 16 -84 Z" fill="#26252c"/>
+    <path d="M24 -30 C44 -10 52 10 54 30" stroke="#3b3a45" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <g transform="translate(36 30)">
+      <rect x="0" y="0" width="76" height="52" rx="6" fill="#7e5332"/>
+      <rect x="0" y="16" width="76" height="6" fill="#5a3a22"/>
+      <rect x="30" y="-10" width="16" height="12" rx="4" fill="none" stroke="#5a3a22" stroke-width="5"/>
+      <rect x="8" y="30" width="10" height="10" fill="#db691d"/>
+    </g>
+  </g>
+
+  <!-- a clapperboard waiting at the end of the road -->
+  <g transform="translate(1440 790) rotate(-6)">
+    <rect x="-60" y="-10" width="120" height="80" rx="4" fill="#26252c"/>
+    <path d="M-60 -30 L60 -48 L62 -30 L-58 -12 Z" fill="#26252c"/>
+    <path d="M-40 -33 L-24 -14 M-8 -38 L8 -18 M24 -42 L40 -22" stroke="#fff1de" stroke-width="8"/>
+    <rect x="-46" y="8" width="92" height="6" fill="#fff1de" opacity="0.6"/>
+    <rect x="-46" y="26" width="60" height="6" fill="#fff1de" opacity="0.6"/>
+  </g>
+</svg>

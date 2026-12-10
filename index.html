@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=98c2349075">
-<script src="/assets/js/site.js?v=dcdd29263e" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=e0a9dd2cdf">
+<script src="/assets/js/site.js?v=6a6c40fd8e" defer></script>
 <!-- /@head -->
 <script type="application/ld+json">
 {
@@ -108,9 +108,17 @@
             Highlights <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-down"/></svg>
           </button>
           <div class="dropdown" id="dd-highlights">
-            <a class="dd-link" href="/stories/logistics/">
-              <span class="dd-thumb dd-thumb--rings" aria-hidden="true"></span>
-              <span class="dd-text"><span class="dd-title">Success Story: Logistics</span><span class="dd-desc">Human-centered automation for one of the world’s largest logistics companies.</span></span>
+            <a class="dd-link" href="/projects/argus/">
+              <img class="dd-thumb" src="/assets/img/argus-key.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">ARgus</span><span class="dd-desc">Damage checks guided in AR, first for air cargo.</span></span>
+            </a>
+            <a class="dd-link" href="/projects/insure/">
+              <img class="dd-thumb" src="/assets/img/insure-closeup.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">inSURE</span><span class="dd-desc">Insurance contracts explained in augmented reality.</span></span>
+            </a>
+            <a class="dd-link" href="/projects/oeffy/">
+              <img class="dd-thumb" src="/assets/img/oeffy-key.svg" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">Öffy</span><span class="dd-desc">A personal platform for public media.</span></span>
             </a>
             <a class="dd-link" href="/projects/the-social-engineer/">
               <img class="dd-thumb" src="/assets/img/tse-artwork-3.webp" alt="" loading="lazy" width="54" height="54">
@@ -121,11 +129,11 @@
               <span class="dd-text"><span class="dd-title">Neon Music Drums</span><span class="dd-desc">A VR rhythm game set in a colorful space environment.</span></span>
             </a>
             <a class="dd-link" href="/projects/fainance-democratized/">
-              <img class="dd-thumb" src="/assets/img/fainance-usable.webp" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/fainance-key.svg" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Fainance Democratized</span><span class="dd-desc">AI in finance, made usable for everyone.</span></span>
             </a>
             <a class="dd-link" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">
-              <img class="dd-thumb" src="/assets/img/zefwih-research.webp" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/research-assets-key.svg" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Unity Research Assets <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></span><span class="dd-desc">Our research toolkits on the Unity Asset Store.</span></span>
             </a>
             <div class="dd-footer">
@@ -166,7 +174,9 @@
     <li style="--i:3">
       <a class="mm-link" href="/#highlights">Highlights</a>
       <ul class="mm-sub" role="list">
-        <li><a href="/stories/logistics/">Success Story: Logistics</a></li>
+        <li><a href="/projects/argus/">ARgus</a></li>
+        <li><a href="/projects/insure/">inSURE</a></li>
+        <li><a href="/projects/oeffy/">Öffy</a></li>
         <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
         <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
         <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>
@@ -216,14 +226,13 @@
   <section class="section sheet sheet--light" id="intro" aria-labelledby="intro-title">
     <div class="container">
       <h2 id="intro-title" class="reveal" data-reveal="words">Behind every project: more than a decade of human–computer interaction research, in industry and academia.</h2>
-
+      <div class="intro-cta">
+        <a class="btn btn-primary btn-lg magnetic" href="/about/">About Zefwih <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></a>
+      </div>
     </div>
     <figure class="bleed reveal mt-xl">
       <img src="/assets/img/team-discussing-2.webp" alt="A team prototyping together around a table, one person wearing a VR headset" width="1280" height="720" loading="lazy" data-parallax="30" class="parallax-img" style="object-position:50% 30%">
     </figure>
-    <div class="container intro-foot">
-      <a class="text-link" href="/about/">About Zefwih <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></a>
-    </div>
   </section>
 
   <!-- ===================== FIELDS ===================== -->
@@ -248,11 +257,11 @@
           <h3 class="field-title">Industry &amp; robotics</h3>
           <p>Robots and production lines that workers can oversee and steer.</p>
         </article>
-        <a class="field" id="logistics" href="/stories/logistics/" data-scene-zone>
+        <a class="field" id="logistics" href="/projects/argus/" data-scene-zone>
           <div class="field-lens" data-scene="logistics"></div>
           <h3 class="field-title">Logistics</h3>
           <p>Operator tools for high-throughput hubs, from AR assistance to automated sorting.</p>
-          <span class="text-link">Success story <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
+          <span class="text-link">ARgus <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
         </a>
         <a class="field" id="security" href="/projects/the-social-engineer/" data-scene-zone>
           <div class="field-lens" data-scene="security"></div>
@@ -312,14 +321,16 @@
 
     </div>
 
-    <!-- Featured story: the visual is an illustration until the project imagery is supplied -->
-    <a class="story-bleed reveal" href="/stories/logistics/" data-scene-zone>
-      <div class="story-bleed-visual" data-scene="logistics" data-shape="rect"></div>
+    <!-- Featured: the first of the highlights, in order of importance -->
+    <a class="story-bleed reveal" href="/projects/argus/">
+      <div class="story-bleed-visual story-bleed-visual--scene">
+        <figure class="pscene pscene--bleed" data-points="uld" aria-hidden="true"><div class="pscene-stage"><canvas class="pscene-canvas"></canvas></div></figure>
+      </div>
       <div class="container story-bleed-copy">
-        <h3 class="h3">Human-centered automation for one of the world’s largest logistics companies</h3>
+        <h3 class="h3">Damage checks, guided in augmented reality</h3>
         <div class="story-bleed-side">
-          <span class="eyebrow">Success story</span>
-          <p>Making intelligent systems on the hub floor understandable to the people who run them.</p>
+          <span class="eyebrow">ARgus</span>
+          <p>First use case: air-cargo containers at the airport, with Germany’s largest logistics company.</p>
           <span class="text-link">Read the story <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
         </div>
       </div>
@@ -328,9 +339,40 @@
     <div class="container">
 
       <div class="bento" data-stagger>
+        <a class="tile tile--wide" href="/projects/insure/">
+          <img class="tile-img" src="/assets/img/insure-hero.webp" alt="A smartphone explaining a paper insurance contract in augmented reality" loading="lazy" width="1600" height="900">
+          <div class="tile-tags"><span class="chip chip--accent">AR app</span><span class="chip">Insurance</span></div>
+          <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
+          <h3 class="tile-title">inSURE</h3>
+          <p class="tile-desc">Insurance contracts explained in augmented reality – with one of Germany’s largest insurance companies.</p>
+        </a>
+        <a class="tile tile--wide" href="/projects/oeffy/">
+          <img class="tile-img" src="/assets/img/oeffy-key.svg" alt="Illustration: the Öffy home screen with its seven services" loading="lazy" width="1200" height="1200" style="object-position:50% 22%">
+          <div class="tile-tags"><span class="chip chip--accent">Platform concept</span><span class="chip">Media</span></div>
+          <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
+          <h3 class="tile-title">Öffy</h3>
+          <p class="tile-desc">A personal platform for public media – with Europe’s second-largest public broadcaster.</p>
+        </a>
+        <button class="tile" type="button" data-popup="pop-duplicity" aria-haspopup="dialog">
+          <img class="tile-img" src="/assets/img/duplicity-key.svg" alt="" loading="lazy" width="1600" height="1000">
+          <div class="tile-tags"><span class="chip">Digital twin</span></div>
+          <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-plus"/></svg></span>
+          <span class="tile-title">DupliCity</span>
+        </button>
+        <button class="tile" type="button" data-popup="pop-galeriaverse" aria-haspopup="dialog">
+          <img class="tile-img" src="/assets/img/galeriaverse.webp" alt="" loading="lazy" width="1200" height="750">
+          <div class="tile-tags"><span class="chip">Augmented retail</span></div>
+          <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-plus"/></svg></span>
+          <span class="tile-title">GaleriaVerse</span>
+        </button>
+        <button class="tile" type="button" data-popup="pop-navistride" aria-haspopup="dialog">
+          <img class="tile-img" src="/assets/img/navistride-key.svg" alt="" loading="lazy" width="1600" height="1000">
+          <div class="tile-tags"><span class="chip">Accessibility</span></div>
+          <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-plus"/></svg></span>
+          <span class="tile-title">NaviStride</span>
+        </button>
         <a class="tile tile--xl" href="/projects/the-social-engineer/">
-          <img class="tile-img-alt" src="/assets/img/tse-header.webp" alt="" loading="lazy" width="1500" height="500" style="object-fit:contain;background:#0b1220">
-          <img class="tile-img" src="/assets/img/tse-artwork-1.webp" alt="A player in a VR headset infiltrating a virtual office in The Social Engineer" loading="lazy" width="1920" height="1081">
+          <img class="tile-img" src="/assets/img/tse-artwork-1-wide.webp" alt="A player in a VR headset infiltrating a virtual office in The Social Engineer" loading="lazy" width="1360" height="1081" style="object-position:50% 15%">
           <div class="tile-tags"><span class="chip chip--accent">VR Game</span><span class="chip">Serious Games</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">The Social Engineer</h3>
@@ -343,27 +385,18 @@
           <h3 class="tile-title">Empathy Workshop</h3>
         </a>
         <a class="tile" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">
-          <img class="tile-img-alt" src="/assets/img/zefwih-research.webp" alt="" loading="lazy" width="1200" height="800">
-          <img class="tile-img" src="/assets/img/research-assets-qoolkit.webp" alt="Qoolkit questionnaire toolkit for VR research in Unity" loading="lazy" width="420" height="280">
+          <img class="tile-img" src="/assets/img/research-assets-key.svg" alt="Illustration: a questionnaire in VR, answered with a controller and exported as a CSV table" loading="lazy" width="1600" height="1000">
           <div class="tile-tags"><span class="chip">Unity Asset Store</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></span>
           <h3 class="tile-title">Unity Research Assets</h3>
         </a>
-        <a class="tile" href="#awards">
-          <img class="tile-img" src="/assets/img/insure-project.webp" alt="Illustration of the inSURE insurance app concept" loading="lazy" width="1280" height="720">
-          <div class="tile-tags"><span class="chip">Consulting &amp; Ideation</span></div>
-          <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-down"/></svg></span>
-          <h3 class="tile-title">Innovation Challenge Wins</h3>
-        </a>
-        <a class="tile" href="/projects/fainance-democratized/">
-          <img class="tile-img-alt" src="/assets/img/fainance-logo.webp" alt="" loading="lazy" width="1000" height="237" style="object-fit:contain;padding:40px;background:#0b1626">
-          <img class="tile-img" src="/assets/img/fainance-usable.webp" alt="Illustration of a robot presenting trading charts" loading="lazy" width="1400" height="889">
+        <a class="tile tile--wide" href="/projects/fainance-democratized/">
+          <img class="tile-img" src="/assets/img/fainance-key.svg" alt="Illustration: an app card with a price chart and an AI suggestion, next to a watchlist" loading="lazy" width="1600" height="1000">
           <div class="tile-tags"><span class="chip">AI in Finance</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">Fainance Democratized</h3>
         </a>
-        <a class="tile" href="/projects/neon-music-drums/">
-          <img class="tile-img-alt" src="/assets/img/nmd-logo-banner.webp" alt="" loading="lazy" width="1200" height="627">
+        <a class="tile tile--wide" href="/projects/neon-music-drums/">
           <img class="tile-img" src="/assets/img/nmd-screen-1.webp" alt="Glowing neon drums in Neon Music Drums" loading="lazy" width="1920" height="1080">
           <div class="tile-tags"><span class="chip">VR Rhythm Game</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
@@ -468,7 +501,7 @@
           <h3 class="aw-name">Sustainable Solutions for Future Logistics</h3>
           <span class="aw-meta">Innovate2030 Challenge, set by Europe’s largest engineering and technology group</span>
           <span class="aw-go" aria-hidden="true"></span>
-          <span class="aw-thumb"><img src="/assets/img/award-uld-check-ar.webp" alt="" width="500" height="500" loading="lazy"></span>
+          <span class="aw-thumb"><img src="/assets/img/award-argus.webp" alt="" width="500" height="500" loading="lazy"></span>
         </div>
       </li>
       <li class="aw-row reveal" id="award-innovate2030-mobility">
@@ -548,6 +581,34 @@
     </div>
   </section>
 
+  <!-- Pop-ups for the highlights without a page of their own -->
+  <dialog class="popup" id="pop-duplicity" aria-labelledby="pop-duplicity-title">
+    <figure class="popup-media"><img src="/assets/img/duplicity-key.svg" alt="Illustration: a city district model with suggested measures – charging points, a restricted lane, a bike lane, and new trees – and the quality-of-life score they raise" width="1600" height="1000" loading="lazy"></figure>
+    <div class="popup-body">
+      <div class="popup-tags"><span class="chip chip--accent">Award winner</span><span class="chip">Digital twin</span><span class="chip">2022</span></div>
+      <h2 class="popup-title" id="pop-duplicity-title">DupliCity</h2>
+      <p>DupliCity turns traffic and map data into a digital twin of a city district and scores it on a quality-of-life index – from infrastructure and health to sustainability. It suggests measures such as new trees, charging points, bike lanes, or better public transport, and predicts the effect of each before anything is built. Planners get fast, transparent answers where manual planning is slow and reactive.</p>
+    </div>
+    <button class="popup-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"/></svg></button>
+  </dialog>
+  <dialog class="popup" id="pop-galeriaverse" aria-labelledby="pop-galeriaverse-title">
+    <figure class="popup-media"><img src="/assets/img/galeriaverse.webp" alt="GaleriaVerse concept render: a shopper follows an AR arrow through a department store atrium" width="1200" height="750" loading="lazy"></figure>
+    <div class="popup-body">
+      <div class="popup-tags"><span class="chip">Augmented retail</span><span class="chip">2021</span></div>
+      <h2 class="popup-title" id="pop-galeriaverse-title">GaleriaVerse</h2>
+      <p>GaleriaVerse reimagines the department store as a place where online and in-store shopping meet. Through a phone app, smart displays, or AR glasses, visitors get guided routes, product details, virtual try-ons, and themed experiences – from dining to travel previews. A visit becomes something worth making, not just another purchase.</p>
+    </div>
+    <button class="popup-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"/></svg></button>
+  </dialog>
+  <dialog class="popup" id="pop-navistride" aria-labelledby="pop-navistride-title">
+    <figure class="popup-media"><img src="/assets/img/navistride-key.svg" alt="Illustration: a runner with a chest harness on a path at dusk; the app scans the path ahead, marks a cone and says “Path bends left”" width="1600" height="1000" loading="lazy"></figure>
+    <div class="popup-body">
+      <div class="popup-tags"><span class="chip">Accessibility</span><span class="chip">Mobile app</span><span class="chip">2025</span></div>
+      <h2 class="popup-title" id="pop-navistride-title">NaviStride</h2>
+      <p>NaviStride is a smartphone app that guides blind and low-vision runners without a human guide. A chest-worn phone detects the path and obstacles on the device and gives short spoken cues timed to the runner’s stride, woven into a generated soundtrack so guidance never interrupts the music. It opens up safer, independent outdoor training for visually impaired athletes.</p>
+    </div>
+    <button class="popup-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"/></svg></button>
+  </dialog>
 </main>
 
 <!-- @footer -->
@@ -593,7 +654,9 @@
       <div class="footer-col">
         <h3>Highlights</h3>
         <ul role="list">
-          <li><a href="/stories/logistics/">Success Story: Logistics</a></li>
+          <li><a href="/projects/argus/">ARgus</a></li>
+          <li><a href="/projects/insure/">inSURE</a></li>
+          <li><a href="/projects/oeffy/">Öffy</a></li>
           <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
           <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
           <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>

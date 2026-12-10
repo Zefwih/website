@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <title>Vision Impairment Game – cover illustration</title>
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c3560"/>
+      <stop offset="0.6" stop-color="#4d6fa6"/>
+      <stop offset="1" stop-color="#e3a070"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c3640"/>
+      <stop offset="1" stop-color="#0c1b21"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd890" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffd890" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2c3b45"/>
+      <stop offset="1" stop-color="#3f515d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- the corridor seen from inside the elevator; vanishing point at 800,430 -->
+  <rect width="1600" height="1000" fill="#0b161c"/>
+  <!-- ceiling -->
+  <path d="M260 120 H1340 L880 400 H720 Z" fill="#102229"/>
+  <!-- left wall -->
+  <path d="M260 120 L720 400 V500 L260 860 Z" fill="#14303a"/>
+  <!-- right wall: windows to the evening sky -->
+  <path d="M1340 120 L880 400 V500 L1340 860 Z" fill="#0f252d"/>
+  <path d="M1300 190 L900 418 V478 L1300 790 Z" fill="url(#dusk)"/>
+  <g stroke="#0f252d" stroke-width="10">
+    <path d="M1180 260 V692"/><path d="M1060 330 V598"/><path d="M970 381 V528"/>
+  </g>
+  <g fill="#ffe2a8" opacity="0.8">
+    <rect x="1220" y="560" width="10" height="8"/><rect x="1250" y="590" width="8" height="8"/><rect x="1110" y="520" width="8" height="6"/>
+    <rect x="1130" y="540" width="6" height="6"/><rect x="1000" y="470" width="6" height="5"/><rect x="1240" y="620" width="10" height="8"/>
+  </g>
+  <!-- floor -->
+  <path d="M720 500 H880 L1340 860 H260 Z" fill="url(#floor)"/>
+  <!-- end wall with a door -->
+  <rect x="720" y="400" width="160" height="100" fill="#1a3b46"/>
+  <rect x="784" y="436" width="32" height="64" fill="#0d1d24"/>
+  <!-- warm ceiling lights and their glow on the floor -->
+  <g fill="#ffd27a">
+    <path d="M700 170 H900 L880 190 H720 Z"/>
+    <path d="M745 268 H855 L846 280 H754 Z"/>
+    <path d="M770 330 H830 L826 338 H774 Z"/>
+    <path d="M784 368 H816 L814 373 H786 Z"/>
+  </g>
+  <path d="M720 190 H880 L1040 760 H560 Z" fill="url(#beam)" opacity="0.5"/>
+  <!-- desks along the left wall -->
+  <g fill="#0e2228">
+    <path d="M330 640 L520 520 V560 L330 690 Z"/><path d="M560 500 L660 440 V462 L560 526 Z"/>
+  </g>
+  <g fill="#3fbfb0" opacity="0.5"><path d="M360 600 L440 552 V590 L360 640 Z"/></g>
+  <!-- a sticky note on the wall -->
+  <path d="M600 360 L640 380 V420 L600 402 Z" fill="#ffd84a"/>
+  <!-- an arrow on the floor pointing ahead -->
+  <path d="M760 780 L800 650 L840 780 L812 780 L812 860 L788 860 L788 780 Z" fill="#9fe0d6" opacity="0.65"/>
+  <!-- a warning cone: two colours and two shapes, so it never relies on colour alone -->
+  <g transform="translate(1060 760)">
+    <ellipse cy="64" rx="70" ry="14" fill="#000" opacity="0.35"/>
+    <rect x="-64" y="46" width="128" height="18" rx="4" fill="#26333a"/>
+    <path d="M-44 46 L-8 -90 H0 V46 Z" fill="#db691d"/>
+    <path d="M0 46 V-90 H8 L44 46 Z" fill="#3cb371"/>
+    <path d="M-32 0 H32 L27 -20 H-27 Z" fill="#fff4e6"/>
+    <circle cx="-16" cy="22" r="7" fill="#fff4e6"/>
+    <path d="M10 28 L18 14 L26 28 Z" fill="#fff4e6"/>
+  </g>
+
+  <!-- elevator frame and open doors in the foreground -->
+  <path d="M0 0 H1600 V1000 H1340 V120 H260 V1000 H0 Z" fill="#1d2a32"/>
+  <path d="M120 0 H260 V1000 H120 Z" fill="url(#door)"/>
+  <path d="M1340 0 H1480 V1000 H1340 Z" fill="url(#door)"/>
+  <rect x="250" y="110" width="1100" height="14" fill="#55707e"/>
+  <rect x="246" y="110" width="14" height="890" fill="#55707e"/>
+  <rect x="1340" y="110" width="14" height="890" fill="#55707e"/>
+  <g transform="translate(1410 470)">
+    <rect x="-26" y="-60" width="52" height="120" rx="6" fill="#26353e"/>
+    <circle cy="-26" r="13" fill="#ffd27a"/>
+    <circle cy="22" r="13" fill="#3d4e58"/>
+    <path d="M-6 -24 L0 -33 L6 -24 Z" fill="#26353e"/>
+  </g>
+  <!-- elevator floor -->
+  <path d="M260 860 H1340 L1600 1000 H0 Z" fill="#141e24"/>
+
+  <!-- two people seen from behind, about to step out -->
+  <g fill="#070d11">
+    <g transform="translate(640 1000)">
+      <circle cy="-300" r="40"/>
+      <path d="M-70 -250 C-90 -180 -96 -80 -92 0 H92 C96 -80 90 -180 70 -250 C40 -270 -40 -270 -70 -250 Z"/>
+    </g>
+    <g transform="translate(905 1000)">
+      <circle cy="-282" r="36"/>
+      <path d="M-62 -236 C-80 -170 -86 -76 -84 0 H84 C86 -76 80 -170 62 -236 C34 -254 -34 -254 -62 -236 Z"/>
+      <path d="M-30 -318 C-10 -336 24 -332 34 -306" stroke="#070d11" stroke-width="16" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#ffd27a" stroke-opacity="0.35" stroke-width="3">
+    <path d="M600 712 C610 704 626 700 640 700"/>
+    <path d="M868 730 C878 722 892 718 905 718"/>
+  </g>
+</svg>

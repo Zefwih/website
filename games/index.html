@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Zefwih Games – Exploring Worlds, Empowering Play</title>
 <meta name="description" content="Zefwih Games designs and builds serious games, simulations, and VR, AR, mobile, and desktop games, grounded in human–computer interaction research.">
+<meta name="x-brand" content="games">
 <meta name="x-og-image" content="/assets/og/tse-artwork-2.jpg">
 <!-- @head -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,8 +27,8 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=98c2349075">
-<script src="/assets/js/site.js?v=dcdd29263e" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=e0a9dd2cdf">
+<script src="/assets/js/site.js?v=6a6c40fd8e" defer></script>
 <!-- /@head -->
 </head>
 <body class="theme-games">
@@ -36,8 +37,8 @@
 <header class="site-header">
   <div class="container nav">
     <a class="nav-logo" href="/" aria-label="Zefwih – Home">
-      <img class="logo-on-dark" src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216">
-      <img class="logo-on-light" src="/assets/img/logo-dark.webp" alt="" aria-hidden="true" width="640" height="216" decoding="async">
+      <img class="logo-on-dark" src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220">
+      <img class="logo-on-light" src="/assets/img/games-logo-dark.webp" alt="" aria-hidden="true" width="660" height="220" decoding="async">
     </a>
 
     <nav aria-label="Main">
@@ -83,9 +84,17 @@
             Highlights <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-down"/></svg>
           </button>
           <div class="dropdown" id="dd-highlights">
-            <a class="dd-link" href="/stories/logistics/">
-              <span class="dd-thumb dd-thumb--rings" aria-hidden="true"></span>
-              <span class="dd-text"><span class="dd-title">Success Story: Logistics</span><span class="dd-desc">Human-centered automation for one of the world’s largest logistics companies.</span></span>
+            <a class="dd-link" href="/projects/argus/">
+              <img class="dd-thumb" src="/assets/img/argus-key.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">ARgus</span><span class="dd-desc">Damage checks guided in AR, first for air cargo.</span></span>
+            </a>
+            <a class="dd-link" href="/projects/insure/">
+              <img class="dd-thumb" src="/assets/img/insure-closeup.webp" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">inSURE</span><span class="dd-desc">Insurance contracts explained in augmented reality.</span></span>
+            </a>
+            <a class="dd-link" href="/projects/oeffy/">
+              <img class="dd-thumb" src="/assets/img/oeffy-key.svg" alt="" loading="lazy" width="54" height="54">
+              <span class="dd-text"><span class="dd-title">Öffy</span><span class="dd-desc">A personal platform for public media.</span></span>
             </a>
             <a class="dd-link" href="/projects/the-social-engineer/">
               <img class="dd-thumb" src="/assets/img/tse-artwork-3.webp" alt="" loading="lazy" width="54" height="54">
@@ -96,11 +105,11 @@
               <span class="dd-text"><span class="dd-title">Neon Music Drums</span><span class="dd-desc">A VR rhythm game set in a colorful space environment.</span></span>
             </a>
             <a class="dd-link" href="/projects/fainance-democratized/">
-              <img class="dd-thumb" src="/assets/img/fainance-usable.webp" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/fainance-key.svg" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Fainance Democratized</span><span class="dd-desc">AI in finance, made usable for everyone.</span></span>
             </a>
             <a class="dd-link" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">
-              <img class="dd-thumb" src="/assets/img/zefwih-research.webp" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/research-assets-key.svg" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Unity Research Assets <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></span><span class="dd-desc">Our research toolkits on the Unity Asset Store.</span></span>
             </a>
             <div class="dd-footer">
@@ -141,7 +150,9 @@
     <li style="--i:3">
       <a class="mm-link" href="/#highlights">Highlights</a>
       <ul class="mm-sub" role="list">
-        <li><a href="/stories/logistics/">Success Story: Logistics</a></li>
+        <li><a href="/projects/argus/">ARgus</a></li>
+        <li><a href="/projects/insure/">inSURE</a></li>
+        <li><a href="/projects/oeffy/">Öffy</a></li>
         <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
         <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
         <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>
@@ -209,19 +220,27 @@
         <h2 id="services-title" class="h2">From concept to playable game</h2>
       </div>
       <div class="grid grid-3" data-stagger>
-        <article class="card">
+        <article class="card svc">
+          <img class="svc-icon" src="/assets/img/svc-idea-games.webp" alt="" width="160" height="160" loading="lazy">
           <h3 class="card-title">Serious &amp; educational games</h3>
           <p>Games and simulations that teach and train, grounded in research on learning and behavior change.</p>
         </article>
-        <article class="card">
+        <article class="card svc">
+          <img class="svc-icon" src="/assets/img/svc-consult-games.webp" alt="" width="160" height="160" loading="lazy">
           <h3 class="card-title">Game consulting &amp; co-development</h3>
           <p>For studios, research labs, and organizations: concept development, interaction design, and user testing.</p>
         </article>
-        <article class="card">
+        <article class="card svc">
+          <img class="svc-icon" src="/assets/img/svc-media-games.webp" alt="" width="160" height="160" loading="lazy">
           <h3 class="card-title">Game development &amp; prototyping</h3>
           <p>Immersive prototypes and full-scale games for research, education, or entertainment – built in fast iterations.</p>
         </article>
       </div>
+      <a class="row svc-row" href="/workshops/gamification/">
+        <span class="row-title">Gamification Workshop</span>
+        <span class="row-desc">Bring game mechanics into your own training, product, or content – in a hands-on session for your team.</span>
+        <span class="row-cta">Learn more <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
+      </a>
     </div>
   </section>
 
@@ -247,6 +266,31 @@
           <h3 class="tile-title">Neon Music Drums</h3>
           <p class="tile-desc">A VR rhythm game: hit glowing neon drums to the beat.</p>
         </a>
+      </div>
+
+      <h3 class="subhead" id="in-development">In development</h3>
+      <div class="bento bento--3" data-stagger>
+        <button class="tile" type="button" data-popup="pop-tannental" aria-haspopup="dialog">
+          <img class="tile-img" src="/assets/img/game-tannental.svg" alt="" loading="lazy" width="1600" height="1000">
+          <div class="tile-tags"><span class="chip chip--accent">In development</span></div>
+          <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-plus"/></svg></span>
+          <span class="tile-title">Secrets of Tannental</span>
+          <span class="tile-desc">A social engineering mystery in the Black Forest.</span>
+        </button>
+        <button class="tile" type="button" data-popup="pop-carl" aria-haspopup="dialog">
+          <img class="tile-img" src="/assets/img/game-carl.svg" alt="" loading="lazy" width="1600" height="1000">
+          <div class="tile-tags"><span class="chip chip--accent">In development</span></div>
+          <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-plus"/></svg></span>
+          <span class="tile-title">Carl’s Adventure</span>
+          <span class="tile-desc">From a Swabian town to the birth of Hollywood.</span>
+        </button>
+        <button class="tile" type="button" data-popup="pop-vision" aria-haspopup="dialog">
+          <img class="tile-img" src="/assets/img/game-vision.svg" alt="" loading="lazy" width="1600" height="1000">
+          <div class="tile-tags"><span class="chip chip--accent">In development</span><span class="chip">Working title</span></div>
+          <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-plus"/></svg></span>
+          <span class="tile-title">Vision Impairment Game</span>
+          <span class="tile-desc">One building, many ways of seeing it.</span>
+        </button>
       </div>
     </div>
   </section>
@@ -303,6 +347,34 @@
       </div>
     </div>
   </section>
+  <!-- Pop-ups for the games in development -->
+  <dialog class="popup" id="pop-tannental" aria-labelledby="pop-tannental-title">
+    <figure class="popup-media"><img src="/assets/img/game-tannental.svg" alt="Illustration: a Black Forest village at dusk between a power plant and a castle ruin" width="1600" height="1000" loading="lazy"></figure>
+    <div class="popup-body">
+      <div class="popup-tags"><span class="chip chip--accent">In development</span><span class="chip">Stealth adventure</span><span class="chip">PC</span></div>
+      <h2 class="popup-title" id="pop-tannental-title">Secrets of Tannental</h2>
+      <p>A story-driven stealth adventure set in a modern Black Forest village, where an energy plant and an old estate hide more than they show. As the newest member of a small activist team, you get inside by watching, planning, and talking your way past people – no fighting, with trust as your most valuable resource. For fans of heist stories and moral grey areas, it asks who is telling the truth, and how far you would go to expose it.</p>
+    </div>
+    <button class="popup-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"/></svg></button>
+  </dialog>
+  <dialog class="popup" id="pop-carl" aria-labelledby="pop-carl-title">
+    <figure class="popup-media"><img src="/assets/img/game-carl.svg" alt="Illustration: a traveller with a trunk walking from a Swabian town towards 1920s Hollywood" width="1600" height="1000" loading="lazy"></figure>
+    <div class="popup-body">
+      <div class="popup-tags"><span class="chip chip--accent">In development</span><span class="chip">Narrative adventure</span><span class="chip">PC</span></div>
+      <h2 class="popup-title" id="pop-carl-title">Carl’s Adventure</h2>
+      <p>A narrative adventure based on the true story of Carl Laemmle, who left a small Swabian town in the 1880s and went on to found one of Hollywood’s first great film studios. You make his decisions – from saving for the passage to America to building a studio – and every choice carries through eight chapters. For fans of history, film, and decision-driven games, it shows what it takes to leave home and build something new.</p>
+    </div>
+    <button class="popup-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"/></svg></button>
+  </dialog>
+  <dialog class="popup" id="pop-vision" aria-labelledby="pop-vision-title">
+    <figure class="popup-media"><img src="/assets/img/game-vision.svg" alt="Illustration: an elevator opening onto a dim office floor with a warning cone and an arrow on the floor" width="1600" height="1000" loading="lazy"></figure>
+    <div class="popup-body">
+      <div class="popup-tags"><span class="chip chip--accent">In development</span><span class="chip">Working title</span><span class="chip">PC · Solo &amp; co-op</span></div>
+      <h2 class="popup-title" id="pop-vision-title">Vision Impairment Game</h2>
+      <p>A first-person observation game set in an almost empty office building, where every walk across a floor reveals one small change – and the puzzle is working out what it means. Each playable character perceives the building differently, and no way of seeing counts as the “normal” one. Played alone or in co-op, it lets you experience how clear, accessible design helps everyone find their way – without a lecture.</p>
+    </div>
+    <button class="popup-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"/></svg></button>
+  </dialog>
 </main>
 
 <!-- @footer -->
@@ -310,7 +382,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" loading="lazy"></a>
+        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220" loading="lazy"></a>
         <p>Researchers and developers in human–computer interaction. We consult, prototype, and build products for business, culture, entertainment, and research.</p>
         <div class="icon-links">
           <a class="icon-btn" href="https://www.linkedin.com/company/zefwih" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-linkedin"/></svg></a>
@@ -348,7 +420,9 @@
       <div class="footer-col">
         <h3>Highlights</h3>
         <ul role="list">
-          <li><a href="/stories/logistics/">Success Story: Logistics</a></li>
+          <li><a href="/projects/argus/">ARgus</a></li>
+          <li><a href="/projects/insure/">inSURE</a></li>
+          <li><a href="/projects/oeffy/">Öffy</a></li>
           <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
           <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
           <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>
