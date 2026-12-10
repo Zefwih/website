@@ -64,7 +64,7 @@ Open http://localhost:8787 (the server sends no-cache headers, so edits show on 
 
 ## Deploy
 
-The site is published with **GitHub Pages**. Every push to `site-rebuild` runs `.github/workflows/pages.yml`, which builds the site with `python3 tools/dist.py` and publishes the `dist/` folder.
+The site is live at **https://zefwih.com**, published with **GitHub Pages** since 10 December 2026. Every push to `site-rebuild` runs `.github/workflows/pages.yml`, which builds the site with `python3 tools/dist.py` and publishes the `dist/` folder.
 
 `dist/` holds only what goes online: `partials/`, `tools/`, `README.md`, `_redirects` and the git files stay out (the list is in `tools/deploy-exclude.txt`). GitHub Pages ignores `.htaccess`, so `dist.py` also writes a small forwarding page for every old WordPress URL in `_redirects`.
 
@@ -77,15 +77,17 @@ The pages use root paths (`/assets/…`), so the site only works at the top of a
 3. Check `https://new.zefwih.com`: a few pages, a made-up URL (should show the 404 page) and a few old links from the table below.
 4. Recommended: verify the domain for the organization (*Organization settings → Pages → Add a domain*, one `TXT` record at IONOS), so no other GitHub account can claim it.
 
-### Going live on zefwih.com
+### Going live on zefwih.com (done on 10 December 2026)
 
-5. At IONOS, in the DNS settings of `zefwih.com`, replace the web records (leave `MX`, `SPF`/`TXT` and other mail records untouched):
+5. In *Settings → Pages*, change the custom domain to `zefwih.com` first, so no other GitHub account can claim the domain while the DNS changes. The test address `new.zefwih.com` stops working at that moment (GitHub serves one custom domain per site).
+6. At IONOS, in the DNS settings of `zefwih.com`, replace the web records (leave `MX`, `SPF`/`TXT` and other mail records untouched):
    - `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `AAAA` `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` (remove IONOS's own `AAAA` record, otherwise IPv6 visitors still reach the old site)
-   - `CNAME` `www` → `zefwih.github.io`
-6. In *Settings → Pages*, change the custom domain to `zefwih.com` (GitHub then forwards `www.zefwih.com` to it) and tick **Enforce HTTPS** once offered. Remove the `new` record afterwards.
-7. Check `https://zefwih.com`, `http://www.zefwih.com` (should end on `https://zefwih.com`), old links, and send a test e-mail to confirm mail still arrives.
-8. To go back, restore the previous `A`/`AAAA` records at IONOS (or reconnect the domain to the old site there).
+   - `CNAME` `www` → `zefwih.github.io` (replaces the old `A` record; GitHub then forwards `www.zefwih.com` to `zefwih.com`)
+   - delete the test record `new`
+7. Wait for *DNS check successful* in *Settings → Pages*, then tick **Enforce HTTPS** once offered. If the check still says *in progress* after an hour although the records already resolve (`dig +short zefwih.com`), click **Remove**, enter `zefwih.com` again and **Save**: that restarts the check, and on launch day the certificate followed within a minute. Right after enforcing HTTPS, `http://zefwih.com/` can keep loading without the redirect for up to 10 minutes (GitHub's cache).
+8. Check `https://zefwih.com`, `http://www.zefwih.com` (should end on `https://zefwih.com`), old links, and send a test e-mail to confirm mail still arrives.
+9. To go back, restore the previous records at IONOS: `A` `@` and `A` `www` → `217.160.0.74`, `AAAA` `@` → `2001:8d8:100f:f000::200` (or reconnect the domain to the old hosting package there).
 
 ### Every update
 
@@ -123,4 +125,4 @@ A hidden honeypot field (`website`) filters simple bots.
 - No analytics, cookies or trackers are included.
 - YouTube videos are click-to-load facades (local thumbnail → `youtube-nocookie.com` embed only after a click).
 - Steam and Google Forms iframes were replaced with plain links.
-- **Legal pages:** the privacy policy describes the site as published on GitHub Pages: no cookies or analytics, YouTube only after a click, accessibility settings in the browser's local storage. Before launch, resolve the `TODO(owner)` comments in `privacy-policy/` and `legal-notice/` (email host and processing agreement, the GbR's official name, a possible eGbR register entry). Update the policy whenever hosting or embedded services change.
+- **Legal pages:** the privacy policy describes the site as published on GitHub Pages: no cookies or analytics, YouTube only after a click, accessibility settings in the browser's local storage. Still open since launch: the `TODO(owner)` comments in `privacy-policy/` and `legal-notice/` (the processing agreement with IONOS for email, which the MX records show is hosted there; the GbR's official name; a possible eGbR register entry). Update the policy whenever hosting or embedded services change.
