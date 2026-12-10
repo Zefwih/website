@@ -2021,11 +2021,10 @@ textarea.input { min-height: 150px; resize: vertical; }
 
 /* ---------- Crew (team, out of the panels) ---------- */
 @property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.crew { --step: clamp(0px, 3vw, 44px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px); align-items: start; }
-.crew-member { display: grid; gap: 14px; justify-items: start; }
-/* each member one step lower than the last: a diagonal like the offset rings of the mark */
-.crew-member:nth-child(2) { margin-top: var(--step); }
-.crew-member:nth-child(3) { margin-top: calc(var(--step) * 2); }
+.crew { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(40px, 5vw, 72px); row-gap: 14px; align-items: start; }
+/* the members share rows (portrait, role, name, body), so the names line up even when a role wraps */
+.crew-member { display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: 14px; justify-items: start; }
+.crew-body { display: grid; gap: 14px; justify-items: start; align-content: start; }
 .crew-portrait { --ring: var(--brand); position: relative; width: clamp(150px, 15vw, 190px); aspect-ratio: 1; margin-bottom: 10px; isolation: isolate; }
 [data-ring="mid"] .crew-portrait { --ring: #ecf3ff; }
 [data-ring="inner"] .crew-portrait { --ring: #81accd; }
@@ -2082,9 +2081,8 @@ textarea.input { min-height: 150px; resize: vertical; }
 .crew-foot { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
 @media (max-width: 900px) {
   .crew { grid-template-columns: minmax(0, 1fr); gap: 56px; }
-  .crew-member { grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: center; }
-  .crew-member:nth-child(n) { margin-top: 0; }
-  .crew-portrait { grid-row: span 6; width: 128px; align-self: start; margin: 0; }
+  .crew-member { grid-row: auto; grid-template-rows: none; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: center; }
+  .crew-portrait { grid-row: span 3; width: 128px; align-self: start; margin: 0; }
 }
 @media (max-width: 520px) {
   .crew-member { grid-template-columns: minmax(0, 1fr); }
