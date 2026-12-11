@@ -1429,12 +1429,19 @@ a.pill .icon { width: 14px; height: 14px; color: var(--accent-hi); }
   bottom: 18px;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap; /* when the title needs the room, the note moves to its own line instead of overlapping */
   align-items: end;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px 12px;
 }
 .video-title { font-weight: 600; font-size: 1.05rem; color: #fff; }
-.video-note { font-size: 0.72rem; color: rgba(255, 255, 255, 0.6); font-family: var(--font-mono); }
+.video-note { font-size: 0.72rem; color: rgba(255, 255, 255, 0.6); font-family: var(--font-mono); white-space: nowrap; }
+/* One quiet line under the videos: what playing does, and where to read more */
+.video-wrap { min-width: 0; }
+.video-consent { margin: 14px 0 0; max-width: 72ch; font-size: 0.78rem; line-height: 1.5; color: #8d929b; }
+.sheet--light .video-consent { color: var(--dim); }
+.video-consent a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); text-underline-offset: 3px; transition: color 0.2s; }
+.video-consent a:hover, .video-consent a:focus-visible { color: var(--text); }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video.is-playing { cursor: default; }
 .video.is-playing::after { display: none; }
@@ -1790,7 +1797,7 @@ textarea.input { min-height: 150px; resize: vertical; }
 .footer-brand { display: grid; gap: 20px; align-content: start; max-width: 380px; }
 .footer-brand img { height: 32px; width: auto; }
 .footer-brand p { font-size: 0.92rem; color: var(--muted); }
-.footer-col h3 {
+.footer-col h2 {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
@@ -2594,7 +2601,7 @@ h1, h2, h3, h4, .display, .h1, .h2, .h3, .h4, .tile-title, .row-title, .aw-name,
 
 /* labels */
 .eyebrow, .chip, .hero-scroll, .marquee-label, .card-label, .card-num, .team-role, .award-kicker,
-.breadcrumb, .toc > span, .legal-card h3, .contact-item small, .field label, .spec dt, .footer-col h3,
+.breadcrumb, .toc > span, .legal-card h3, .contact-item small, .field label, .spec dt, .footer-col h2,
 .story-tag, .crew-role, .figure-note, .story-meta dt, .draft-note, .a11y-group, .aw-status, .video-note {
   font-family: var(--font-mono); font-size: 0.72rem; font-weight: 400; line-height: 1.45;
   letter-spacing: 0.12em; text-transform: uppercase;
@@ -2684,7 +2691,7 @@ strong, b { color: var(--text); font-weight: 500; }
 :root { --dim: #8a8e97; }
 .sheet.sheet--light { --dim: #636871; }
 .eyebrow, .chip, .hero-scroll, .marquee-label, .card-label, .card-num, .team-role, .award-kicker,
-.breadcrumb, .toc > span, .legal-card h3, .contact-item small, .field label, .spec dt, .footer-col h3,
+.breadcrumb, .toc > span, .legal-card h3, .contact-item small, .field label, .spec dt, .footer-col h2,
 .story-tag, .crew-role, .figure-note, .story-meta dt, .draft-note, .a11y-group, .aw-status, .video-note { font-size: 0.75rem; }
 .bio-body p, .award-row p, .prose p, .prose li { max-width: 70ch; }
 
@@ -2890,7 +2897,7 @@ html:active-view-transition .site-header { view-transition-name: site-header; }
   html.stack main > .sheet { position: sticky; top: calc(100vh - var(--h)); }
   @supports (height: 100dvh) { html.stack main > .sheet { top: calc(100dvh - var(--h)); } }
 }
-html.a11y-still main > .sheet { position: relative !important; }
+html.a11y-still main > .sheet { position: relative !important; top: auto !important; } /* "Stop animations": sections sit in the normal flow, without the stacking offset */
 
 /* ==========================================================================
    Additions: pop-ups, games details, about intro, highlights

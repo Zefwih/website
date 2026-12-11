@@ -1,0 +1,78 @@
+{
+ "/": {
+  "hash": "f3839fa515020112",
+  "date": "2026-12-11"
+ },
+ "/about/": {
+  "hash": "c95932900f9cde17",
+  "date": "2026-12-11"
+ },
+ "/contact/": {
+  "hash": "2673077b32c05a7b",
+  "date": "2026-12-11"
+ },
+ "/games/": {
+  "hash": "7144157db7c2ca6d",
+  "date": "2026-12-11"
+ },
+ "/legal-notice/": {
+  "hash": "f5f97265e3c38939",
+  "date": "2026-12-11"
+ },
+ "/privacy-policy/": {
+  "hash": "8919f95d42d608e1",
+  "date": "2026-12-11"
+ },
+ "/projects/argus/": {
+  "hash": "ca612261b2505bb3",
+  "date": "2026-12-11"
+ },
+ "/projects/fainance-democratized/": {
+  "hash": "18facbcc5f937e57",
+  "date": "2026-12-11"
+ },
+ "/projects/insure/": {
+  "hash": "87d7bcce0849643b",
+  "date": "2026-12-11"
+ },
+ "/projects/neon-music-drums/": {
+  "hash": "2dd29b78cc9863e6",
+  "date": "2026-12-11"
+ },
+ "/projects/oeffy/": {
+  "hash": "249e0f6d2688ebd1",
+  "date": "2026-12-11"
+ },
+ "/projects/the-social-engineer/": {
+  "hash": "41eb09cde4c71d8b",
+  "date": "2026-12-11"
+ },
+ "/services/": {
+  "hash": "8d9a0e21d79fdbb3",
+  "date": "2026-12-11"
+ },
+ "/workshops/": {
+  "hash": "9871deb46d3dc4ae",
+  "date": "2026-12-11"
+ },
+ "/workshops/ai-for-companies/": {
+  "hash": "27fc4d251dc277ca",
+  "date": "2026-12-11"
+ },
+ "/workshops/empathy/": {
+  "hash": "0d989651858ca61b",
+  "date": "2026-12-11"
+ },
+ "/workshops/gamification/": {
+  "hash": "9b203a99a802c12b",
+  "date": "2026-12-11"
+ },
+ "/workshops/inclusive-design/": {
+  "hash": "611889e610e8de5c",
+  "date": "2026-12-11"
+ },
+ "/workshops/social-engineering/": {
+  "hash": "414dfbd20e6de2d0",
+  "date": "2026-12-11"
+ }
+}

@@ -19,6 +19,15 @@ its description (outside the region). Pages with
 <meta name="x-brand" content="games"> get the Zefwih Games logo in the
 header and footer.
 
+For search engines, the build also adds to every page: a robots hint that
+allows large image previews (unless the page sets noindex), the share image's
+size, and structured data (JSON-LD): the WebSite on the home page and a
+BreadcrumbList everywhere else, named after the part of each <title> before
+" – " or " | ". Page-specific JSON-LD (Organization, VideoGame, Service, ...)
+lives in the page itself, after the head region. sitemap.xml dates a page by
+the last change to its own content (tools/lastmod.json keeps a hash per page),
+so template or asset updates don't touch every <lastmod>.
+
 CSS/JS URLs get a ?v=<content hash> so long browser caching stays safe:
 re-run the build after editing assets/css/site.css or assets/js/site.js.
 """
@@ -26,7 +35,9 @@ from __future__ import annotations
 
 import hashlib
 import html
+import json
 import re
+import struct
 import sys
 from datetime import date
 from pathlib import Path
@@ -36,6 +47,9 @@ PARTIALS = ROOT / "partials"
 SITE_URL = "https://zefwih.com"
 DEFAULT_OG = "/assets/img/og-image.jpg"
 SKIP_DIRS = {"partials", "tools", "dist", ".git", ".github", "node_modules"}
+ORG_ID = SITE_URL + "/#organization"
+LASTMOD = ROOT / "tools" / "lastmod.json"
+ROBOTS = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
 
 
 def page_path(file: Path) -> str:
@@ -72,6 +86,72 @@ def games_logo(part: str) -> str:
     return part
 
 
+def short_name(title: str) -> str:
+    """"ARgus – Damage Checks Guided in AR | Zefwih" -> "ARgus"."""
+    return re.split(r" [–|] ", title)[0].strip()
+
+
+def image_size(rel: str) -> tuple[int, int] | None:
+    """Width and height of a JPEG or PNG share image (no imaging library needed)."""
+    f = ROOT / rel.lstrip("/")
+    if not f.is_file():
+        return None
+    data = f.read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker, length = data[i + 1], struct.unpack(">H", data[i + 2 : i + 4])[0]
+            if marker in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", data[i + 5 : i + 9])
+                return w, h
+            i += 2 + length
+    return None
+
+
+def json_ld(path: str, title: str, titles: dict[str, str]) -> str:
+    """WebSite on the home page, a BreadcrumbList on every other page."""
+    if path == "/":
+        data = {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": SITE_URL + "/#website",
+            "name": "Zefwih",
+            "url": SITE_URL + "/",
+            "inLanguage": "en",
+            "publisher": {"@id": ORG_ID},
+        }
+    else:
+        crumbs = [("Zefwih", "/")]
+        parts = path.strip("/").split("/")
+        for k in range(1, len(parts)):
+            parent = "/" + "/".join(parts[:k]) + "/"
+            if parent in titles:
+                crumbs.append((short_name(titles[parent]), parent))
+        crumbs.append((short_name(title), path))
+        data = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": n, "name": name, "item": SITE_URL + url}
+                for n, (name, url) in enumerate(crumbs, 1)
+            ],
+        }
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
+def content_hash(text: str) -> str:
+    """Hash of a page without its shared regions, so only its own content counts."""
+    for name in ("head", "header", "footer"):
+        text = re.sub(rf"<!-- @{name} -->.*?<!-- /@{name} -->", "", text, flags=re.S)
+    text = re.sub(r"\?v=[0-9a-f]+", "", text)
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
+
+
 def asset_version(rel: str) -> str:
     """Short content hash, so browsers re-fetch CSS/JS only when it changed."""
     return hashlib.sha1((ROOT / rel).read_bytes()).hexdigest()[:10]
@@ -93,22 +173,37 @@ def main() -> None:
         p for p in ROOT.rglob("*.html")
         if not (set(p.relative_to(ROOT).parts) & SKIP_DIRS)
     )
+    def page_title(text: str) -> str:
+        title_m = re.search(r"<title>(.*?)</title>", text, re.S)
+        return html.unescape(title_m.group(1).strip()) if title_m else "Zefwih"
+
+    titles = {page_path(f): page_title(f.read_text(encoding="utf-8")) for f in pages}
     sitemap = []
+    hashes = {}
     for file in pages:
         text = file.read_text(encoding="utf-8")
         path = page_path(file)
-        title_m = re.search(r"<title>(.*?)</title>", text, re.S)
-        title = html.unescape(title_m.group(1).strip()) if title_m else "Zefwih"
+        title = titles[path]
         desc = meta(text, "description") or ""
         og = meta(text, "x-og-image") or DEFAULT_OG
         noindex = meta(text, "robots") == "noindex"
+        size = image_size(og)
+        image_meta = (
+            f'<meta property="og:image:width" content="{size[0]}">\n'
+            f'<meta property="og:image:height" content="{size[1]}">\n'
+            if size else ""
+        ) + '<meta property="og:image:alt" content="{{title}}">'
 
         head = (
-            head_tpl.replace("{{path}}", path)
+            head_tpl.replace("{{robots}}", "" if noindex else ROBOTS)
+            .replace("{{image_meta}}", image_meta)
+            .replace("{{jsonld}}", "" if noindex or file.name == "404.html" else json_ld(path, title, titles))
+            .replace("{{path}}", path)
             .replace("{{title}}", html.escape(title, quote=True))
             .replace("{{description}}", html.escape(desc, quote=True))
             .replace("{{image}}", og)
         )
+        head = "\n".join(line for line in head.splitlines() if line.strip())
         hdr, ftr = header, footer
         if meta(text, "x-brand") == "games":
             # Zefwih Games pages show the sub-brand logo in the header and footer
@@ -125,10 +220,17 @@ def main() -> None:
             print(f"ok       {path}")
         if not noindex and file.name != "404.html":
             sitemap.append(path)
+            hashes[path] = content_hash(new)
 
     today = date.today().isoformat()
+    known = json.loads(LASTMOD.read_text(encoding="utf-8")) if LASTMOD.exists() else {}
+    lastmod = {
+        p: known[p] if p in known and known[p]["hash"] == h else {"hash": h, "date": today}
+        for p, h in sorted(hashes.items())
+    }
+    LASTMOD.write_text(json.dumps(lastmod, indent=1) + "\n", encoding="utf-8")
     urls = "\n".join(
-        f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{today}</lastmod></url>" for p in sitemap
+        f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{lastmod[p]['date']}</lastmod></url>" for p in sitemap
     )
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
