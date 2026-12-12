@@ -1,0 +1,46 @@
+# Once a day, check that zefwih.com really works over HTTPS for visitors.
+#
+# GitHub's Pages settings sometimes show "DNS check in progress" although the site,
+# its certificate and DNS are all fine. This check looks at the live site instead,
+# so the banner alone needs no action. The run fails - and GitHub e-mails whoever last
+# pushed this file - only if visitors would really get a problem: no valid certificate,
+# one that expires within 21 days (GitHub renews well before that), or an address
+# that no longer forwards to https://zefwih.com/.
+#
+# Fix if it fails: Repository settings -> Pages -> Custom domain -> Remove, then enter
+# zefwih.com again and Save. "DNS check successful" and the certificate follow within minutes.
+name: HTTPS check
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # daily, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Certificate is valid and has at least 21 days left
+        run: |
+          for host in zefwih.com www.zefwih.com; do
+            echo | openssl s_client -connect "$host:443" -servername "$host" \
+                -verify_hostname "$host" -verify_return_error 2>/dev/null \
+              | openssl x509 -noout -subject -enddate -checkend $((21 * 24 * 3600)) \
+              || { echo "::error::$host has no valid certificate, or it expires within 21 days"; exit 1; }
+          done
+
+      - name: Every address forwards to https://zefwih.com/
+        run: |
+          check() {  # url, expected status, expected forward target ("" for none)
+            got=$(curl -sS -o /dev/null --max-time 20 --retry 3 --retry-all-errors \
+              -w '%{http_code} %{redirect_url}' "$1") || got="no answer"
+            echo "$1 -> $got"
+            [ "$got" = "$2 $3" ] || { echo "::error::$1 answered '$got' instead of '$2 $3'"; exit 1; }
+          }
+          check https://zefwih.com/      200 ""
+          check http://zefwih.com/       301 https://zefwih.com/
+          check https://www.zefwih.com/  301 https://zefwih.com/
+          check http://www.zefwih.com/   301 https://zefwih.com/
