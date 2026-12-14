@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "df5c00b10d8330df",
+  "hash": "fb3c6428f62aca84",
   "date": "2026-12-14"
  },
  "/about/": {
@@ -16,12 +16,12 @@
   "date": "2026-12-14"
  },
  "/legal-notice/": {
-  "hash": "f5f97265e3c38939",
-  "date": "2026-12-11"
+  "hash": "c5a1968997f4ffad",
+  "date": "2026-12-14"
  },
  "/privacy-policy/": {
-  "hash": "8919f95d42d608e1",
-  "date": "2026-12-11"
+  "hash": "a7b19c1e8889392e",
+  "date": "2026-12-14"
  },
  "/projects/argus/": {
   "hash": "ca612261b2505bb3",
@@ -44,7 +44,7 @@
   "date": "2026-12-11"
  },
  "/projects/the-social-engineer/": {
-  "hash": "081ba2da620011e9",
+  "hash": "512e53cad939429e",
   "date": "2026-12-14"
  },
  "/services/": {
