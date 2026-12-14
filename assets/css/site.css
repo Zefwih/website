@@ -1728,7 +1728,7 @@ textarea.input { min-height: 150px; resize: vertical; }
 .spec > div:last-child { border-bottom: 1px solid var(--line); }
 .spec dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
 .spec dd { margin: 0; color: var(--text-2); }
-.spec dd a { color: var(--accent-hi); }
+.spec dd a { color: var(--accent-hi); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent-hi) 40%, transparent); text-underline-offset: 3px; }
 @media (max-width: 520px) { .spec > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
 .notice {

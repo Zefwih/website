@@ -32,7 +32,6 @@ FORWARD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <title>This page has moved – Zefwih</title>
-<meta name="robots" content="noindex">
 <link rel="canonical" href="{url}">
 <meta http-equiv="refresh" content="0; url={to}">
 <script>location.replace({to_js} + location.search + location.hash);</script>

@@ -12,6 +12,7 @@ DirectoryIndex index.html
   RewriteRule ^(.*)$ https://zefwih.com/$1 [R=301,L]
 
   # Old WordPress URLs -> new structure
+  RewriteRule ^home/?$                                   /                                [R=301,L]
   RewriteRule ^the-social-engineer/?$                    /projects/the-social-engineer/   [R=301,L]
   RewriteRule ^neon-music-drums/?$                       /projects/neon-music-drums/      [R=301,L]
   RewriteRule ^fainance-democratized/?$                  /projects/fainance-democratized/ [R=301,L]

@@ -1,4 +1,6 @@
 # Old WordPress URLs -> new structure (Netlify / Cloudflare Pages format)
+/home                                    /                                   301
+/home/                                   /                                   301
 /the-social-engineer                     /projects/the-social-engineer/      301
 /the-social-engineer/                    /projects/the-social-engineer/      301
 /neon-music-drums                        /projects/neon-music-drums/         301
