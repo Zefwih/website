@@ -1249,7 +1249,8 @@
 
       hovered = spread > 0.85 ? over : -1;
       if (withScenes) {
-        if (!introTyped && loosen > 0.7) { introTyped = true; typeLabel(active); pulseAt = time; }
+        // the first use case gets its full turn too: its clock starts when it appears, not at page load
+        if (!introTyped && loosen > 0.7) { introTyped = true; typeLabel(active); pulseAt = time; lastSwitch = time; }
         if (hlAct) hlAct.classList.toggle("is-lit", time - pulseAt < 2.6 && merge < 0.5);
         if (hlTrust) hlTrust.classList.toggle("is-lit", spread > 0.5);
         if (hovered >= 0) setActive(rings[hovered].area, true);
@@ -1265,6 +1266,8 @@
       ctx.clearRect(0, 0, W, H);
       const un = 1 - settle;
       const k = loosen * (1 - merge);   // use-case layer: active ring lights up its scene and sentence
+      // intro: every ring shows its scene while it still spins; as the logo settles, the active one keeps it
+      const pre = withScenes ? smooth(clamp((time - 0.5) / 0.9)) * (1 - merge) : 0;
       const sp = spread * k;            // 0 = the logo, 1 = spread apart
       const alpha = alphaScale * clamp(time / 1.0) * (1 - explode * 0.75);
       if (alpha < 0.004) { placeLabels(0, k, sp, 0); return; }
@@ -1328,7 +1331,7 @@
         const frameW = lerp(rg.w * LS * BOLD, small ? 0.08 : 0.05, sp);
         const radius = rg.edge - frameW / 2;
         const lp = ptr ? local(rg, ptr.x, ptr.y) : null;
-        const sceneA = withScenes ? k * lerp(e * 0.9, 1, sp) : 0;
+        const sceneA = withScenes ? Math.max(k * lerp(e * 0.9, 1, sp), pre * lerp(0.85, 0.9 * e, loosen)) : 0;
         return {
           i, rg, A, frameW, radius,
           opts: {
@@ -1344,7 +1347,8 @@
             time,
             pointer: sceneA > 0.5 && lp && Math.hypot(lp.x, lp.y) < radius - frameW / 2 ? lp : null,
             emphasis: e,
-            tagAlpha: stage ? e * e : lerp(e * e, 0.55 + 0.45 * e, sp),
+            // the scene's callouts wait until the logo has settled, so they never float over another ring's scene
+            tagAlpha: (stage ? e * e : lerp(e * e, 0.55 + 0.45 * e, sp)) * loosen,
             shadow: small ? 0 : 18,
           },
         };
@@ -1352,7 +1356,9 @@
 
       // pass 1: the scenes, under every ring (so the logo always reads as the logo)
       const tags = [];
-      for (const q of poses) if (q.opts.sceneAlpha > 0.01) drawLens(ctx, DPR, q.A, { ...q.opts, part: "scene", tagSink: tags });
+      // during the intro the rings nest: the smaller ones show their scene over the larger one's
+      const scenes = loosen < 1 ? [...poses].sort((a, b) => b.rg.edge - a.rg.edge) : poses;
+      for (const q of scenes) if (q.opts.sceneAlpha > 0.01) drawLens(ctx, DPR, q.A, { ...q.opts, part: "scene", tagSink: tags });
       // pass 2: the glass rings (their sheen is the moving glow)
       for (const q of poses) drawLens(ctx, DPR, q.A, { ...q.opts, part: "band" });
       for (const [x, y, text, col, a] of tags) drawTag(ctx, DPR, x, y, text, col, a);
