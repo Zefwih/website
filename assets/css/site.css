@@ -743,6 +743,16 @@ body.menu-open .mm-list > li { opacity: 1; transform: none; }
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent-hi) 45%, transparent); }
   50% { box-shadow: 0 0 0 6px transparent; }
 }
+/* the statement keeps its place but waits for the rings: site.js adds .is-shown with the first use case */
+@media (prefers-reduced-motion: no-preference) {
+  .js .has-lenses .hero-in > .hero-statement {
+    animation: none;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out);
+  }
+  .js .has-lenses .hero-in > .hero-statement.is-shown { opacity: 1; transform: none; }
+}
 
 .hero-scroll {
   position: absolute;
