@@ -1795,7 +1795,7 @@
 
   /* ---------------------------------------------------------------------- */
   /* Project heroes: the story drawn in light, step by step                */
-  /* ([data-points="uld|insure|oeffy"])                                     */
+  /* ([data-points="uld|insure|oeffy|pacata"])                              */
   /* ---------------------------------------------------------------------- */
   // Each step is a line drawing on a 1000×700 plane, rendered once as glass (a faint wide band, a soft
   // glow, a crisp line). A scan line wipes from one step to the next; the pointer tilts the plane,
@@ -1990,8 +1990,171 @@
       g.bezierCurveTo(x + 40 * s, y + 38 * s, x + 68 * s, y + 60 * s, x + 70 * s, y + 130 * s); g.stroke();
     };
 
+    /* ---------- Pacata (reading on the move) ---------- */
+    const tr = (en, de) => (doc.lang === "de" ? de : en);
+    // the ride as two slow signals, shared by the vehicle and the phone
+    const sway = (t) => Math.sin(t * 0.9) * 0.7 + Math.sin(t * 2.3) * 0.3;
+    const roll = (t) => Math.sin(t * 1.1) * 0.09;
+    // a passenger seen from the side, seated, looking down at a phone; origin at the hip
+    const passenger = (g, x, y, s) => {
+      const k = 0.8 / s;
+      local(g, x, y, 0, s);
+      pen(g, C.dim, 2.2 * k); line(g, [[-46, -170], [-38, 30], [104, 30]]);
+      pen(g, C.w, 2.6 * k);
+      path(g, [[-24, -4], [98, -14], [112, 2], [108, 98], [134, 104], [134, 118], [90, 118], [88, 22], [-18, 26]], true); fillA(g, 0.07); g.stroke();
+      path(g, [[6, -148], [-18, -120], [-26, -60], [-24, -4], [34, -4], [44, -60], [40, -118], [30, -146]], true); fillA(g, 0.08); g.stroke();
+      ring(g, 30, -176, 25, 0.08);
+      path(g, [[6, -122], [22, -56], [36, -50], [86, -96], [78, -106], [32, -70], [28, -124]], true); fillA(g, 0.08); g.stroke();
+      local(g, 88, -116, -0.5); pen(g, C.w, 2.4 * k); box(g, -11, -20, 22, 40, 5, 0.12); pen(g, C.orange, 2); dot(g, -5, -9, 3); dot(g, -5, 7, 3); g.restore();
+      pen(g, C.dim, 1.6 * k, [2 * k, 6 * k]); line(g, [[50, -166], [80, -130]]);
+      g.restore();
+    };
+    const clipTo = (g, pts) => { g.save(); path(g, pts, true); g.clip(); };
+    const PH = { x: 800, y: 340, s: 0.72, rot: 0.05 };
+    const onPhone = (g, fn) => { local(g, PH.x, PH.y, 0, PH.s); local(g, 0, 0, PH.rot); fn(g); g.restore(); g.restore(); };
+    const article = (g) => {
+      pen(g, C.w, 2); box(g, -62, -150, 124, 66, 8, 0.06);
+      pen(g, C.dim, 1.8); line(g, [[-62, -104], [-30, -130], [-6, -112], [20, -138], [62, -108]]);
+      pen(g, C.w, 4.5); line(g, [[-58, -62], [40, -62]]);
+      pen(g, C.w, 2); rows(g, -58, -30, 116, 7, 24, 41);
+    };
+    const bigPhone = (g) => { local(g, PH.x, PH.y, 0, PH.s); phoneInHand(g, 0, 0, PH.rot, article); g.restore(); };
+    // the dashed glance from the passenger's phone to the close-up
+    const glance = (g, x, y) => { pen(g, C.blue, 1.4, [2, 9]); line(g, [[x, y], [PH.x - 84, PH.y - 60]]); };
+    const pacataTop = (x, y) => (g) => { glance(g, x, y); bigPhone(g); };
+
+    // car: side view, the passenger on the back seat
+    const CAR_WIN = [[262, 372], [350, 370], [350, 428], [214, 428]];
+    const car = (g) => {
+      pen(g, C.faint, 1.8); line(g, [[30, 572], [700, 572]]);
+      pen(g, C.w, 2.8);
+      g.beginPath(); g.moveTo(70, 524); g.lineTo(66, 470); g.lineTo(84, 440); g.lineTo(190, 430); g.lineTo(250, 360); g.lineTo(440, 356);
+      g.lineTo(520, 428); g.lineTo(640, 446); g.lineTo(662, 476); g.lineTo(660, 524); g.lineTo(586, 524);
+      g.arc(530, 528, 56, 0, Math.PI, true); g.lineTo(246, 524); g.arc(190, 528, 56, 0, Math.PI, true); g.closePath(); fillA(g, 0.06); g.stroke();
+      pen(g, C.w, 2.4); ring(g, 190, 528, 42, 0.06); ring(g, 530, 528, 42, 0.06);
+      pen(g, C.dim, 2); ring(g, 190, 528, 14); ring(g, 530, 528, 14);
+      line(g, CAR_WIN, true); line(g, [[364, 370], [434, 370], [500, 426], [364, 426]], true);
+      line(g, [[356, 366], [356, 516]]); line(g, [[214, 440], [214, 516]]); line(g, [[506, 440], [506, 470]]);
+      pen(g, C.w, 2); line(g, [[372, 448], [398, 448]]); line(g, [[268, 448], [294, 448]]);
+      pen(g, C.yellow, 2.4); box(g, 630, 454, 22, 12, 4, 0.3);
+      clipTo(g, CAR_WIN); passenger(g, 292, 468, 0.46); g.restore();
+    };
+    const carBack = (g, t) => {
+      pen(g, C.dim, 2.2);
+      for (let i = 0; i < 8; i++) { const x = 30 + (((i * 90 - t * 320) % 720) + 720) % 720; if (x < 680) line(g, [[x, 600], [Math.min(700, x + 44), 600]]); }
+      pen(g, C.faint, 1.6);
+      for (const [y, k] of [[452, 0], [482, 1], [506, 2]]) { const f = 0.5 + 0.5 * Math.sin(t * 6 + k * 2); line(g, [[54 - 30 * f, y], [54 - 30 * f - 28, y]]); }
+    };
+    const dotsFront = (g, t) => onPhone(g, (p) => {
+      const dx = sway(t) * 7, off = (t * 70) % 32;
+      pen(p, C.orange, 2);
+      for (const sx of [-76, 76]) for (let y = -176 + off; y < 176; y += 32) dot(p, sx + dx, y, 4.2);
+    });
+
+    // train: one carriage, the passenger at a window
+    const TRAIN_WIN = [[342, 284], [442, 284], [442, 390], [342, 390]];
+    const train = (g) => {
+      pen(g, C.w, 2.6); line(g, [[20, 540], [700, 540]]);
+      pen(g, C.w, 2.8); box(g, 50, 250, 600, 250, 26, 0.06);
+      pen(g, C.dim, 2); line(g, [[50, 420], [650, 420]]); line(g, [[50, 432], [650, 432]]);
+      line(g, [[280, 250], [300, 222], [360, 222], [390, 250]]); line(g, [[300, 222], [330, 196], [370, 196]]);
+      pen(g, C.w, 2.2);
+      for (const x of [90, 216, 342, 468]) box(g, x, 284, 100, 106, 12);
+      pen(g, C.dim, 2.2); box(g, 596, 280, 34, 140, 6);
+      pen(g, C.w, 2.4);
+      for (const bx of [150, 550]) { box(g, bx - 56, 500, 112, 14, 4); ring(g, bx - 30, 524, 16, 0.06); ring(g, bx + 30, 524, 16, 0.06); }
+      clipTo(g, TRAIN_WIN); passenger(g, 368, 386, 0.48); g.restore();
+    };
+    const trainBack = (g, t) => {
+      pen(g, C.faint, 2);
+      for (let i = 0; i < 17; i++) { const x = 30 + (((i * 40 - t * 460) % 680) + 680) % 680; line(g, [[x, 546], [x - 8, 560]]); }
+    };
+    const bubblesFront = (g, t) => onPhone(g, (p) => {
+      const off = (t * 34) % 64, dy = sway(t) * 10;
+      pen(p, C.orange, 2);
+      for (const sx of [-1, 1]) for (let k = 0, y = -190 + off; y < 180; y += 64, k++) {
+        const r = 7 + ((k * 5 + (sx > 0 ? 3 : 0)) % 5);
+        ring(p, sx * (72 - (k % 2) * 6), y + dy, r, 0.22);
+      }
+    });
+
+    // ship: a ferry, the passenger on a bench on deck
+    const ship = (g) => {
+      pen(g, C.w, 2.8); path(g, [[40, 440], [660, 440], [620, 530], [90, 530]], true); fillA(g, 0.07); g.stroke();
+      pen(g, C.w, 2.4); box(g, 190, 330, 330, 110, 8, 0.05); box(g, 280, 270, 150, 60, 6, 0.05);
+      line(g, [[310, 270], [318, 222], [352, 222], [358, 270]]);
+      pen(g, C.dim, 2);
+      for (let x = 214; x < 500; x += 48) box(g, x, 352, 30, 26, 4);
+      for (let x = 296; x < 420; x += 40) box(g, x, 286, 26, 22, 4);
+      for (let x = 160; x < 600; x += 74) ring(g, x, 482, 9);
+      line(g, [[40, 440], [40, 404]]); line(g, [[620, 440], [620, 404]]); line(g, [[530, 404], [660, 404]]);
+      passenger(g, 98, 380, 0.5);
+    };
+    const shipBack = (g, t) => {
+      for (let k = 0; k < 3; k++) {
+        pen(g, k ? C.dim : C.blue, k ? 1.8 : 2.2);
+        g.beginPath();
+        for (let x = 20; x <= 690; x += 10) { const y = 528 + k * 26 + Math.sin(x * 0.028 + t * (1.5 + k * 0.4) + k * 1.7) * (6 - k); if (x === 20) g.moveTo(x, y); else g.lineTo(x, y); }
+        g.stroke();
+      }
+    };
+    const frameFront = (g, t) => onPhone(g, (p) => {
+      local(p, 0, 0, -roll(t) * 2.2); pen(p, C.orange, 3); box(p, -76, -170, 152, 340, 18); g.restore();
+    });
+
+    // plane: a cutaway at the window seat
+    const PLANE_WIN = [[344, 300], [470, 300], [470, 424], [344, 424]];
+    const plane = (g) => {
+      pen(g, C.w, 2.8);
+      path(g, [[80, 286], [600, 286], [664, 300], [700, 330], [706, 360], [694, 390], [640, 424], [80, 434], [44, 404], [40, 316]], true); fillA(g, 0.06); g.stroke();
+      path(g, [[62, 286], [24, 176], [80, 176], [150, 286]], true); fillA(g, 0.05); g.stroke();
+      path(g, [[296, 432], [436, 434], [334, 530], [270, 530]], true); fillA(g, 0.05); g.stroke();
+      pen(g, C.w, 2.2); box(g, 296, 478, 70, 30, 14, 0.06);
+      pen(g, C.dim, 2); line(g, [[642, 306], [680, 318], [694, 336]]);
+      for (let x = 166; x < 640; x += 34) if (x < 330 || x > 484) { g.beginPath(); g.ellipse(x, 340, 8, 11, 0, 0, TAU); g.stroke(); }
+      pen(g, C.dim, 1.8, [4, 6]); box(g, 344, 300, 126, 124, 14);
+      clipTo(g, PLANE_WIN); passenger(g, 382, 414, 0.48); g.restore();
+    };
+    const cloud = (g, x, y, s) => {
+      g.beginPath(); g.moveTo(x - 46 * s, y);
+      g.arc(x - 24 * s, y, 22 * s, Math.PI, Math.PI * 1.75); g.arc(x + 4 * s, y - 8 * s, 26 * s, Math.PI * 1.2, Math.PI * 1.9); g.arc(x + 30 * s, y, 18 * s, Math.PI * 1.3, 0);
+      g.closePath(); g.stroke();
+    };
+    const planeBack = (g, t) => {
+      g.save(); g.beginPath(); g.rect(0, 0, 700, 700); g.clip();
+      for (const [x0, y, s, v] of [[200, 160, 1, 60], [620, 220, 0.7, 40], [120, 590, 0.9, 90], [520, 630, 1.2, 110]]) {
+        pen(g, s > 0.9 ? C.dim : C.faint, 2);
+        cloud(g, ((((x0 - t * v) % 900) + 900) % 900) - 100, y, s);
+      }
+      g.restore();
+    };
+    const breathFront = (g, t) => onPhone(g, (p) => {
+      const b = 0.5 - 0.5 * Math.cos((t * TAU) / 5);
+      pen(p, C.orange, 2.4); ring(p, 0, 148, 12 + 12 * b, 0.25);
+      pen(p, C.orange, 1.4, [2, 5]); ring(p, 0, 148, 26);
+    });
+
     // Each step has a base drawing and an optional front layer (`top`), which floats closer to the viewer.
+    // `back` and `front` draw what moves during a step (road, waves, the mode on the phone) on every frame.
     const SCENES = {
+      pacata: [
+        {
+          notes: [[300, 352, tr("Car · back seat", "Auto · Rückbank"), 0, -60], [800, 182, tr("Edge dots follow every curve", "Randpunkte folgen jeder Kurve"), 0, -24]],
+          draw: car, top: pacataTop(332, 414), back: carBack, front: dotsFront,
+        },
+        {
+          notes: [[392, 284, tr("Train · 160 km/h", "Zug · 160 km/h"), 0, -110], [800, 182, tr("Bubbles at the edge", "Blasen am Rand"), 0, -24]],
+          draw: train, top: pacataTop(410, 330), back: trainBack, front: bubblesFront,
+        },
+        {
+          notes: [[110, 278, tr("Ferry · on deck", "Fähre · an Deck"), 0, -60], [800, 182, tr("A frame that follows gravity", "Ein Rahmen folgt der Schwerkraft"), 0, -24]],
+          draw: ship, top: pacataTop(142, 322), back: shipBack, front: frameFront,
+        },
+        {
+          notes: [[407, 300, tr("Plane · window seat", "Flugzeug · Fensterplatz"), 0, -60], [800, 182, tr("Slow belly breathing", "Langsame Bauchatmung"), 0, -24]],
+          draw: plane, top: pacataTop(424, 358), back: planeBack, front: breathFront,
+        },
+      ],
       uld: [
         { notes: [[256, 248, "Container · AKE 31207", 0, -150]], draw: uldContainer },
         { notes: [[732, 132, "Corner guards 4/4", 40, -34]], draw: uldContainer, top: uldBrackets },
@@ -2199,13 +2362,29 @@
       const put = (img, dx, dy, alpha) => { if (!img) return; ctx.globalAlpha = alpha; ctx.drawImage(img, dx * DPR, dy * DPR); };
       // offsets in CSS px: the base moves a little with the pointer, the front layer more, and lifts on hover
       const offs = () => ({ bx: px * 5, by: py * 3, tx: px * 16, ty: py * 10 - lift * 10 });
+      // what moves within a step (Pacata: road, waves, the mode on the phone) is drawn on every frame,
+      // as a lighter version of the glass: a wide faint band, a glow and the line itself
+      const tinted = (g, w, a) => new Proxy(g, {
+        get: (t, k) => { const v = t[k]; return typeof v === "function" ? v.bind(t) : v; },
+        set: (t, k, v) => { t[k] = k === "lineWidth" ? v * w : k === "globalAlpha" ? v * a : v; return true; },
+      });
+      const live = (fn, dx, dy) => {
+        if (!fn) return;
+        ctx.save();
+        ctx.setTransform(DPR * sc, 0, 0, DPR * sc, DPR * (ox + dx), DPR * (oy + dy));
+        ctx.globalCompositeOperation = "lighter";
+        for (const [w, a] of [[4.5, 0.12], [2.2, 0.3], [1, 1]]) { ctx.globalAlpha = a; fn(tinted(ctx, w, a), time); }
+        ctx.restore();
+      };
       const drawStep = (i, o) => {
         const [base, top, mask] = layers(i);
         ctx.globalCompositeOperation = "lighter";
         put(base, o.bx, o.by, 1);
+        live(stages[i].back, o.bx, o.by);
         if (mask) { ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = 0.92; ctx.drawImage(mask, o.tx * DPR, o.ty * DPR, mask.width * 2, mask.height * 2); }
         ctx.globalCompositeOperation = "lighter";
         put(top, o.tx, o.ty, 1);
+        live(stages[i].front, o.tx, o.ty);
       };
       // a band of light runs over the lines; on hover it follows the pointer instead
       const shine = (img, dx, dy, mask, mx = 0, my = 0) => {

@@ -14,6 +14,10 @@ Static, dependency-free rebuild of the Zefwih website: plain HTML, one styleshee
 /workshops/gamification/
 /workshops/social-engineering/
 /games/                         Zefwih Games (orange theme)
+/pacata/                        Pacata app (English); German at /pacata/de/
+/pacata/support/                Pacata help; German at /pacata/de/support/
+/pacata/privacy/                Pacata privacy policy; German at /pacata/datenschutz/ (linked from the app stores)
+/leseprobe/                     Sample article from the Pacata store screenshots (standalone, noindex)
 /projects/the-social-engineer/
 /projects/neon-music-drums/
 /projects/fainance-democratized/

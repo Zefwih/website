@@ -203,6 +203,8 @@ def main() -> None:
             .replace("{{description}}", html.escape(desc, quote=True))
             .replace("{{image}}", og)
         )
+        if re.search(r'<html lang="de"', text):
+            head = head.replace('og:locale" content="en_US"', 'og:locale" content="de_DE"')
         head = "\n".join(line for line in head.splitlines() if line.strip())
         hdr, ftr = header, footer
         if meta(text, "x-brand") == "games":

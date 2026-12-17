@@ -3151,3 +3151,8 @@ html.a11y-still .tile .tile-img, html.a11y-still .tile:hover .tile-img { transfo
 .about-intro { display: grid; gap: 1.1em; max-width: 62ch; }
 .about-intro p { margin: 0; color: var(--text-2); font-size: clamp(1.02rem, 1.25vw, 1.12rem); line-height: 1.7; }
 .about-intro p:first-child { color: var(--text); font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; }
+
+/* ---------- Pacata: app icon, and the language switch as links between pages ---------- */
+.app-icon { display: block; width: 72px; height: 72px; border-radius: 22.5%; }
+a.tab { display: inline-flex; align-items: center; }
+.tab[aria-current="page"] { background: #fff; color: var(--bg); }
