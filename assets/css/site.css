@@ -3156,3 +3156,6 @@ html.a11y-still .tile .tile-img, html.a11y-still .tile:hover .tile-img { transfo
 .app-icon { display: block; width: 72px; height: 72px; border-radius: 22.5%; }
 a.tab { display: inline-flex; align-items: center; }
 .tab[aria-current="page"] { background: #fff; color: var(--bg); }
+/* Inline source and credit links in running text (Pacata) */
+.cite { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+.cite:hover { text-decoration-color: currentColor; }
