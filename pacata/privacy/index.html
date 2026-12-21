@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=ed9322dabd">
+<link rel="stylesheet" href="/assets/css/site.css?v=a1cacbd93b">
 <script src="/assets/js/site.js?v=1b52e0b68f" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zefwih", "item": "https://zefwih.com/"}, {"@type": "ListItem", "position": 2, "name": "Pacata", "item": "https://zefwih.com/pacata/"}, {"@type": "ListItem", "position": 3, "name": "Pacata Privacy Policy", "item": "https://zefwih.com/pacata/privacy/"}]}</script>
 <!-- /@head -->
@@ -207,11 +207,12 @@
 <li><a href="#en-2">In short</a></li>
 <li><a href="#en-3">What the app uses on your device</a></li>
 <li><a href="#en-4">What you enter yourself</a></li>
-<li><a href="#en-5">Built-in reader</a></li>
-<li><a href="#en-6">Retention and deletion</a></li>
-<li><a href="#en-7">Your rights</a></li>
-<li><a href="#en-8">Not a medical device</a></li>
-<li><a href="#en-9">Changes</a></li>
+<li><a href="#en-5">Usage log on your device</a></li>
+<li><a href="#en-6">Built-in reader</a></li>
+<li><a href="#en-7">Retention and deletion</a></li>
+<li><a href="#en-8">Your rights</a></li>
+<li><a href="#en-9">Not a medical device</a></li>
+<li><a href="#en-10">Changes</a></li>
           </ol>
         </nav>
         <article class="prose">
@@ -219,29 +220,34 @@
 <h2 id="en-1">Who is responsible</h2>
 <p>Zefwih, GbR with Fabian Fischbach, Pascal Jansen and Colley Mark Allen<br>Ulmer Straße 8/2<br>88471 Laupheim, Germany<br>Email: contact@zefwih.com</p>
 <h2 id="en-2">In short</h2>
-<p>Pacata runs entirely on your device. There is no account, no advertising, no analytics or crash reporting, and no server of ours. The app sends no data to us or to third parties. What you enter yourself, your ride history and the last page you read stay on your device only.</p>
+<p>Pacata runs entirely on your device. There is no account, no advertising, no analytics or crash reporting, and no server of ours. The app sends no data to us or to third parties. What you enter yourself, your ride history, the app's detailed usage log, the motion recorded during rides and the last page you read stay on your device only. They leave it only if you export them yourself.</p>
 <h2 id="en-3">What the app uses on your device</h2>
-<p><strong>Motion sensors</strong> (device acceleration and orientation). Pacata uses them to detect sustained motion and to move the on-screen techniques with the ride. The values are processed in memory only, never stored or transmitted.</p>
+<p><strong>Motion sensors</strong> (device acceleration, rotation rate and air pressure). Pacata uses them to detect sustained motion and to move the on-screen techniques with the ride. While a ride with Pacata runs, it also records these values ten times a second into a file on your device, so that it can learn how the motion of a ride relates to how you felt. Outside a ride the values are processed in memory only. They are never transmitted.</p>
 <p><strong>Motion &amp; Fitness (iPhone) and physical activity (Android).</strong> On iPhone, Pacata asks Core Motion whether you are walking, cycling or driving. On Android, the activity recognition of Google Play services reports whether you are still, walking, running, cycling or in a vehicle. Pacata only receives the recognised activity and evaluates it on the device. On Android, the most recent activity stays in the app's storage until the next one replaces it. It is never transmitted. The app works without this permission.</p>
-<p><strong>Location</strong> (optional, only while in use). If you allow location, Pacata uses speed and altitude to tell walking, vehicle, train and plane apart more reliably. Your location is neither stored nor transmitted. The app works without it.</p>
+<p><strong>Location</strong> (optional, only while in use). If you allow location, Pacata uses speed and altitude to tell walking, vehicle, train and plane apart more reliably. During a ride it notes the speed, nothing else: no position, no heading, so no route. Your location is neither stored nor transmitted. The app works without it.</p>
 <p><strong>Camera</strong> (optional, only in the "Camera view" technique). The live image from the rear camera appears behind the text. Nothing is recorded, stored or transmitted.</p>
 <p><strong>Notifications.</strong> Pacata shows local notifications such as "Ongoing motion". They are created on the device, not sent through a push service.</p>
-<p><strong>Returning to the app you were using</strong> (Android only, optional, "Usage access" permission). When you start the techniques over other apps, Pacata reopens the app you were just using, for example YouTube. To do this, Pacata asks Android which apps were used in the last hour and takes only the name of the most recently used one. Pacata does not see the content of these apps. The list is neither stored nor transmitted. The app explains this before you grant the permission. Without it, Pacata simply moves to the background.</p>
+<p><strong>Returning to the app you were using</strong> (Android only, optional, "Usage access" permission). When you start the techniques over other apps, Pacata reopens the app you were just using, for example YouTube. To do this, Pacata asks Android which apps were used in the last hour and takes only the name of the most recently used one. Pacata does not see the content of these apps. It notes the name of the app it returned to (for example com.google.android.youtube) in its usage log, to learn over which apps the techniques are used. The list itself is neither stored nor transmitted. The app explains this before you grant the permission. Without it, Pacata simply moves to the background.</p>
 <p><strong>Display over other apps</strong> (Android only, optional). With this permission Pacata shows the selected techniques, such as edge dots or a horizon line, over other apps. While this runs, Android shows a notification. The display does not take touches and does not read other apps' content.</p>
 <p><strong>Speech.</strong> Short spoken cues use your operating system's text-to-speech. Depending on the speech engine set on your device, its provider's terms apply.</p>
 <h2 id="en-4">What you enter yourself</h2>
 <p><strong>How you travel</strong> (optional). You can answer 18 questions about how often you felt sick on the move, as a child and in the last ten years. The answers and the result are kept only in the app's storage on your device and are not transmitted. You can change them at any time.</p>
-<p>Ride history and your answers. Pacata notes which techniques you started, when, for how long and in which situation, for example reading in a car. After a ride the app may ask how sick you felt, how pleasant the technique was and how easy it was to use. Answering is optional. From this, the app works out on your device which technique might help you next. Because the answers describe how you felt, they can count as health data. They are kept only in the app's storage on your device and are not transmitted. In Settings under "Suggestions" you can turn off the question after rides and delete the history.</p>
+<p>Ride history and your answers. Pacata notes which techniques you started, when, for how long, with which settings and in which situation, for example reading in a car. After a ride the app may ask how sick you felt, how pleasant the technique was and how easy it was to use. Answering is optional. From this, and from how long you keep a technique running, the app works out on your device which techniques, alone or together, might help you next. Before your first ride you can mark the techniques that appeal to you, and in Settings you can choose what matters most to you; both shape the suggestions too. Because the answers describe how you felt, they can count as health data. They are kept only in the app's storage on your device and are not transmitted. In Settings under "Suggestions" you can turn off the question after rides and delete the history.</p>
 <p><strong>Shared pages.</strong> If you share a web address with Pacata from another app, such as Safari or YouTube, the app opens that address in the reader. Pacata receives only the address you share. Pacata does not read other apps on its own.</p>
-<h2 id="en-5">Built-in reader</h2>
-<p>Pacata includes a web page reader. The start page is Wikipedia in the app's language (en.wikipedia.org or de.wikipedia.org), and search terms go to DuckDuckGo. When you open a page, your device connects directly to that website. The website receives the usual connection data such as your IP address and may store cookies on your device. The website's operator is responsible for this, and its privacy policy applies. Pacata does not read the content of the pages. It stores only the address of the last page you opened, so that you can continue reading there. The next page you open replaces it.</p>
-<h2 id="en-6">Retention and deletion</h2>
-<p>The only things stored on your device are your answers under "How you travel", your ride history with your answers after rides, the address of the last page you read, on Android the most recently recognised activity, and technical app settings, such as the chosen techniques and whether a permission has already been explained. They stay until you change them, delete the history in Settings or delete the app. The ride history keeps at most the last 400 rides. Anything websites store in the reader (cookies, cache) is removed when you delete the app or through your system settings. If you use device backups (iCloud or Google), this app data may be included in them. Apple's or Google's terms apply to those backups. You can withdraw any permission at any time in your device settings.</p>
-<h2 id="en-7">Your rights</h2>
+<h2 id="en-5">Usage log on your device</h2>
+<p>So that Pacata can learn what helps you, now and with better methods later, it keeps a detailed log of how the app is used, in files on your device:</p>
+<p>- which screens you open and how long they stay open, your taps on techniques, settings and buttons, and your answers to permission questions;<br>- each suggestion with the numbers behind it, and the settings Pacata tuned for a technique, such as the size of the dots;<br>- your answers after a ride and to "How you travel", with how long you took and whether you changed an answer;<br>- what the phone sensed about the ride (for example "car"), the motion recorded during rides (see above) and, if allowed, the speed;<br>- in the reader, only the domain of the pages you open (for example wikipedia.org), never the full address or what you searched for, and how far and how often you scroll there, never what is on the page;<br>- on Android, while a technique runs over other apps, when the screen turns off or on or is unlocked;<br>- error messages of the app itself, with any web address in them cut to the domain;<br>- facts about the device and app: model, system and app version, language, time zone, text size, dark mode and accessibility settings, and a random number for this installation that says nothing about you.</p>
+<p>Never logged: your position or route, camera images, the content of web pages or of other apps.</p>
+<p>The log is not transmitted. In Settings under "Suggestions", "Export data" packs it into one file and opens your device's share sheet, so you decide where it goes. "Delete history" deletes the log together with your rides and answers.</p>
+<h2 id="en-6">Built-in reader</h2>
+<p>Pacata includes a web page reader. The start page is Wikipedia in the app's language (en.wikipedia.org or de.wikipedia.org), and search terms go to DuckDuckGo. When you open a page, your device connects directly to that website. The website receives the usual connection data such as your IP address and may store cookies on your device. The website's operator is responsible for this, and its privacy policy applies. Pacata does not read the content of the pages. It stores only the address of the last page you opened, so that you can continue reading there. The next page you open replaces it. Its usage log notes only the domain of each page.</p>
+<h2 id="en-7">Retention and deletion</h2>
+<p>The only things stored on your device are your answers under "How you travel", your ride history with your answers after rides, the usage log and the motion recorded during rides, the address of the last page you read, on Android the most recently recognised activity, and app settings, such as the chosen techniques, the techniques that appeal to you, what matters most to you and whether a permission has already been explained. They stay until you change them, delete the history in Settings or delete the app. The ride history keeps at most the last 400 rides. The usage log keeps up to 40 MB and the motion recordings up to 300 MB; beyond that the oldest files are removed first. Deleting the history keeps only the random installation number, which goes when you delete the app. Anything websites store in the reader (cookies, cache) is removed when you delete the app or through your system settings. If you use device backups (iCloud or Google), this app data may be included in them. Apple's or Google's terms apply to those backups. You can withdraw any permission at any time in your device settings.</p>
+<h2 id="en-8">Your rights</h2>
 <p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection. Because we receive no data from you, there is usually nothing for us to disclose. You can reach us at the address above, and you may lodge a complaint with a data protection supervisory authority.</p>
-<h2 id="en-8">Not a medical device</h2>
+<h2 id="en-9">Not a medical device</h2>
 <p>Pacata is not a medical device and does not replace medical advice or treatment. It is meant for passengers.</p>
-<h2 id="en-9">Changes</h2>
+<h2 id="en-10">Changes</h2>
 <p>If the app changes so that it processes other data, we will update this policy beforehand. The version published here applies.</p>
 <p class="meta">Last updated: 2026-12-21</p>
         </article>

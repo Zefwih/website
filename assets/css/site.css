@@ -3159,3 +3159,7 @@ a.tab { display: inline-flex; align-items: center; }
 /* Inline source and credit links in running text (Pacata) */
 .cite { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
 .cite:hover { text-decoration-color: currentColor; }
+/* Pacata: text with one phone beside it */
+.learn-text { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.6; max-width: 60ch; margin: 0; }
+.learn-fig { margin: 0; justify-self: center; width: min(100%, 300px); }
+@media (max-width: 900px) { .learn-fig { width: min(70%, 260px); } }
