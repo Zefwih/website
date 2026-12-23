@@ -2508,4 +2508,61 @@
     });
   }
 
+  /* ---------------------------------------------------------------------- */
+  /* Silent video loops: <div class="vloop" data-loop="x.mp4"><img></div>   */
+  /* The page holds a still image. The video is fetched and played only     */
+  /* while it can be seen, one at a time on small screens, and never when   */
+  /* motion is switched off (system setting or "Stop animations").          */
+  /* ---------------------------------------------------------------------- */
+  const loops = $$(".vloop[data-loop]");
+  if (loops.length) {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const small = window.matchMedia("(max-width: 900px)");
+    const videoOf = (host) => {
+      let v = $("video", host);
+      if (v) return v;
+      v = document.createElement("video");
+      v.muted = v.defaultMuted = v.loop = v.playsInline = true;
+      v.disablePictureInPicture = v.disableRemotePlayback = true;
+      v.setAttribute("aria-hidden", "true"); // the still image carries the description
+      v.tabIndex = -1;
+      v.addEventListener("playing", () => host.classList.add("is-playing"));
+      v.src = host.dataset.loop;
+      host.append(v);
+      return v;
+    };
+    // How much of a loop can be seen: the next section slides over the pinned one
+    const seen = (host) => {
+      const r = host.getBoundingClientRect(), next = host.closest("main > *").nextElementSibling;
+      const floor = Math.min(window.innerHeight, next ? next.getBoundingClientRect().top : Infinity);
+      return { host, part: (Math.min(r.bottom, floor) - Math.max(r.top, 0)) / (r.height || 1), off: Math.abs(r.top + r.bottom - window.innerHeight) };
+    };
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const still = calm.matches || doc.classList.contains("a11y-still");
+      let play = still || document.hidden ? [] : loops.map(seen).filter((l) => l.part > 0.35);
+      if (small.matches) play = play.sort((a, b) => a.off - b.off).slice(0, 1);
+      loops.forEach((host) => {
+        if (play.some((l) => l.host === host)) {
+          const v = videoOf(host);
+          if (v.paused) v.play().catch(() => {}); // refused, e.g. in low power mode: the still image stays
+        } else {
+          const v = $("video", host);
+          if (v && !v.paused) v.pause();
+          if (still) host.classList.remove("is-playing");
+        }
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    window.addEventListener("load", queue);
+    document.addEventListener("visibilitychange", update);
+    calm.addEventListener("change", queue);
+    small.addEventListener("change", queue);
+    new MutationObserver(queue).observe(doc, { attributes: true, attributeFilter: ["class"] });
+    queue();
+  }
+
 })();
