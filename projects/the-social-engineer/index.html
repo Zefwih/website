@@ -32,7 +32,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=6de52d50e3">
+<link rel="stylesheet" href="/assets/css/site.css?v=0c6ea1ec5e">
 <script src="/assets/js/site.js?v=74b91edc7b" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zefwih", "item": "https://zefwih.com/"}, {"@type": "ListItem", "position": 2, "name": "The Social Engineer", "item": "https://zefwih.com/projects/the-social-engineer/"}]}</script>
 <!-- /@head -->
@@ -65,8 +65,8 @@
 <header class="site-header">
   <div class="container nav">
     <a class="nav-logo" href="/" aria-label="Zefwih – Home">
-      <img class="logo-on-dark" src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220">
-      <img class="logo-on-light" src="/assets/img/games-logo-dark.webp" alt="" aria-hidden="true" width="660" height="220" decoding="async">
+      <img class="logo-on-dark" src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220" srcset="/assets/img/w/games-logo-light-280.webp 280w, /assets/img/w/games-logo-light-480.webp 480w, /assets/img/games-logo-light.webp 660w" sizes="102px">
+      <img class="logo-on-light" src="/assets/img/games-logo-dark.webp" alt="" aria-hidden="true" width="660" height="220" srcset="/assets/img/w/games-logo-dark-280.webp 280w, /assets/img/w/games-logo-dark-480.webp 480w, /assets/img/games-logo-dark.webp 660w" sizes="102px" decoding="async">
     </a>
 
     <nav aria-label="Main">
@@ -121,11 +121,11 @@
               <span class="dd-text"><span class="dd-title">inSURE</span><span class="dd-desc">Insurance contracts explained in augmented reality.</span></span>
             </a>
             <a class="dd-link" href="/projects/oeffy/">
-              <img class="dd-thumb" src="/assets/img/oeffy-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/oeffy-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Öffy</span><span class="dd-desc">A personal platform for public media.</span></span>
             </a>
-            <a class="dd-link" href="/pacata/">
-              <img class="dd-thumb" src="/assets/img/thumbs/pacata-key.webp" alt="" loading="lazy" width="54" height="54">
+            <a class="dd-link dd-link--pacata" href="/pacata/">
+              <img class="dd-thumb" src="/assets/img/pacata-icon.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Pacata</span><span class="dd-desc">Our own app for passengers who feel sick reading in the car.</span></span>
             </a>
             <a class="dd-link" href="/projects/the-social-engineer/">
@@ -137,11 +137,11 @@
               <span class="dd-text"><span class="dd-title">Neon Music Drums</span><span class="dd-desc">A VR rhythm game set in a colorful space environment.</span></span>
             </a>
             <a class="dd-link" href="/projects/fainance-democratized/">
-              <img class="dd-thumb" src="/assets/img/fainance-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/fainance-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Fainance Democratized</span><span class="dd-desc">AI in finance, made usable for everyone.</span></span>
             </a>
             <a class="dd-link" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">
-              <img class="dd-thumb" src="/assets/img/research-assets-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/research-assets-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Unity Research Assets <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></span><span class="dd-desc">Our research toolkits on the Unity Asset Store.</span></span>
             </a>
             <div class="dd-footer">
@@ -185,7 +185,7 @@
         <li><a href="/projects/argus/">ARgus</a></li>
         <li><a href="/projects/insure/">inSURE</a></li>
         <li><a href="/projects/oeffy/">Öffy</a></li>
-        <li><a href="/pacata/">Pacata</a></li>
+        <li><a class="mm-pacata" href="/pacata/"><img src="/assets/img/pacata-icon.webp" alt="" loading="lazy" width="28" height="28">Pacata</a></li>
         <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
         <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
         <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>
@@ -204,11 +204,11 @@
 
 <main id="main">
   <section class="cover-hero cover-hero--vignette-tl" aria-labelledby="page-title">
-    <img class="cover-hero-bg" src="/assets/img/tse-artwork-1.webp" alt="" width="1920" height="1081" fetchpriority="high" data-parallax="60">
+    <img class="cover-hero-bg" src="/assets/img/tse-artwork-1.webp" alt="" width="1920" height="1081" fetchpriority="high" data-parallax="60" srcset="/assets/img/w/tse-artwork-1-800.webp 800w, /assets/img/w/tse-artwork-1-1200.webp 1200w, /assets/img/tse-artwork-1.webp 1920w" sizes="(max-width: 640px) 354vw, (max-width: 1024px) 209vw, (max-width: 1800px) 105vw, 2560px" style="--ph:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwBACdASogABIAPo04mUglI6KhMAwAoBGJZQC/U1bANo3XGMynen3D8C7XmluAAP7m5WqZkQ0iF6CZpNwwmKGlWr4fmFS5D4mdtOXNbZUwKF4aGaDfjdcvPY4gh4IgUnaE6RD4V5P4qlYWsQQtGwBq6cVkSSSGeUNMg95zAAA=)">
     <div class="container">
       <div class="page-hero-copy hero-in">
           <a class="back-link" href="/games/" style="--i:0"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg>Games</a>
-        <h1 id="page-title" style="--i:1"><img class="hero-logo" src="/assets/img/tse-logo.webp" alt="The Social Engineer" width="1600" height="534"></h1>
+        <h1 id="page-title" style="--i:1"><img class="hero-logo" src="/assets/img/tse-logo.webp" alt="The Social Engineer" width="1600" height="534" srcset="/assets/img/w/tse-logo-800.webp 800w, /assets/img/tse-logo.webp 1600w" sizes="(max-width: 640px) 83vw, 560px"></h1>
         <p class="lead" style="--i:2">A VR game that teaches social engineering awareness: you play the attacker, infiltrate companies, and expose their weak spots before criminals do.</p>
         <div class="btn-group" style="--i:3">
           <a class="btn btn-primary btn-lg magnetic" href="https://store.steampowered.com/app/2746510/The_Social_Engineer/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" style="transform:none"><use href="/assets/icons/sprite.svg#i-steam"/></svg> Get it on Steam</a>
@@ -244,8 +244,8 @@
           <p>Players need <strong>no prior technical or subject knowledge</strong>.</p>
         </div>
         <div class="stack" style="--i:1;--gap:16px">
-          <button class="frame ratio-16x9" type="button" data-lightbox="/assets/img/tse-artwork-1.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-artwork-1.webp" alt="Player in VR sneaking through a virtual office" width="1920" height="1081" loading="lazy"></button>
-          <button class="frame ratio-16x9" type="button" data-lightbox="/assets/img/tse-artwork-2.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-artwork-2.webp" alt="Player in VR using the in-game tablet" width="1920" height="1081" loading="lazy"></button>
+          <button class="frame ratio-16x9" type="button" data-lightbox="/assets/img/tse-artwork-1.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-artwork-1.webp" alt="Player in VR sneaking through a virtual office" width="1920" height="1081" loading="lazy" srcset="/assets/img/w/tse-artwork-1-800.webp 800w, /assets/img/w/tse-artwork-1-1200.webp 1200w, /assets/img/tse-artwork-1.webp 1920w" sizes="(max-width: 1024px) 92vw, (max-width: 1800px) 44vw, 750px" style="--ph:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwBACdASogABIAPo04mUglI6KhMAwAoBGJZQC/U1bANo3XGMynen3D8C7XmluAAP7m5WqZkQ0iF6CZpNwwmKGlWr4fmFS5D4mdtOXNbZUwKF4aGaDfjdcvPY4gh4IgUnaE6RD4V5P4qlYWsQQtGwBq6cVkSSSGeUNMg95zAAA=)"></button>
+          <button class="frame ratio-16x9" type="button" data-lightbox="/assets/img/tse-artwork-2.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-artwork-2.webp" alt="Player in VR using the in-game tablet" width="1920" height="1081" loading="lazy" srcset="/assets/img/w/tse-artwork-2-800.webp 800w, /assets/img/w/tse-artwork-2-1200.webp 1200w, /assets/img/tse-artwork-2.webp 1920w" sizes="(max-width: 1024px) 92vw, (max-width: 1800px) 44vw, 750px" style="--ph:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBQCdASogABIAPok0lkglIqIhN/qoAKARCWcAtOgdPK7LrxcLepbjyMFWf4dOuvB/1eAA/ublapnxNbBuPYFvBjY2mwy/xKd1qMoTiOdqYvgIv49uAYis/WwF4kfV8JQ1634RgHnAi2RJudAF1sDX03N/3AUrZbRIeU31dsLWhtb64LEOvzRAW3Qqq0GntxaAAA==)"></button>
         </div>
       </div>
     </div>
@@ -265,8 +265,8 @@
           <p>An in-game wiki explains every attack method, and hints help players pick the right one.</p>
         </div>
         <div class="stack sticky" style="--i:1;--gap:16px">
-          <button class="frame ratio-3x2" type="button" data-lightbox="/assets/img/tse-artwork-3.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-artwork-3.webp" alt="Player playing The Social Engineer in a room-scale VR setup" width="630" height="430" loading="lazy"></button>
-          <button class="frame ratio-3x2" type="button" data-lightbox="/assets/img/tse-ingame.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-ingame.webp" alt="Collage of in-game views: mission briefing, office floors and tablet" width="630" height="430" loading="lazy"></button>
+          <button class="frame ratio-3x2" type="button" data-lightbox="/assets/img/tse-artwork-3.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-artwork-3.webp" alt="Player playing The Social Engineer in a room-scale VR setup" width="630" height="430" loading="lazy" sizes="(max-width: 1024px) 92vw, (max-width: 1800px) 44vw, 750px" style="--ph:url(data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACwBQCdASogABYAPok0lkglIqIhN/qoAKARCWUAsR7PN+Awym0crQOhpFIlhOVVLeDEm+vvPIAA/glP6jyiaWMSAWEs/EmjuECChKcw78FtskMq+NYmeT4U++nH4nVK2aOHcoZD/GP+TsrKK1hXrTCb0grtgMqvq2+hwcLwqmAmNwmfsH403nst1lL0kDsX0LsCCWpCCr1fna0jujRjekc/UvPokEsrOULctvsTP9A3qfPgAAA=)"></button>
+          <button class="frame ratio-3x2" type="button" data-lightbox="/assets/img/tse-ingame.webp" style="padding:0;cursor:zoom-in"><img src="/assets/img/tse-ingame.webp" alt="Collage of in-game views: mission briefing, office floors and tablet" width="630" height="430" loading="lazy" srcset="/assets/img/w/tse-ingame-480.webp 480w, /assets/img/tse-ingame.webp 630w" sizes="(max-width: 1024px) 92vw, (max-width: 1800px) 44vw, 750px" style="--ph:url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASogABYAPpVEm0olo6IhqAqosBKJZQCnFBEgxXAd6/i/DjRFRxVi8ISAyirwAP3AGcxnVUnY+T8YEPcv+10wp7jje/HIXPdxhL50QEhdzfXb8/9X7uFlkJ+XJxPyQ7HaNRy94/9ycIt8URnkgXmlKXkzIqC8UtoyeiZy5eeOiq016T7o/rtB1ePeWCXpK+SDnc9aACNMM9T3naZYV7BHoESwLFzJ4CwOACwAAA==)"></button>
         </div>
       </div>
     </div>
@@ -280,12 +280,12 @@
       </div>
       <div class="grid grid-2" data-stagger>
         <button class="video" type="button" data-youtube="U4q0gFA_eXo" data-title="The Social Engineer – Game Trailer">
-          <img src="/assets/img/video-tse-trailer.webp" alt="" width="1280" height="720" loading="lazy">
+          <img src="/assets/img/video-tse-trailer.webp" alt="" width="1280" height="720" loading="lazy" srcset="/assets/img/w/video-tse-trailer-480.webp 480w, /assets/img/w/video-tse-trailer-800.webp 800w, /assets/img/video-tse-trailer.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1800px) 47vw, 790px" style="--ph:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBACdASogABIAPpU8mEgloyKhMAgAsBKJZQC7AB6XGBHTZR8DPv43HCQp5kgAAP7upPNmt/gQFv2u6sV8sYcPtvoWrFL0NocHWuT6EGD1lm9lExjINUYUYXhFh4FqcBvswCIsv/DjcpnvfCchDKPo0GaW35Pvq4s8V29CBiim6AjYAAA=)">
           <span class="video-play"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-play"/></svg></span>
           <span class="video-meta"><span class="video-title">Game Trailer</span><span class="video-note">Loads from YouTube</span></span>
         </button>
         <button class="video" type="button" data-youtube="gs6xWaIIRhk" data-title="The Social Engineer – Gameplay Demo and Walkthrough">
-          <img src="/assets/img/video-tse-gameplay.webp" alt="" width="1280" height="720" loading="lazy">
+          <img src="/assets/img/video-tse-gameplay.webp" alt="" width="1280" height="720" loading="lazy" srcset="/assets/img/w/video-tse-gameplay-480.webp 480w, /assets/img/w/video-tse-gameplay-800.webp 800w, /assets/img/video-tse-gameplay.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1800px) 47vw, 790px" style="--ph:url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACwBQCdASogABIAPpU8mEgloyKhMAgAsBKJQBOmW+BpZe4e6GSWXJ1DmtMMqpzoaEM3CtLvpoAA/ujPkTRmlEYShWV5PdO6HMYLDkail0cJb9sUsKMeEPLLc6JvLyJL9qzzXeGl3JvQmhJcXiD1UakHItuw2AJPv0OpmldwyIijflpG0SSljh9oSfh5FWoJTuXVCe5D4AA=)">
           <span class="video-play"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-play"/></svg></span>
           <span class="video-meta"><span class="video-title">Gameplay Demo and Walkthrough</span><span class="video-note">Loads from YouTube</span></span>
         </button>
@@ -302,7 +302,7 @@
       </div>
       <div class="stack" style="--gap:16px">
         <article class="award-row">
-          <div class="award-media"><img src="/assets/img/award-chiplay-2020.webp" alt="CHI PLAY 2020 Audience Choice Award winner laurel" width="794" height="561" loading="lazy"></div>
+          <div class="award-media"><img src="/assets/img/award-chiplay-2020.webp" alt="CHI PLAY 2020 Audience Choice Award winner laurel" width="794" height="561" loading="lazy" srcset="/assets/img/w/award-chiplay-2020-280.webp 280w, /assets/img/w/award-chiplay-2020-480.webp 480w, /assets/img/award-chiplay-2020.webp 794w" sizes="(max-width: 640px) 67vw, 197px" style="--ph:url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBQCdASogABcAPpE4l0gloyIhMAwAsBIJZwDH5CPt1DFarKFVIOk2dHkEhFF10C4jl6PAAP76TXsplXze8m/FlL5vTidnjteq7earUf9QSeBY9VUJ+mc9DGpMcf2k2EwmykW9gf4SigqbNXXdGdmR6tzi26jv3Ul444BX2quXzbQyO4NoovzZFzzH26c/PQtZIs/ZZ1cwSNvO0fk3OjS6LybaXTAA)"></div>
           <div class="stack" style="--gap:12px">
             <span class="award-kicker">Winner · CHI PLAY 2020</span>
             <h3 class="h3">Audience Choice Award – Student Game Design Competition</h3>
@@ -311,7 +311,7 @@
           </div>
         </article>
         <article class="award-row">
-          <div class="award-media"><img src="/assets/img/award-dcp-2021.webp" alt="Deutscher Computerspielpreis Best Prototype Nominee 2021 laurel" width="846" height="432" loading="lazy"></div>
+          <div class="award-media"><img src="/assets/img/award-dcp-2021.webp" alt="Deutscher Computerspielpreis Best Prototype Nominee 2021 laurel" width="846" height="432" loading="lazy" srcset="/assets/img/w/award-dcp-2021-280.webp 280w, /assets/img/w/award-dcp-2021-480.webp 480w, /assets/img/award-dcp-2021.webp 846w" sizes="(max-width: 640px) 79vw, 244px" style="--ph:url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAwBACdASogABAAPpVCm0ilpCKhMAgAsBKJZwATwAT6WLmnKVopWw91iAAA/vz+8Pg+6W1mJJ5xbq6586ljrOrvkqrL5GBfuBV+fWW/Bn7Nxy1RVL8wWcbtfWnZj92UjQxiy580n8XRah+8GmYuzDJ7Ahcgwxt5mogW4aB2nuY/eY+ufNqG+ehw8oJ5NQp/hcDb9QGWuJyb4MLa7pcYQUwyEBSAAA==)"></div>
           <div class="stack" style="--gap:12px">
             <span class="award-kicker">Finalist · Deutscher Computerspielpreis 2021</span>
             <h3 class="h3">Young Talent Award – Best Prototype</h3>
@@ -320,7 +320,7 @@
           </div>
         </article>
         <article class="award-row">
-          <div class="award-media"><img src="/assets/img/award-g4c-2022-laurels.webp" alt="Games for Change Awards 2022 Best Student Game Nominee laurel" width="768" height="538" loading="lazy"></div>
+          <div class="award-media"><img src="/assets/img/award-g4c-2022-laurels.webp" alt="Games for Change Awards 2022 Best Student Game Nominee laurel" width="768" height="538" loading="lazy" srcset="/assets/img/w/award-g4c-2022-laurels-280.webp 280w, /assets/img/w/award-g4c-2022-laurels-480.webp 480w, /assets/img/award-g4c-2022-laurels.webp 768w" sizes="(max-width: 640px) 68vw, 198px"></div>
           <div class="stack" style="--gap:12px">
             <span class="award-kicker">Finalist · Games for Change Awards 2022</span>
             <h3 class="h3">Best Student Game</h3>
@@ -329,7 +329,7 @@
           </div>
         </article>
         <article class="award-row">
-          <div class="award-media"><img src="/assets/img/award-xrc-2022.webp" alt="nextReality.Contest Young Talent Nominee 2022 laurel" width="1200" height="675" loading="lazy"></div>
+          <div class="award-media"><img src="/assets/img/award-xrc-2022.webp" alt="nextReality.Contest Young Talent Nominee 2022 laurel" width="1200" height="675" loading="lazy" srcset="/assets/img/w/award-xrc-2022-280.webp 280w, /assets/img/w/award-xrc-2022-480.webp 480w, /assets/img/w/award-xrc-2022-800.webp 800w, /assets/img/award-xrc-2022.webp 1200w" sizes="(max-width: 640px) 79vw, 244px"></div>
           <div class="stack" style="--gap:12px">
             <span class="award-kicker">Finalist · nextReality.Contest 2022</span>
             <h3 class="h3">Young Talent Award</h3>
@@ -338,7 +338,7 @@
           </div>
         </article>
         <article class="award-row">
-          <div class="award-media"><img src="/assets/img/logo-bmvi.webp" alt="Funded by the German Federal Ministry of Transport and Digital Infrastructure" width="300" height="173" loading="lazy"></div>
+          <div class="award-media"><img src="/assets/img/logo-bmvi.webp" alt="Funded by the German Federal Ministry of Transport and Digital Infrastructure" width="300" height="173" loading="lazy" sizes="(max-width: 640px) 79vw, 241px" style="--ph:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBACdASogABIAPpU+mUglo6KhMAgAsBKJZwAAW7VuQY5JhVPJD/k6C+gA/vmtbGrrwG2ON3oevhcSZwdU0VbW5UJOzzHIk4KHgKIG1hxRMC6rw/htagvRtt4gc+Z18dixF6GmWLEXoZZnmd/W74AA)"></div>
           <div class="stack" style="--gap:12px">
             <span class="award-kicker">Funding</span>
             <h3 class="h3">German Federal Ministry of Transport and Digital Infrastructure</h3>
@@ -359,7 +359,7 @@
         <article class="card" style="grid-row:span 2">
           <span class="card-label">Game Mechanics</span>
           <p>A room-scale VR game: move freely, or teleport to cover long distances and switch floors. Your controllers become virtual hands for objects, doors, and people. Your tablet holds a Social Engineering Wiki, a browser, a phone app, a building plan, a photo app, and a help app – and a Mission Instructor assists you during missions.</p>
-          <div class="frame ratio-16x9 mt-s"><img src="/assets/img/se-wiki-simulation.webp" alt="The in-game tablet showing the Social Engineering Wiki" width="1000" height="680" loading="lazy"></div>
+          <div class="frame ratio-16x9 mt-s"><img src="/assets/img/se-wiki-simulation.webp" alt="The in-game tablet showing the Social Engineering Wiki" width="1000" height="680" loading="lazy" srcset="/assets/img/w/se-wiki-simulation-480.webp 480w, /assets/img/w/se-wiki-simulation-800.webp 800w, /assets/img/se-wiki-simulation.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1800px) 47vw, 790px" style="--ph:url(data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBQCdASogABYAPok+lkglJCIhN/qoAKARCWMAnTMy+gC+GYd/yiw+Hssf0263jis+TZeLv8JgAP7xDmcqUzWG898V1kQUMoeGrZEQrzl0erAtpsyVeAQxvrnxxq23YG+c9G1JLX/pCx2BWXlH1eUSIKhJuYEQ17JPaD8fmeuQ39iLEGQN4VNTgOK0DEBA+k3jCgGdY/iIjDWF60tSx7Fj4Ww2HduvKIYXhvyEK0FYAAAA)"></div>
         </article>
         <article class="card">
           <span class="card-label">Missions</span>
@@ -405,7 +405,7 @@
           <div class="card">
             <span class="card-label">Credits</span>
             <dl class="spec">
-              <div><dt>Publisher &amp; Distributor</dt><dd><img src="/assets/img/zefwih-games-logo.webp" alt="Zefwih Games" width="900" height="307" loading="lazy" style="height:34px;width:auto"></dd></div>
+              <div><dt>Publisher &amp; Distributor</dt><dd><img src="/assets/img/zefwih-games-logo.webp" alt="Zefwih Games" width="900" height="307" loading="lazy" style="height:34px;width:auto" srcset="/assets/img/w/zefwih-games-logo-280.webp 280w, /assets/img/w/zefwih-games-logo-480.webp 480w, /assets/img/zefwih-games-logo.webp 900w" sizes="100px"></dd></div>
               <div><dt>Game Development &amp; Programming</dt><dd>Fabian Fischbach, Pascal Jansen, Oliver Schmid</dd></div>
               <div><dt>Game Concept &amp; Story</dt><dd>Pascal Jansen, Fabian Fischbach</dd></div>
               <div><dt>Game Concept Advice</dt><dd>Julian Frommel, Tobias Drey</dd></div>
@@ -528,7 +528,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220" loading="lazy"></a>
+        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220" srcset="/assets/img/w/games-logo-light-280.webp 280w, /assets/img/w/games-logo-light-480.webp 480w, /assets/img/games-logo-light.webp 660w" sizes="102px" loading="lazy"></a>
         <p>Researchers and developers in human–computer interaction. We consult, prototype, and build products for business, culture, entertainment, and research.</p>
         <div class="icon-links">
           <a class="icon-btn" href="https://www.linkedin.com/company/zefwih" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-linkedin"/></svg></a>

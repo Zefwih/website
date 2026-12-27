@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=6de52d50e3">
+<link rel="stylesheet" href="/assets/css/site.css?v=0c6ea1ec5e">
 <script src="/assets/js/site.js?v=74b91edc7b" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zefwih", "item": "https://zefwih.com/"}, {"@type": "ListItem", "position": 2, "name": "Pacata", "item": "https://zefwih.com/pacata/"}]}</script>
 <!-- /@head -->
@@ -45,8 +45,8 @@
 <header class="site-header">
   <div class="container nav">
     <a class="nav-logo" href="/" aria-label="Zefwih – Home">
-      <img class="logo-on-dark" src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216">
-      <img class="logo-on-light" src="/assets/img/logo-dark.webp" alt="" aria-hidden="true" width="640" height="216" decoding="async">
+      <img class="logo-on-dark" src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" srcset="/assets/img/w/logo-light-280.webp 280w, /assets/img/w/logo-light-480.webp 480w, /assets/img/logo-light.webp 640w" sizes="102px">
+      <img class="logo-on-light" src="/assets/img/logo-dark.webp" alt="" aria-hidden="true" width="640" height="216" srcset="/assets/img/w/logo-dark-280.webp 280w, /assets/img/w/logo-dark-480.webp 480w, /assets/img/logo-dark.webp 640w" sizes="102px" decoding="async">
     </a>
 
     <nav aria-label="Main">
@@ -101,11 +101,11 @@
               <span class="dd-text"><span class="dd-title">inSURE</span><span class="dd-desc">Insurance contracts explained in augmented reality.</span></span>
             </a>
             <a class="dd-link" href="/projects/oeffy/">
-              <img class="dd-thumb" src="/assets/img/oeffy-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/oeffy-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Öffy</span><span class="dd-desc">A personal platform for public media.</span></span>
             </a>
-            <a class="dd-link" href="/pacata/">
-              <img class="dd-thumb" src="/assets/img/thumbs/pacata-key.webp" alt="" loading="lazy" width="54" height="54">
+            <a class="dd-link dd-link--pacata" href="/pacata/">
+              <img class="dd-thumb" src="/assets/img/pacata-icon.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Pacata</span><span class="dd-desc">Our own app for passengers who feel sick reading in the car.</span></span>
             </a>
             <a class="dd-link" href="/projects/the-social-engineer/">
@@ -117,11 +117,11 @@
               <span class="dd-text"><span class="dd-title">Neon Music Drums</span><span class="dd-desc">A VR rhythm game set in a colorful space environment.</span></span>
             </a>
             <a class="dd-link" href="/projects/fainance-democratized/">
-              <img class="dd-thumb" src="/assets/img/fainance-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/fainance-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Fainance Democratized</span><span class="dd-desc">AI in finance, made usable for everyone.</span></span>
             </a>
             <a class="dd-link" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">
-              <img class="dd-thumb" src="/assets/img/research-assets-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/research-assets-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Unity Research Assets <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></span><span class="dd-desc">Our research toolkits on the Unity Asset Store.</span></span>
             </a>
             <div class="dd-footer">
@@ -165,7 +165,7 @@
         <li><a href="/projects/argus/">ARgus</a></li>
         <li><a href="/projects/insure/">inSURE</a></li>
         <li><a href="/projects/oeffy/">Öffy</a></li>
-        <li><a href="/pacata/">Pacata</a></li>
+        <li><a class="mm-pacata" href="/pacata/"><img src="/assets/img/pacata-icon.webp" alt="" loading="lazy" width="28" height="28">Pacata</a></li>
         <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
         <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
         <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>
@@ -187,7 +187,7 @@
     <div class="container">
       <div class="project-hero-grid">
         <div class="page-hero-copy hero-in">
-          <img class="app-icon" src="/assets/img/pacata-icon.webp" alt="Pacata app icon" width="72" height="72" style="--i:0">
+          <img class="app-icon" src="/assets/img/pacata-icon.webp" alt="Pacata app icon" width="72" height="72" style="--ph:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADQBQCdASogACAAPpVCm0olo6IhqAqosBKJYwCdMy/FJ1ZtMlUqh1A1laF4+mVFxd/Vhgzh7k/gAP79+IYFHMmCx8ZI2ycl3SwXmIfZ/XBew/GOfGVcZBMnp07/xCuha1wWKoTH5yLHuIDIPW6jwgAeGx58NZrAABgD7ES1B7Br5vhUEOETMQRpin/pZxe+el8YoDKf0f7lsrExQXy8X2/E5roqhapgPMvgjn6Mer1P4DnAAux/7oAA);--i:0" sizes="72px">
           <h1 id="page-title" class="h1" style="--i:1">Pacata</h1>
           <p class="h3" style="--i:2">Feel sick reading in the car?<br>Read longer, maybe without the nausea.</p>
           <p class="lead" style="--i:3">15 techniques based on ideas from motion sickness research, on your phone. They may help against the nausea, so you might read, chat or watch videos for longer in the car, train, bus, boat or plane. Pick one, mix several, tap Start, and Pacata learns which one suits you best.</p>
@@ -239,7 +239,7 @@
       <div class="title-row title-row--loop reveal" style="margin-bottom:0">
         <h2 id="tech-title">More than dots: 15 techniques</h2>
         <p>Dots at the edge of the screen are only the start. Pacata has 15 techniques in three groups: some show your eyes the motion your body feels, some you listen to, some you do yourself. Every body reacts differently, so you can try them until you find what helps you.</p>
-        <figure class="loop-fig"><div class="vloop" data-loop="/assets/video/pacata-loop-techniques-en.mp4?v=d637925b"><img src="/assets/video/pacata-loop-techniques-en-poster.webp?v=3219d1db" alt="The list of techniques in Pacata scrolls by, each with a small moving preview." width="494" height="1020" loading="lazy" decoding="async"></div></figure>
+        <figure class="loop-fig"><div class="vloop" data-loop="/assets/video/pacata-loop-techniques-en.mp4?v=d637925b"><img src="/assets/video/pacata-loop-techniques-en-poster.webp?v=3219d1db" alt="The list of techniques in Pacata scrolls by, each with a small moving preview." width="494" height="1020" loading="lazy" decoding="async" sizes="(max-width: 640px) 65vw, (max-width: 1024px) 34vw, 300px" style="--ph:url(data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAAAQCACdASogAEIAPpU8mEgloyKhMBmbMLASiWcAzFg4IFTvrrX64FzBaBl5SlpJdPBmiqoBWfNFKFX3c1BZj1CFaPuV3Qst+goAAP70EGdm+Pagf7OtDVnS5XhvBAvuX0sfF5JnMuhiajl7ThC8AN9kANr8m/ed4B3CqzlyQt3mbmEB+/1dXuPXrEEyWeCJ/7zocYIH57vs3IuK6VcoVvw8+NXhVlv5JLb35O16mrhSQbeFhHb3406DPjilOIUw+fpm7Ee0bHcWXQUXdEzJknYAAAA=)"></div></figure>
       </div>
     </div>
   </section>
@@ -268,11 +268,11 @@
           <span class="row-desc">The model runs on your phone. Your answers stay there unless you choose to share them, and you can delete them at any time.</span>
         </div>
             </div>
-            <div class="vloop vloop--chart" data-loop="/assets/video/pacata-loop-optimize-en.mp4?v=d07fb26d"><img src="/assets/video/pacata-loop-optimize-en-poster.webp?v=34241184" alt="A small chart that changes after each rated ride." width="416" height="408" loading="lazy" decoding="async"></div>
+            <div class="vloop vloop--chart" data-loop="/assets/video/pacata-loop-optimize-en.mp4?v=d07fb26d"><img src="/assets/video/pacata-loop-optimize-en-poster.webp?v=34241184" alt="A small chart that changes after each rated ride." width="416" height="408" loading="lazy" decoding="async" sizes="240px" style="--ph:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwBACdASogAB8APpVAmUklo6IhMBgIALASiWUAsOw0b8Ye5vj8TsXZq98x4N4XoiAA/vuoONPKIyQd2NAP5pLk+YUN+8NXPZHK2aKp9OqD2bX6B8yhz7bt6F2G7JnDV+7DpiHYoklRSmIgJ8soTtdxBlkC4AAA)"></div>
           </div>
         </div>
         <figure class="loop-fig">
-          <div class="vloop" data-loop="/assets/video/pacata-loop-rate-en.mp4?v=b1e04e7a"><img src="/assets/video/pacata-loop-rate-en-poster.webp?v=cc07e0e0" alt="Someone answers four short questions after a ride, and Pacata suggests Edge dots to try next." width="494" height="1020" loading="lazy" decoding="async"></div>
+          <div class="vloop" data-loop="/assets/video/pacata-loop-rate-en.mp4?v=b1e04e7a"><img src="/assets/video/pacata-loop-rate-en-poster.webp?v=cc07e0e0" alt="Someone answers four short questions after a ride, and Pacata suggests Edge dots to try next." width="494" height="1020" loading="lazy" decoding="async" sizes="(max-width: 640px) 65vw, (max-width: 1024px) 34vw, 300px" style="--ph:url(data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBwCdASogAEIAPpU4mEgloyKhMzVcALASiWkA0fgMRiuazsS3teqDrvWiCh+F7Sa5xITPhN4I42Lh7DjOpdrQGM1XEtgA/kR6Px8g1DMPRRNMMB1syWrVQX6lCs8c9LhSY7XDTX1wg3A3zftnwhMCs9IAAdVrxR04swUuUKPWDWqEbO7aUUzKw8QcXynKUNsvR1Lyvxf1rO0JlmUMfA6ozQy6Vzb0pkZFBXs94XYBiPeIAAA=)"></div>
           <figcaption class="device-cap">A few taps after a ride</figcaption>
         </figure>
       </div>
@@ -301,10 +301,10 @@
       </div>
       <p class="muted mt-xl" style="max-width:62ch">The studies tested the ideas, not Pacata itself, and every body reacts differently.</p>
       <div class="device-row mt-xl">
-        <figure><div class="device device--phone"><img src="/assets/img/pacata-screen-modes.webp" alt="The list of techniques in Pacata, with Edge dots chosen." width="540" height="1173" loading="lazy"></div><figcaption class="device-cap">15 techniques to choose from</figcaption></figure>
-        <figure><div class="device device--phone"><img src="/assets/img/pacata-screen-dots.webp" alt="A travel story in Pacata’s reader, with dots along every edge of the screen." width="540" height="1173" loading="lazy"></div><figcaption class="device-cap">Edge dots move with the ride</figcaption></figure>
-        <figure><div class="device device--phone"><img src="/assets/img/pacata-screen-frame.webp" alt="The same story inside a frame that stays level." width="540" height="1173" loading="lazy"></div><figcaption class="device-cap">A frame that stays level</figcaption></figure>
-        <figure><div class="device device--phone"><img src="/assets/img/pacata-screen-breathing.webp" alt="Edge dots together with Belly breathing, whose prompt runs along the bottom." width="540" height="1173" loading="lazy"></div><figcaption class="device-cap">Your mix: edge dots with belly breathing</figcaption></figure>
+        <figure><div class="device device--phone"><img src="/assets/img/pacata-screen-modes.webp" alt="The list of techniques in Pacata, with Edge dots chosen." width="540" height="1173" loading="lazy" srcset="/assets/img/w/pacata-screen-modes-280.webp 280w, /assets/img/pacata-screen-modes.webp 540w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 32vw, (max-width: 1800px) 255px, 339px" style="--ph:url(data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBgCdASogAEYAPpU+mUglo6KhLMqosBKJaQDMlBYi+JzL8QwiEMPJ4QtUo4uRVJ4ZTQQ+gTPOeBORWE1UgAD+6pbSDKgWiq/g7J7yEP6Be0T4TwDd8jQFntPbNj1/TUCI80HiPDuPm1vLp2qOn53oR+grxtNhu46xc2Xpe6yyO3kAjjTnsJUfG6XHtHmhDOVxdO1cwEFmgq4NrlEGpFnVlUs31WqC8QAAAA==)"></div><figcaption class="device-cap">15 techniques to choose from</figcaption></figure>
+        <figure><div class="device device--phone"><img src="/assets/img/pacata-screen-dots.webp" alt="A travel story in Pacata’s reader, with dots along every edge of the screen." width="540" height="1173" loading="lazy" srcset="/assets/img/w/pacata-screen-dots-280.webp 280w, /assets/img/pacata-screen-dots.webp 540w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 32vw, (max-width: 1800px) 255px, 339px" style="--ph:url(data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBgCdASogAEYAPpVEmkolo6IhqakgsBKJZQDIXBDNQCzIqyZg+/Hc/69shc7I1zNf4JAe02c60b/3NLxAAP76G3iqK8Q4y76EByy/o0JAo6BvjNezJWn1+fEh25KjqJEU4RCBLEHXFGmIrq4j1XZTimaXNjmk/6UMIV9yjbIno9qmLKXGojwm5eqB2zA4b1KfdvHtWkViZ3dfGN8yqf6m+PJTLRZj1Lrgsi0+qLrsG8akXP+AouCW+53aMZeNFQ28BgUPaboh217Q+1RMj0SdeE/lzwXzCmoAAA==)"></div><figcaption class="device-cap">Edge dots move with the ride</figcaption></figure>
+        <figure><div class="device device--phone"><img src="/assets/img/pacata-screen-frame.webp" alt="The same story inside a frame that stays level." width="540" height="1173" loading="lazy" srcset="/assets/img/w/pacata-screen-frame-280.webp 280w, /assets/img/pacata-screen-frame.webp 540w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 32vw, (max-width: 1800px) 255px, 339px" style="--ph:url(data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAAAQCACdASogAEYAPpVCnEsloyKhqbVZILASiWUAxPlkwkGAhieFA973Q6X7/hvStycee+WVH9eylEm/PjVQPHCfaLf2iPjsDvVgAP78F/x2T+q9jbZUz4dtgXowUr3nLAK37CwAOtL8scpH0K+apD/IlRyckUCktyVWdLzQZ8EOAy8F7TrOh3Ns7ChZYELhTSqlgCWT4YVPCHDeOYlOgZoNHTLvJOroMVaaGuXeTQoOH3yoUywYbfib/rzQ7vyyncTEU/r8N+4b6Qjo2MvKtHWJRDDhJOicoyNagO5+pYjIY4h1c5HGzvupeMe7h+S+LE6f46TTsbelrH45mo9yLbyMPzg6HNqucrWpQTe98AA=)"></div><figcaption class="device-cap">A frame that stays level</figcaption></figure>
+        <figure><div class="device device--phone"><img src="/assets/img/pacata-screen-breathing.webp" alt="Edge dots together with Belly breathing, whose prompt runs along the bottom." width="540" height="1173" loading="lazy" srcset="/assets/img/w/pacata-screen-breathing-280.webp 280w, /assets/img/pacata-screen-breathing.webp 540w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 32vw, (max-width: 1800px) 255px, 339px" style="--ph:url(data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAABwBwCdASogAEYAPpVEm0klpCKhKbVckLASiWVdgFrOjh544K2acaqGWCwJduzVO3TI20HSkLaVlS9eQo50amK/Fd+cAAD+9dc/4yc9g9TQvkFchwaRhI/FewDwNYjkPveUMMLq58aQTxjDBzanb4h6tuLsMnHxlJIGW+qe6qJfD4JOlJIIV+bctra5Lr00Ob5msLxDhPupVZfTx0ZqJ8hWoRLQakJORprMEm6cUMDGQYQHAvO+0AFtZkE7WPeYJwbiz/dQ9GTIs39L1azpl2guHpu464Oh25hMLvFWLv9J/rPRMDWXeS+iqLAAAA==)"></div><figcaption class="device-cap">Your mix: edge dots with belly breathing</figcaption></figure>
       </div>
       <p class="figure-note">App screens</p>
     </div>
@@ -332,7 +332,7 @@
         </div>
         </div>
         <figure class="loop-fig">
-          <div class="vloop" data-loop="/assets/video/pacata-loop-reading-en.mp4?v=b44ca67c"><img src="/assets/video/pacata-loop-reading-en-poster.webp?v=131fa04b" alt="Dots along the edges of a web page move with the ride, while a card at the bottom paces slow breathing." width="494" height="1020" loading="lazy" decoding="async"></div>
+          <div class="vloop" data-loop="/assets/video/pacata-loop-reading-en.mp4?v=b44ca67c"><img src="/assets/video/pacata-loop-reading-en-poster.webp?v=131fa04b" alt="Dots along the edges of a web page move with the ride, while a card at the bottom paces slow breathing." width="494" height="1020" loading="lazy" decoding="async" sizes="(max-width: 640px) 65vw, (max-width: 1024px) 34vw, 300px" style="--ph:url(data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAACQCACdASogAEIAPpVGnkqlo6KhqbVZILASiWUAygAcAExDlBErY4ak7vVihgbrbD+kVjjIDxzRhgOkGNcvFJACbgVWK1SaQVAS9DrzIAD+6IVab9whLwa+FJPv7jFis/tmpYIQYwyQIFmX+6FVJzNFkpixMQbK7utgA3YOCULgz97TWtZaksYj/THIZdUtFVknzrRnvTKmC2/lrUJhshzjkjYs9nXODWtiDcd8kcTNcb7vieGH2p0Kx6rk8elRD//wdtBUeq3JVIVcxmO0AfeacMpEA0zgTtvze0IPWXuAAA==)"></div>
           <figcaption class="device-cap">On Android, over the browser. The ride is simulated.</figcaption>
         </figure>
       </div>
@@ -386,7 +386,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" loading="lazy"></a>
+        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" srcset="/assets/img/w/logo-light-280.webp 280w, /assets/img/w/logo-light-480.webp 480w, /assets/img/logo-light.webp 640w" sizes="102px" loading="lazy"></a>
         <p>Researchers and developers in human–computer interaction. We consult, prototype, and build products for business, culture, entertainment, and research.</p>
         <div class="icon-links">
           <a class="icon-btn" href="https://www.linkedin.com/company/zefwih" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-linkedin"/></svg></a>

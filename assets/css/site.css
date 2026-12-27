@@ -3194,3 +3194,72 @@ a.tab { display: inline-flex; align-items: center; }
 .store-badge { display: inline-flex; border-radius: 7px; }
 .store-badge img { display: block; width: auto; height: 56px; }
 .btn-group:has(.store-badge) { gap: 16px; align-items: center; }
+
+/* ---------- Images: a blurred preview until the picture is there ---------- */
+/* build.py puts --ph (a 32-pixel copy, part of the page) on every photo; see tools/images.py */
+img[style*="--ph"] { background: var(--ph) var(--ph-at, center) / cover no-repeat; }
+.device--phone > img { --ph-at: top; }
+:is(.tile-img-alt, .aw-thumb img, .award-media img, .frame--contain img, .story-bleed-visual--photo img)[style*="--ph"] { background: none; }
+
+/* ---------- Pacata's own look among the highlights ---------- */
+/* The banner from the app's store page: warm paper, sand below a terracotta wave, the dots of the
+   app's best-known technique at both edges, and its serif name. Everything else on the site stays graphite. */
+.tile--pacata, .dd-link--pacata {
+  --paper: #fbf7f2; --ink: #2b2621; --soft: #5e5348; --clay: #b0664a; --clay-text: #9c5437;
+  color: var(--ink);
+}
+.tile--pacata {
+  --in: clamp(56px, 6vw, 104px);
+  grid-column: 1 / -1;
+  min-height: 380px;
+  padding: 0;
+  justify-content: space-between;
+  gap: 40px;
+  border: 0;
+  background: var(--paper);
+}
+.tile--pacata::before, .tile--pacata::after {
+  content: ""; position: absolute; z-index: 0; inset: -28px auto -28px clamp(20px, 2.2vw, 38px); width: 12px; opacity: 1;
+  background: radial-gradient(circle, rgba(154, 160, 175, 0.75) 5px, transparent 5.6px) 50% 0 / 12px 34px repeat-y;
+  transition: transform 1.4s var(--ease-out);
+}
+.tile--pacata::after { left: auto; right: clamp(20px, 2.2vw, 38px); }
+.tile--pacata .tile-tags { left: var(--in); }
+.tile--pacata .chip { background: none; color: var(--clay-text); border-color: color-mix(in srgb, var(--clay) 55%, transparent); }
+.tile--pacata .tile-arrow { right: var(--in); background: var(--paper); border-color: color-mix(in srgb, var(--clay) 55%, transparent); color: var(--clay-text); }
+.tile--pacata:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px var(--clay); }
+.tile--pacata:is(:hover, :focus-visible) .tile-arrow { background: var(--clay-text); border-color: var(--clay-text); color: var(--paper); }
+.pacata-lockup { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 36px); margin: 84px var(--in) 0; }
+.pacata-icon { width: 132px; height: 132px; flex: none; border-radius: 22.5%; box-shadow: 0 10px 30px rgba(90, 45, 20, 0.25); }
+.pacata-name, .dd-link--pacata .dd-title { font-family: "New York", ui-serif, Georgia, "Times New Roman", serif; font-weight: 500; color: var(--ink); }
+.pacata-name { font-size: clamp(2.6rem, 4.2vw, 3.6rem); line-height: 1; letter-spacing: -0.015em; }
+.pacata-claim { margin: 14px 0 0; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.3; color: var(--soft); }
+.pacata-claim em { font-style: normal; font-weight: 500; color: var(--clay-text); }
+/* the sand: the wave is the top edge of the description, so it never runs through a text */
+.tile--pacata .tile-desc {
+  max-width: none; padding: 60px var(--in) 34px; font-size: 1rem; color: var(--soft);
+  background: url("/assets/img/pacata-wave.svg") 50% 0 / 2400px 40px no-repeat, linear-gradient(180deg, #f4e4d3, #ebd3bd) 0 39px / 100% calc(100% - 39px) no-repeat;
+}
+.pacata-phone { position: absolute; z-index: 1; top: 52px; right: calc(var(--in) + 96px); width: 204px; padding: 6px; }
+@media (min-width: 1101px) { .tile--pacata :is(.pacata-lockup, .tile-desc) { --clear: calc(var(--in) + 340px); } .pacata-lockup { margin-right: var(--clear); } .tile--pacata .tile-desc { padding-right: var(--clear); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { /* the dots move with the ride, as in the app */
+  html:not(.a11y-still) .tile--pacata:hover::before, html:not(.a11y-still) .tile--pacata:hover::after { transform: translateY(20px); }
+}
+.dd-link--pacata, .dd-link--pacata:is(:hover, :focus-visible), .dd-link--pacata[aria-current="page"] { background: var(--paper) linear-gradient(180deg, transparent 45%, #f1decb); }
+.dd-link--pacata .dd-title { font-size: 1.02rem; line-height: 1.2; }
+.dd-link--pacata .dd-title, .dd-link--pacata[aria-current="page"] .dd-title { color: var(--ink); }
+.dd-link--pacata .dd-desc { color: var(--soft); }
+.dd-link--pacata .dd-thumb { border: 0; border-radius: 22.5%; background: none; }
+.dd-link--pacata:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px var(--clay); }
+.mm-sub a.mm-pacata { display: flex; align-items: center; gap: 10px; color: #f0d9c4; }
+.mm-pacata img { width: 28px; height: 28px; border-radius: 22.5%; }
+@media (max-width: 1100px) { .pacata-phone { display: none; } }
+@media (max-width: 900px) { .pacata-claim em { display: block; } }
+@media (max-width: 1024px) { .tile--fill { grid-column: 1 / -1; } }
+@media (max-width: 640px) {
+  .tile--fill { grid-column: auto; }
+  .tile--pacata { --in: 48px; min-height: 0; gap: 28px; }
+  .tile--pacata .tile-tags .chip:first-child { display: none; }
+  .pacata-lockup { flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 80px; }
+  .pacata-icon { width: 92px; height: 92px; }
+}

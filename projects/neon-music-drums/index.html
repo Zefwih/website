@@ -32,7 +32,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=6de52d50e3">
+<link rel="stylesheet" href="/assets/css/site.css?v=0c6ea1ec5e">
 <script src="/assets/js/site.js?v=74b91edc7b" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zefwih", "item": "https://zefwih.com/"}, {"@type": "ListItem", "position": 2, "name": "Neon Music Drums", "item": "https://zefwih.com/projects/neon-music-drums/"}]}</script>
 <!-- /@head -->
@@ -65,8 +65,8 @@
 <header class="site-header">
   <div class="container nav">
     <a class="nav-logo" href="/" aria-label="Zefwih – Home">
-      <img class="logo-on-dark" src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220">
-      <img class="logo-on-light" src="/assets/img/games-logo-dark.webp" alt="" aria-hidden="true" width="660" height="220" decoding="async">
+      <img class="logo-on-dark" src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220" srcset="/assets/img/w/games-logo-light-280.webp 280w, /assets/img/w/games-logo-light-480.webp 480w, /assets/img/games-logo-light.webp 660w" sizes="102px">
+      <img class="logo-on-light" src="/assets/img/games-logo-dark.webp" alt="" aria-hidden="true" width="660" height="220" srcset="/assets/img/w/games-logo-dark-280.webp 280w, /assets/img/w/games-logo-dark-480.webp 480w, /assets/img/games-logo-dark.webp 660w" sizes="102px" decoding="async">
     </a>
 
     <nav aria-label="Main">
@@ -121,11 +121,11 @@
               <span class="dd-text"><span class="dd-title">inSURE</span><span class="dd-desc">Insurance contracts explained in augmented reality.</span></span>
             </a>
             <a class="dd-link" href="/projects/oeffy/">
-              <img class="dd-thumb" src="/assets/img/oeffy-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/oeffy-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Öffy</span><span class="dd-desc">A personal platform for public media.</span></span>
             </a>
-            <a class="dd-link" href="/pacata/">
-              <img class="dd-thumb" src="/assets/img/thumbs/pacata-key.webp" alt="" loading="lazy" width="54" height="54">
+            <a class="dd-link dd-link--pacata" href="/pacata/">
+              <img class="dd-thumb" src="/assets/img/pacata-icon.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Pacata</span><span class="dd-desc">Our own app for passengers who feel sick reading in the car.</span></span>
             </a>
             <a class="dd-link" href="/projects/the-social-engineer/">
@@ -137,11 +137,11 @@
               <span class="dd-text"><span class="dd-title">Neon Music Drums</span><span class="dd-desc">A VR rhythm game set in a colorful space environment.</span></span>
             </a>
             <a class="dd-link" href="/projects/fainance-democratized/">
-              <img class="dd-thumb" src="/assets/img/fainance-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/fainance-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Fainance Democratized</span><span class="dd-desc">AI in finance, made usable for everyone.</span></span>
             </a>
             <a class="dd-link" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">
-              <img class="dd-thumb" src="/assets/img/research-assets-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/research-assets-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Unity Research Assets <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></span><span class="dd-desc">Our research toolkits on the Unity Asset Store.</span></span>
             </a>
             <div class="dd-footer">
@@ -185,7 +185,7 @@
         <li><a href="/projects/argus/">ARgus</a></li>
         <li><a href="/projects/insure/">inSURE</a></li>
         <li><a href="/projects/oeffy/">Öffy</a></li>
-        <li><a href="/pacata/">Pacata</a></li>
+        <li><a class="mm-pacata" href="/pacata/"><img src="/assets/img/pacata-icon.webp" alt="" loading="lazy" width="28" height="28">Pacata</a></li>
         <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
         <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
         <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>
@@ -204,7 +204,7 @@
 
 <main id="main">
   <section class="cover-hero" aria-labelledby="page-title">
-    <img class="cover-hero-bg" src="/assets/img/nmd-screen-1.webp" alt="" width="1920" height="1080" fetchpriority="high" data-parallax="60">
+    <img class="cover-hero-bg" src="/assets/img/nmd-screen-1.webp" alt="" width="1920" height="1080" fetchpriority="high" data-parallax="60" srcset="/assets/img/w/nmd-screen-1-480.webp 480w, /assets/img/w/nmd-screen-1-800.webp 800w, /assets/img/w/nmd-screen-1-1200.webp 1200w, /assets/img/nmd-screen-1.webp 1920w" sizes="(max-width: 640px) 354vw, (max-width: 1024px) 209vw, (max-width: 1800px) 103vw, 2560px" style="--ph:url(data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAABwBwCdASogABIAPpU+mUglo6KhMAgAsBKJbACdMoR7WKtsK8rgQYKrqJPogKwAJBoFJieFs9mmaQF/AVYtelxN9xclgAD+7CStEptUnXoCFO/+4+KB/jbAAZcw4ECmF1f3382B/bDIJT0u19CNgeW2DzVl/OkAYJ2etgRRTjOTzib70DWiBE7WUIkl0T4BbJ0NMne44/YYLk7VgRH7w7yfGL2xgIP4SxYQ/3RKyqSRbUTg+1Eg+vuclcgw7GGu9L+6bKGwdBFXB0JrK0doPQDMUecc4Pu3Q6xF/vId73X+BWNAAAA=)">
     <div class="container">
       <div class="page-hero-copy hero-in">
           <a class="back-link" href="/games/" style="--i:0"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg>Games</a>
@@ -226,7 +226,7 @@
           <p class="lead">Play a relaxed session or a full workout.</p>
         </div>
         <div class="frame frame--glow ratio-16x9" style="--i:1">
-          <img src="/assets/img/nmd-logo.webp" alt="Neon Music Drums logo" width="1280" height="720" loading="lazy" style="object-fit:contain;background:#05040d">
+          <img src="/assets/img/nmd-logo.webp" alt="Neon Music Drums logo" width="1280" height="720" loading="lazy" style="object-fit:contain;background:#05040d" srcset="/assets/img/w/nmd-logo-800.webp 800w, /assets/img/nmd-logo.webp 1280w" sizes="(max-width: 1024px) 92vw, (max-width: 1800px) 44vw, 748px">
         </div>
       </div>
     </div>
@@ -266,13 +266,13 @@
         <h2 id="gallery-title" class="h2">Lights, drums, deep space</h2>
       </div>
       <div class="gallery">
-        <button class="g-wide" type="button" data-lightbox="/assets/img/nmd-screen-1.webp"><img src="/assets/img/nmd-screen-1.webp" alt="Neon drums lighting up in rhythm" width="1920" height="1080" loading="lazy"></button>
-        <button type="button" data-lightbox="/assets/img/nmd-screen-2.webp"><img src="/assets/img/nmd-screen-2.webp" alt="Song selection menu" width="1024" height="576" loading="lazy"></button>
-        <button type="button" data-lightbox="/assets/img/nmd-screen-3.webp"><img src="/assets/img/nmd-screen-3.webp" alt="Circular drum set" width="1024" height="576" loading="lazy"></button>
-        <button type="button" data-lightbox="/assets/img/nmd-screen-4.webp"><img src="/assets/img/nmd-screen-4.webp" alt="Drums with hit indicators" width="1024" height="576" loading="lazy"></button>
-        <button type="button" data-lightbox="/assets/img/nmd-screen-5.webp"><img src="/assets/img/nmd-screen-5.webp" alt="Large drum set" width="1024" height="576" loading="lazy"></button>
-        <button class="g-half" type="button" data-lightbox="/assets/img/nmd-screen-6.webp"><img src="/assets/img/nmd-screen-6.webp" alt="Drum menu" width="1024" height="576" loading="lazy"></button>
-        <button class="g-half" type="button" data-lightbox="/assets/img/nmd-screen-7.webp"><img src="/assets/img/nmd-screen-7.webp" alt="Drumsticks hitting neon drums" width="1024" height="576" loading="lazy"></button>
+        <button class="g-wide" type="button" data-lightbox="/assets/img/nmd-screen-1.webp"><img src="/assets/img/nmd-screen-1.webp" alt="Neon drums lighting up in rhythm" width="1920" height="1080" loading="lazy" srcset="/assets/img/w/nmd-screen-1-480.webp 480w, /assets/img/w/nmd-screen-1-800.webp 800w, /assets/img/w/nmd-screen-1-1200.webp 1200w, /assets/img/nmd-screen-1.webp 1920w" sizes="(max-width: 640px) 92vw, (max-width: 1800px) 47vw, 800px" style="--ph:url(data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAABwBwCdASogABIAPpU+mUglo6KhMAgAsBKJbACdMoR7WKtsK8rgQYKrqJPogKwAJBoFJieFs9mmaQF/AVYtelxN9xclgAD+7CStEptUnXoCFO/+4+KB/jbAAZcw4ECmF1f3382B/bDIJT0u19CNgeW2DzVl/OkAYJ2etgRRTjOTzib70DWiBE7WUIkl0T4BbJ0NMne44/YYLk7VgRH7w7yfGL2xgIP4SxYQ/3RKyqSRbUTg+1Eg+vuclcgw7GGu9L+6bKGwdBFXB0JrK0doPQDMUecc4Pu3Q6xF/vId73X+BWNAAAA=)"></button>
+        <button type="button" data-lightbox="/assets/img/nmd-screen-2.webp"><img src="/assets/img/nmd-screen-2.webp" alt="Song selection menu" width="1024" height="576" loading="lazy" srcset="/assets/img/w/nmd-screen-2-280.webp 280w, /assets/img/w/nmd-screen-2-480.webp 480w, /assets/img/w/nmd-screen-2-800.webp 800w, /assets/img/nmd-screen-2.webp 1024w" sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, (max-width: 1800px) 23vw, 389px" style="--ph:url(data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAAAwBgCdASogABIAPpVCmkilpCKhMBgIALASiWwAnTKEe1irbCvVAHHdyegH7SYNcULwA8teThgNW0LgAP70VBnL0zFnV7Mjcg8+4S26cGvgB+rFh42mVkhyspvkeYWrTMDgUEjgf0yIxX7PoW/eIYA+JPUm6D8g+bxBdW+xz3e6BDX2H8HGDNK8NseH93zYCQdpvVpTKWEf161oiVg6Dcda8RJ++PZQ3Jsbke4LN8C+wAcAYx5xBO0dEhLT8uXXr9wTaKGBK8ef07faecNE7FhiLwS7DpR0t8/5eaYz6r5/rxcoCz2aUTwA)"></button>
+        <button type="button" data-lightbox="/assets/img/nmd-screen-3.webp"><img src="/assets/img/nmd-screen-3.webp" alt="Circular drum set" width="1024" height="576" loading="lazy" srcset="/assets/img/w/nmd-screen-3-280.webp 280w, /assets/img/w/nmd-screen-3-480.webp 480w, /assets/img/w/nmd-screen-3-800.webp 800w, /assets/img/nmd-screen-3.webp 1024w" sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, (max-width: 1800px) 23vw, 389px" style="--ph:url(data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAADwBgCdASogABIAPpU+mkkloyIhMBgIALASiWwAnTKDyxHDeBBgP+HugLtaA9xZz1rwZbDDnJT9RPDRT5urXVgAAP74jE1AfSwyC4dMu5Jy612Chq1tIfJXLx1HZ11+7ETK41xh+6DNyp4jfiCGJ0h9HPEaBW6/8Ysi6oCEEonNJvpI2IMS567FcUJJv1DQWrjAiithKiXDXZK5ZW2inOe5cnkXU/7HDtxmQcP+v9pBsjid/Bk4qNV0U6UEqOeiRecdz/CR7469E8eDbVpPn1BnZnRePykUzszoruHRxF6AakKeq+U03UF89+LgvxJmFXlv1/TH4Qg+vz6d+P4a+zAA)"></button>
+        <button type="button" data-lightbox="/assets/img/nmd-screen-4.webp"><img src="/assets/img/nmd-screen-4.webp" alt="Drums with hit indicators" width="1024" height="576" loading="lazy" srcset="/assets/img/w/nmd-screen-4-280.webp 280w, /assets/img/w/nmd-screen-4-480.webp 480w, /assets/img/w/nmd-screen-4-800.webp 800w, /assets/img/nmd-screen-4.webp 1024w" sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, (max-width: 1800px) 23vw, 389px" style="--ph:url(data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAACwBgCdASogABIAPo00lkglIqIhN/qoAKARiWwAnTLjdeCCtzjFyFB/yZiWApegAsMy9C0WHBRxzxVzPRaigAD+8wtb9UzhX9sRwgCSM8prEeCrQ3EM//BqWGJX1G156jZ59qTBJunScK1mJ+UjBq5P6DBDmDeR0ot+8eRtEqGiJZX5iUN1sK7+I0caqlJEaOQ7PC6x6lxx6K+L1G3capUJGze+rkQ0M66/rKNk4tLRd+ZOG2hz1ITI08hIU9UsAAA=)"></button>
+        <button type="button" data-lightbox="/assets/img/nmd-screen-5.webp"><img src="/assets/img/nmd-screen-5.webp" alt="Large drum set" width="1024" height="576" loading="lazy" srcset="/assets/img/w/nmd-screen-5-280.webp 280w, /assets/img/w/nmd-screen-5-480.webp 480w, /assets/img/w/nmd-screen-5-800.webp 800w, /assets/img/nmd-screen-5.webp 1024w" sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, (max-width: 1800px) 23vw, 389px" style="--ph:url(data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAwBwCdASogABIAPpE6lUglo6IhMAwAsBIJbACdMoR/gIHyBiRWoX+QABON3MhmzR9UewK5JFYhQAJuJKbs8mMP9gAA/vSXGeDQNcNaAY8gEZC0mSa0TnBrE+XYRw4I96T8Br2D9mFoIFWgjxEsYC+hcaw8k4nfidocu/ogYcSb8w6V+YccCt1cHQc8d51T7J9nFXucjWcNuQV32Rbp2mUZVlU5vBOa3wsCoZGstS7fru37VdWz+HkOLyZtvvwyN83eH8fXq9ryO6i22ipbNx5ruzP5uPDkRjFbBdIcQAA=)"></button>
+        <button class="g-half" type="button" data-lightbox="/assets/img/nmd-screen-6.webp"><img src="/assets/img/nmd-screen-6.webp" alt="Drum menu" width="1024" height="576" loading="lazy" srcset="/assets/img/w/nmd-screen-6-480.webp 480w, /assets/img/w/nmd-screen-6-800.webp 800w, /assets/img/nmd-screen-6.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1800px) 47vw, 792px" style="--ph:url(data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAABwBgCdASogABIAPpU+mUglo6KhMAgAsBKJbACdMoR8qNU4BMAVZWAgMFZkuL/Q7qFDW+VRplTy3slbbgAA/spWHOC0GeFPQ9SkdKZrOeV3DwjE9F+bgQS9m+ZZum5MO5cT4jg5R2IzNYtOtAnrvflLHHMg3MKIO57VjxLVW5TvchVn4hT9nfylXqxWpaWaF9SBJoqhs5ElWuGF8Szlrzh/6X5j4fB409O2k7ek6/Lqfu6VnIIkQ/9zSSZX84iYPkQ4ib/0NrmCMdLPVq9G+5KTe/LYWcSv4IlMWJI/gU/EWDIpRkWgGRSewAA=)"></button>
+        <button class="g-half" type="button" data-lightbox="/assets/img/nmd-screen-7.webp"><img src="/assets/img/nmd-screen-7.webp" alt="Drumsticks hitting neon drums" width="1024" height="576" loading="lazy" srcset="/assets/img/w/nmd-screen-7-480.webp 480w, /assets/img/w/nmd-screen-7-800.webp 800w, /assets/img/nmd-screen-7.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1800px) 47vw, 792px" style="--ph:url(data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAABQBgCdASogABIAPpU8mEgloyIhMAgAsBKJbACdMoRwMPhsK8D5kWIAA6b6WBCHiK1bXa8ZHHoG1urxAAD+9DLbXbBqCCiOR+ijxycbSyC7bUU7RszsYYo9wWN4Dy9RQGDwFM8qaLlfz55EqJJhW7M8LeHXvA1Tcq0MExEDwsHXrL939Nb6TF47aWV2mVmcdDuvAvgKUF/xJ548FgoG+CINqgQ8+HWZpZi8oJB1DV5QEm9auqyarqu1L7jhMOAPH/PFbs+eHemzJOG1by5bGC54GzsbkenASdoyQnYEpYAAAA==)"></button>
       </div>
     </div>
   </section>
@@ -286,7 +286,7 @@
         </div>
         <div class="video-wrap" style="--i:1">
           <button class="video" type="button" data-youtube="ZKdKs9w9AWU" data-title="Neon Music Drums – Game Trailer">
-            <img src="/assets/img/video-nmd-trailer.webp" alt="" width="1280" height="720" loading="lazy">
+            <img src="/assets/img/video-nmd-trailer.webp" alt="" width="1280" height="720" loading="lazy" srcset="/assets/img/w/video-nmd-trailer-800.webp 800w, /assets/img/video-nmd-trailer.webp 1280w" sizes="(max-width: 1024px) 92vw, (max-width: 1800px) 44vw, 750px" style="--ph:url(data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAABwBwCdASogABIAPpVAmkklo6KhMBgIALASiWwAnTKDzVOV8YkQLqt/JP6e1rRTad7NBpqWI581OUGHAwsxUr1o+l2j0AD5aFwPqvYgkpZBPo+lfSaT4CzNTwAmekehKntcAnj7lUaTLGuTkAJunUfBW2GZJuRNxkf/HeAPdeZaO5YKGitJKkZWzfBs5QmyyflbJqSWnCLpuguCaFZxjC2anATKmuYQnDaroWPi7zhhEvyN9A4JfkUFEZf4CsgcgavrAs3oOpqXpH0FX1I9H2RPg7XkSJjL+DsS3g7rmFDCHWMxuvN4PwI47Ni0LBY2POHaiZhEUZMBmhiSUpu43zTgmcAAAA==)">
             <span class="video-play"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-play"/></svg></span>
             <span class="video-meta"><span class="video-title">Game Trailer</span><span class="video-note">Loads from YouTube</span></span>
           </button>
@@ -338,7 +338,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220" loading="lazy"></a>
+        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/games-logo-light.webp" alt="Zefwih Games" width="660" height="220" srcset="/assets/img/w/games-logo-light-280.webp 280w, /assets/img/w/games-logo-light-480.webp 480w, /assets/img/games-logo-light.webp 660w" sizes="102px" loading="lazy"></a>
         <p>Researchers and developers in human–computer interaction. We consult, prototype, and build products for business, culture, entertainment, and research.</p>
         <div class="icon-links">
           <a class="icon-btn" href="https://www.linkedin.com/company/zefwih" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-linkedin"/></svg></a>

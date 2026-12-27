@@ -28,6 +28,10 @@ lives in the page itself, after the head region. sitemap.xml dates a page by
 the last change to its own content (tools/lastmod.json keeps a hash per page),
 so template or asset updates don't touch every <lastmod>.
 
+Images: every <img> with a sizes attribute gets its smaller copies (srcset) and
+photos get a tiny blurred preview (--ph) that shows until the picture is there.
+Both come from tools/images.json; run tools/images.py after adding an image.
+
 CSS/JS URLs get a ?v=<content hash> so long browser caching stays safe:
 re-run the build after editing assets/css/site.css or assets/js/site.js.
 """
@@ -49,6 +53,7 @@ DEFAULT_OG = "/assets/img/og-image.jpg"
 SKIP_DIRS = {"partials", "tools", "dist", ".git", ".github", "node_modules"}
 ORG_ID = SITE_URL + "/#organization"
 LASTMOD = ROOT / "tools" / "lastmod.json"
+IMAGES = ROOT / "tools" / "images.json"
 ROBOTS = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
 
 
@@ -144,8 +149,40 @@ def json_ld(path: str, title: str, titles: dict[str, str]) -> str:
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
+def plain_image(tag: str) -> str:
+    """An <img> tag without the loading helpers that fast_image adds."""
+    tag = re.sub(r' srcset="[^"]*"', "", tag)
+    tag = re.sub(r"--ph:url\([^)]*\);?|--ph-at:[^;\"]*;?", "", tag)
+    return tag.replace(' style=""', "")
+
+
+def fast_image(tag: str, images: dict[str, dict]) -> str:
+    """Add the smaller copies and the blurred preview listed in tools/images.json."""
+    tag = plain_image(tag)
+    src = re.search(r'\ssrc="([^"?]+)', tag)
+    info = images.get(src[1]) if src and " sizes=" in tag else None
+    if not info:
+        return tag
+    if info["copies"]:
+        stem = Path(src[1]).stem
+        copies = [f"/assets/img/w/{stem}-{w}.webp {w}w" for w in info["copies"]] + [f"{src[1]} {info['w']}w"]
+        tag = tag.replace(" sizes=", f' srcset="{", ".join(copies)}" sizes=', 1)
+    # a picture that leaves part of its box free would show the edge of its preview there
+    if "preview" in info and "object-fit:contain" not in tag:
+        ph = f"--ph:url({info['preview']})"
+        # the preview takes the same crop as the picture
+        if at := re.search(r'object-position:\s*([^;"]+)', tag):
+            ph += f";--ph-at:{at[1]}"
+        if ' style="' in tag:
+            tag = tag.replace(' style="', f' style="{ph};', 1)
+        else:
+            tag = tag[:-1] + f' style="{ph}">'
+    return tag
+
+
 def content_hash(text: str) -> str:
     """Hash of a page without its shared regions, so only its own content counts."""
+    text = re.sub(r"<img\b[^>]*>", lambda m: re.sub(r' sizes="[^"]*"', "", plain_image(m[0])), text)
     for name in ("head", "header", "footer"):
         text = re.sub(rf"<!-- @{name} -->.*?<!-- /@{name} -->", "", text, flags=re.S)
     text = re.sub(r"\?v=[0-9a-f]+", "", text)
@@ -178,6 +215,7 @@ def main() -> None:
         return html.unescape(title_m.group(1).strip()) if title_m else "Zefwih"
 
     titles = {page_path(f): page_title(f.read_text(encoding="utf-8")) for f in pages}
+    images = json.loads(IMAGES.read_text(encoding="utf-8"))["images"]
     sitemap = []
     hashes = {}
     for file in pages:
@@ -213,6 +251,7 @@ def main() -> None:
         new = region("head", head, text)
         new = region("header", hdr, new)
         new = region("footer", ftr, new)
+        new = re.sub(r"<img\b[^>]*>", lambda m: fast_image(m[0], images), new)
         if only and file.resolve() not in only:
             pass
         elif new != text:

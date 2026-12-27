@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=6de52d50e3">
+<link rel="stylesheet" href="/assets/css/site.css?v=0c6ea1ec5e">
 <script src="/assets/js/site.js?v=74b91edc7b" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zefwih", "item": "https://zefwih.com/"}, {"@type": "ListItem", "position": 2, "name": "Workshops", "item": "https://zefwih.com/workshops/"}]}</script>
 <!-- /@head -->
@@ -42,8 +42,8 @@
 <header class="site-header">
   <div class="container nav">
     <a class="nav-logo" href="/" aria-label="Zefwih – Home">
-      <img class="logo-on-dark" src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216">
-      <img class="logo-on-light" src="/assets/img/logo-dark.webp" alt="" aria-hidden="true" width="640" height="216" decoding="async">
+      <img class="logo-on-dark" src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" srcset="/assets/img/w/logo-light-280.webp 280w, /assets/img/w/logo-light-480.webp 480w, /assets/img/logo-light.webp 640w" sizes="102px">
+      <img class="logo-on-light" src="/assets/img/logo-dark.webp" alt="" aria-hidden="true" width="640" height="216" srcset="/assets/img/w/logo-dark-280.webp 280w, /assets/img/w/logo-dark-480.webp 480w, /assets/img/logo-dark.webp 640w" sizes="102px" decoding="async">
     </a>
 
     <nav aria-label="Main">
@@ -98,11 +98,11 @@
               <span class="dd-text"><span class="dd-title">inSURE</span><span class="dd-desc">Insurance contracts explained in augmented reality.</span></span>
             </a>
             <a class="dd-link" href="/projects/oeffy/">
-              <img class="dd-thumb" src="/assets/img/oeffy-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/oeffy-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Öffy</span><span class="dd-desc">A personal platform for public media.</span></span>
             </a>
-            <a class="dd-link" href="/pacata/">
-              <img class="dd-thumb" src="/assets/img/thumbs/pacata-key.webp" alt="" loading="lazy" width="54" height="54">
+            <a class="dd-link dd-link--pacata" href="/pacata/">
+              <img class="dd-thumb" src="/assets/img/pacata-icon.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Pacata</span><span class="dd-desc">Our own app for passengers who feel sick reading in the car.</span></span>
             </a>
             <a class="dd-link" href="/projects/the-social-engineer/">
@@ -114,11 +114,11 @@
               <span class="dd-text"><span class="dd-title">Neon Music Drums</span><span class="dd-desc">A VR rhythm game set in a colorful space environment.</span></span>
             </a>
             <a class="dd-link" href="/projects/fainance-democratized/">
-              <img class="dd-thumb" src="/assets/img/fainance-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/fainance-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Fainance Democratized</span><span class="dd-desc">AI in finance, made usable for everyone.</span></span>
             </a>
             <a class="dd-link" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">
-              <img class="dd-thumb" src="/assets/img/research-assets-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/research-assets-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Unity Research Assets <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></span><span class="dd-desc">Our research toolkits on the Unity Asset Store.</span></span>
             </a>
             <div class="dd-footer">
@@ -162,7 +162,7 @@
         <li><a href="/projects/argus/">ARgus</a></li>
         <li><a href="/projects/insure/">inSURE</a></li>
         <li><a href="/projects/oeffy/">Öffy</a></li>
-        <li><a href="/pacata/">Pacata</a></li>
+        <li><a class="mm-pacata" href="/pacata/"><img src="/assets/img/pacata-icon.webp" alt="" loading="lazy" width="28" height="28">Pacata</a></li>
         <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
         <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
         <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>
@@ -200,7 +200,7 @@
           <p class="lead">Every format is <strong>tailored to your goals, tools, and team’s experience</strong>.</p>
         </div>
         <div class="frame frame--glow ratio-4x3" style="--i:1">
-          <img src="/assets/img/team-presenting.webp" alt="Zefwih presenting at a whiteboard during a workshop" width="1280" height="720" loading="lazy" data-parallax="30" class="parallax-img">
+          <img src="/assets/img/team-presenting.webp" alt="Zefwih presenting at a whiteboard during a workshop" width="1280" height="720" loading="lazy" data-parallax="30" class="parallax-img" srcset="/assets/img/w/team-presenting-800.webp 800w, /assets/img/team-presenting.webp 1280w" sizes="(max-width: 1024px) 123vw, (max-width: 1800px) 59vw, 999px" style="--ph:url(data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBQCdASogABIAPpVAmkklo6IhKA1QsBKJYwCdMtPzGJe5KZyCAcPZOkUzlY+h3c1T4UgA/sX99aWMSMEmNT0fzsweCO07tzqM2gZQ5yF4hB3AgF3GyHw/VlqthG1eFWU5KKDq7WO936ut7D1rou3qT3o6V7nV0oxGqs6TzKU5A/ZC5JtPHni/pKIVR+Oq3Ef8kAAA)">
         </div>
       </div>
     </div>
@@ -215,31 +215,31 @@
 
       <div class="bento" data-stagger>
         <a class="tile tile--wide" href="/workshops/empathy/">
-          <img class="tile-img" src="/assets/img/team-discussing-2.webp" alt="Workshop participants collaborating around a laptop" loading="lazy" width="1280" height="720">
+          <img class="tile-img" src="/assets/img/team-discussing-2.webp" alt="Workshop participants collaborating around a laptop" loading="lazy" width="1280" height="720" srcset="/assets/img/w/team-discussing-2-480.webp 480w, /assets/img/w/team-discussing-2-800.webp 800w, /assets/img/team-discussing-2.webp 1280w" sizes="(max-width: 640px) 136vw, (max-width: 1024px) 60vw, (max-width: 1800px) 47vw, 790px" style="--ph:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASogABIAPpU+mkkloyIhMBgIALASiWcAxNgxF45LWWGE+8uBZzF5uQPjR9AMQAD+7lVdwe/KZt60cCcyFe8GKclV9ac/s6lPPjAoY31c3B1l0Pomne1joD2WG4pTNciGZZuaTHaLVh5vRgf84cC/4tNJuVhtbJaf7uRRR1m5iqOoUKkry76ldoHayPu5a+wUr73RAUI5o+x4Ju1AAAA=)">
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">Empathy Workshop</h3>
           <p class="tile-desc">Simulations and role-plays that show your team how others experience the world.</p>
         </a>
         <a class="tile tile--wide" href="/workshops/inclusive-design/">
-          <img class="tile-img" src="/assets/img/insure-project.webp" alt="Illustration of a hand holding a smartphone app" loading="lazy" width="1280" height="720">
+          <img class="tile-img" src="/assets/img/insure-project.webp" alt="Illustration of a hand holding a smartphone app" loading="lazy" width="1280" height="720" srcset="/assets/img/w/insure-project-480.webp 480w, /assets/img/w/insure-project-800.webp 800w, /assets/img/insure-project.webp 1280w" sizes="(max-width: 640px) 136vw, (max-width: 1024px) 60vw, (max-width: 1800px) 47vw, 790px" style="--ph:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBQCdASogABIAPpVCnUmlo6MhKAqosBKJZACdMoMqzcv/zwJXBhEaMbYJ/uXuPu0ecy50l86AAP7ehRtyWTcEGcD3D0Ll4t2SPxhJlsLHR/8xRNZaopg9kN9TgbbEaHJl1xRFTNrqeBQDod1qGoC4949Z0Mqh5L/7mw4n+BPt496g9HTTWySCT4cwkLBS0AOwAA==)">
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">Inclusive Design Workshop</h3>
           <p class="tile-desc">Practical training for accessible, legally compliant websites and apps.</p>
         </a>
         <a class="tile" href="/workshops/ai-for-companies/">
-          <img class="tile-img" src="/assets/img/ai-abstract.webp" alt="Abstract glowing data visualization" loading="lazy" width="1000" height="1334">
+          <img class="tile-img" src="/assets/img/ai-abstract.webp" alt="Abstract glowing data visualization" loading="lazy" width="1000" height="1334" srcset="/assets/img/w/ai-abstract-480.webp 480w, /assets/img/w/ai-abstract-800.webp 800w, /assets/img/ai-abstract.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1800px) 31vw, 521px" style="--ph:url(data:image/webp;base64,UklGRlABAABXRUJQVlA4IEQBAACQCACdASogACsAPpU+mkmloyIhKrgMALASiWoAp02N17oMtt34XclbmDLQFpPuzSKwYRCDDvbC1sC4DQ7c1jCEhEpEn7uKUu5X5zydOAD++oQJ07M0kOhhw7PfSk4LYH0ptmLdfp/tz8QTzbssZcJz2BAFK9L8zp75/3DArYgr93nkgH1nbpVYNFfJmo7CiEXSAOhnW1LXtOeqUyRX5/XJQaOqwElMfIr64n78megOBOHOjTG+t7o3Giq93Rnq14ypVl8/jzz7eEFq/rk5IlqJTsqA6pa25sbiQ2Q/Lfn38sFkkFrRyzKpv2Iu/lW37UwAyYeEVDOgcJR4MAucrYGsp0wkdz0eF4zve/59sKLSb8/hhcqenYbg0TpVtpQZ2UFNskU3l2UAoSuqGGao+vLJjdfKL6kcwaui4RKSreYc2EJaAAA=)">
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">AI Workshop for Companies</h3>
           <p class="tile-desc">Use LLMs and generative AI in everyday work – with a clear view of the risks.</p>
         </a>
         <a class="tile" href="/workshops/gamification/">
-          <img class="tile-img" src="/assets/img/gamification-workshop.webp" alt="Illustrated game maze in a jungle" loading="lazy" width="1024" height="1024">
+          <img class="tile-img" src="/assets/img/gamification-workshop.webp" alt="Illustrated game maze in a jungle" loading="lazy" width="1024" height="1024" srcset="/assets/img/w/gamification-workshop-480.webp 480w, /assets/img/w/gamification-workshop-800.webp 800w, /assets/img/gamification-workshop.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1800px) 31vw, 521px" style="--ph:url(data:image/webp;base64,UklGRjwBAABXRUJQVlA4IDABAACwBwCdASogACAAPpU+mUiloyIhKA1QsBKJagCdMzLgrKBz/7jBWAmQVSM6vlihmzBJKQ3748w2ZVOYb4WOBT8BJ4oiRSYQAP7vopdCVLqWLEKYJr3DquveLukjWhHngjkxit7hWmj3LY5t4KlosQwjy3cchOFf5D04RYI7XyvQnylAfr3H+DLuOyMrTYDrff++QffI8lU22VCy7ESuhAF8T2x6oNh4aOFCBI8HzaHeAGwLJUXy77l6RnEy7FX4WKYbRk+gTxrUsb8+aNHN4Ss3AbCjXawGfjcslGq5+5TxfvFK8Ed6Aq2pZZ1mhmyJYh+EXWV21rxy4BnBGFqrX7uGDw7YENms/Ob0+bU4nSIEqmeHgrQ0vv8IVCG7PpQESqGH3xUw2godVZRkmg5OgAAA)">
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">Gamification Workshop</h3>
           <p class="tile-desc">Turn training and content into something people want to come back to.</p>
         </a>
         <a class="tile" href="/workshops/social-engineering/">
-          <img class="tile-img" src="/assets/img/social-engineering-workshop.webp" alt="Illustration of social engineering threats" loading="lazy" width="1024" height="1024">
+          <img class="tile-img" src="/assets/img/social-engineering-workshop.webp" alt="Illustration of social engineering threats" loading="lazy" width="1024" height="1024" srcset="/assets/img/w/social-engineering-workshop-480.webp 480w, /assets/img/w/social-engineering-workshop-800.webp 800w, /assets/img/social-engineering-workshop.webp 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1800px) 31vw, 521px" style="--ph:url(data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAADwBQCdASogACAAPpU+m0glo6KhMBgMALASiWMAriOoImKNLUnr03qXU+wTXjkGuwIjFxW8HWxL8AD+9z1rcYbewFNEMx1GS4bcVBS/mafHhUKBhutsW+7c7V7bFuH1E8jfnaSD6OP9/uNETfglrvFwYRsVz3qhSzixM5YoulPeWZi/8pz+v6t9C8a3Bx9KXFxNX5qwmdtfOfAVjn3AwEaWng78Cc9k0eLhNaRDK4qTN21BxhlCTH6GnTTjuAO0UmMDjOuVPEtYBJ96j9TZUE5UqWqG4sRwHzKRGQmldWYVs7n/sWx84dIVBrVt277TqFW/Z6f93gj9DbHcoQAAAA==)">
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">Social Engineering Training</h3>
           <p class="tile-desc">Train your team to recognize and stop manipulation tactics – online and in real-world interactions.</p>
@@ -292,7 +292,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" loading="lazy"></a>
+        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" srcset="/assets/img/w/logo-light-280.webp 280w, /assets/img/w/logo-light-480.webp 480w, /assets/img/logo-light.webp 640w" sizes="102px" loading="lazy"></a>
         <p>Researchers and developers in human–computer interaction. We consult, prototype, and build products for business, culture, entertainment, and research.</p>
         <div class="icon-links">
           <a class="icon-btn" href="https://www.linkedin.com/company/zefwih" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-linkedin"/></svg></a>

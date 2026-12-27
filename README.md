@@ -36,6 +36,7 @@ assets/fonts/                   Geist, Geist Mono, Instrument Serif (self-hosted
 assets/docs/                    PDFs (TSE controller sheet, pitch slides)
 partials/                       Shared <head>, header and footer
 tools/build.py                  Syncs partials into every page + writes sitemap.xml
+tools/images.py                 Smaller copies and blurred previews of images; redraws SVG illustrations as pictures
 ```
 
 ## Editing
@@ -49,6 +50,7 @@ python3 tools/build.py
 ```
 
 The script (Python 3.9+, no dependencies) also:
+- gives images their smaller copies and blurred previews (after adding or changing an image: put `sizes="…"` on the `<img>` and run `python3 tools/images.py` first);
 - builds each page's SEO/social tags from its `<title>`, `<meta name="description">` and optional `<meta name="x-og-image">`;
 - adds a content hash to the CSS/JS URLs (`site.css?v=…`), so browsers pick up changes despite long caching;
 - regenerates `sitemap.xml`.

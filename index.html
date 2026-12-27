@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=6de52d50e3">
+<link rel="stylesheet" href="/assets/css/site.css?v=0c6ea1ec5e">
 <script src="/assets/js/site.js?v=74b91edc7b" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://zefwih.com/#website", "name": "Zefwih", "url": "https://zefwih.com/", "inLanguage": "en", "publisher": {"@id": "https://zefwih.com/#organization"}}</script>
 <!-- /@head -->
@@ -85,8 +85,8 @@
 <header class="site-header">
   <div class="container nav">
     <a class="nav-logo" href="/" aria-label="Zefwih – Home">
-      <img class="logo-on-dark" src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216">
-      <img class="logo-on-light" src="/assets/img/logo-dark.webp" alt="" aria-hidden="true" width="640" height="216" decoding="async">
+      <img class="logo-on-dark" src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" srcset="/assets/img/w/logo-light-280.webp 280w, /assets/img/w/logo-light-480.webp 480w, /assets/img/logo-light.webp 640w" sizes="102px">
+      <img class="logo-on-light" src="/assets/img/logo-dark.webp" alt="" aria-hidden="true" width="640" height="216" srcset="/assets/img/w/logo-dark-280.webp 280w, /assets/img/w/logo-dark-480.webp 480w, /assets/img/logo-dark.webp 640w" sizes="102px" decoding="async">
     </a>
 
     <nav aria-label="Main">
@@ -141,11 +141,11 @@
               <span class="dd-text"><span class="dd-title">inSURE</span><span class="dd-desc">Insurance contracts explained in augmented reality.</span></span>
             </a>
             <a class="dd-link" href="/projects/oeffy/">
-              <img class="dd-thumb" src="/assets/img/oeffy-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/oeffy-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Öffy</span><span class="dd-desc">A personal platform for public media.</span></span>
             </a>
-            <a class="dd-link" href="/pacata/">
-              <img class="dd-thumb" src="/assets/img/thumbs/pacata-key.webp" alt="" loading="lazy" width="54" height="54">
+            <a class="dd-link dd-link--pacata" href="/pacata/">
+              <img class="dd-thumb" src="/assets/img/pacata-icon.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Pacata</span><span class="dd-desc">Our own app for passengers who feel sick reading in the car.</span></span>
             </a>
             <a class="dd-link" href="/projects/the-social-engineer/">
@@ -157,11 +157,11 @@
               <span class="dd-text"><span class="dd-title">Neon Music Drums</span><span class="dd-desc">A VR rhythm game set in a colorful space environment.</span></span>
             </a>
             <a class="dd-link" href="/projects/fainance-democratized/">
-              <img class="dd-thumb" src="/assets/img/fainance-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/fainance-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Fainance Democratized</span><span class="dd-desc">AI in finance, made usable for everyone.</span></span>
             </a>
             <a class="dd-link" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">
-              <img class="dd-thumb" src="/assets/img/research-assets-key.svg" alt="" loading="lazy" width="54" height="54">
+              <img class="dd-thumb" src="/assets/img/thumbs/research-assets-key.webp" alt="" loading="lazy" width="54" height="54">
               <span class="dd-text"><span class="dd-title">Unity Research Assets <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></span><span class="dd-desc">Our research toolkits on the Unity Asset Store.</span></span>
             </a>
             <div class="dd-footer">
@@ -205,7 +205,7 @@
         <li><a href="/projects/argus/">ARgus</a></li>
         <li><a href="/projects/insure/">inSURE</a></li>
         <li><a href="/projects/oeffy/">Öffy</a></li>
-        <li><a href="/pacata/">Pacata</a></li>
+        <li><a class="mm-pacata" href="/pacata/"><img src="/assets/img/pacata-icon.webp" alt="" loading="lazy" width="28" height="28">Pacata</a></li>
         <li><a href="/projects/the-social-engineer/">The Social Engineer</a></li>
         <li><a href="/projects/neon-music-drums/">Neon Music Drums</a></li>
         <li><a href="/projects/fainance-democratized/">Fainance Democratized</a></li>
@@ -260,7 +260,7 @@
       </div>
     </div>
     <figure class="bleed reveal mt-xl">
-      <img src="/assets/img/team-discussing-2.webp" alt="A team prototyping together around a table, one person wearing a VR headset" width="1280" height="720" loading="lazy" data-parallax="30" class="parallax-img" style="object-position:50% 30%">
+      <img src="/assets/img/team-discussing-2.webp" alt="A team prototyping together around a table, one person wearing a VR headset" width="1280" height="720" loading="lazy" data-parallax="30" class="parallax-img" style="--ph:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASogABIAPpU+mkkloyIhMBgIALASiWcAxNgxF45LWWGE+8uBZzF5uQPjR9AMQAD+7lVdwe/KZt60cCcyFe8GKclV9ac/s6lPPjAoY31c3B1l0Pomne1joD2WG4pTNciGZZuaTHaLVh5vRgf84cC/4tNJuVhtbJaf7uRRR1m5iqOoUKkry76ldoHayPu5a+wUr73RAUI5o+x4Ju1AAAA=);--ph-at:50% 30%;object-position:50% 30%" srcset="/assets/img/w/team-discussing-2-480.webp 480w, /assets/img/w/team-discussing-2-800.webp 800w, /assets/img/team-discussing-2.webp 1280w" sizes="(max-width: 640px) 676px, (max-width: 1024px) 103vw, (max-width: 1800px) 100vw, 2560px">
     </figure>
   </section>
 
@@ -368,72 +368,78 @@
     <div class="container">
 
       <div class="bento" data-stagger>
-        <a class="tile" href="/projects/insure/">
-          <img class="tile-img" src="/assets/img/insure-hero.webp" alt="A smartphone explaining a paper insurance contract in augmented reality" loading="lazy" width="1600" height="900">
+        <a class="tile tile--wide" href="/projects/insure/">
+          <img class="tile-img" src="/assets/img/insure-hero.webp" alt="A smartphone explaining a paper insurance contract in augmented reality" loading="lazy" width="1600" height="900" srcset="/assets/img/w/insure-hero-480.webp 480w, /assets/img/w/insure-hero-800.webp 800w, /assets/img/w/insure-hero-1200.webp 1200w, /assets/img/insure-hero.webp 1600w" sizes="(max-width: 640px) 136vw, (max-width: 1024px) 60vw, (max-width: 1800px) 47vw, 790px" style="--ph:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASogABIAPpU8mkmloyIkMBgIALASiWUAAJDgiqgvxJOxUV0L8wQnkgAA/nG0VHLgjBnPRIdXMbCoPbq0z3Zyt7Qrd+hovaEYjWYsmZjvZW/cz/zYXgbad+tsW4WuaFNwiiaCy38chal27UnfT65zlm62w8Yu1dJzwAA=)">
           <div class="tile-tags"><span class="chip chip--accent">AR app</span><span class="chip">Insurance</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">inSURE</h3>
           <p class="tile-desc">Insurance contracts explained in augmented reality – with one of Germany’s largest insurance companies.</p>
         </a>
-        <a class="tile" href="/projects/oeffy/">
-          <img class="tile-img" src="/assets/img/oeffy-key.svg" alt="Illustration: the Öffy home screen with its seven services" loading="lazy" width="1200" height="1200" style="object-position:50% 22%">
+        <a class="tile tile--wide" href="/projects/oeffy/">
+          <img class="tile-img" src="/assets/img/oeffy-key.webp" alt="Illustration: the Öffy home screen with its seven services" loading="lazy" width="1200" height="1200" style="--ph:url(data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBgCdASogACAAPo02lkglIyIhN/qoAKARiWwAnTKEdG4U0LRpeeSqDi73z3hSsC1y7NI/SZ3b/NnfmpAAAP7+/N8CQEL6oNJXBmkMmDvz72mnU/zypARmKgP7JvtZ/8SvK19zt4CE9Z/0/v+r3P9u24uji3DVyF1l9N/RQxNJFyoXA7SDJ6vNxT6UtnCi9GpvNXZu/G2rwwnRX5KxTE7tnCzztgPIiLEu6bPBjE5OqzO2fQOTlKWZB6Lfl1+8deqklIJOmmakA7p74EhOznYxhGdXzjVdsAAAAA==);--ph-at:50% 22%;object-position:50% 22%" srcset="/assets/img/w/oeffy-key-800.webp 800w, /assets/img/oeffy-key.webp 1200w" sizes="(max-width: 1024px) 94vw, (max-width: 1800px) 47vw, 790px">
           <div class="tile-tags"><span class="chip chip--accent">Platform concept</span><span class="chip">Media</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">Öffy</h3>
           <p class="tile-desc">A personal platform for public media – with Europe’s second-largest public broadcaster.</p>
         </a>
-        <a class="tile" href="/pacata/">
-          <img class="tile-img" src="/assets/img/pacata-key.webp" alt="Illustration: a passenger reads on a phone in a car, while dots at the edge of the phone’s screen move with the ride" loading="lazy" width="1600" height="1000">
-          <div class="tile-tags"><span class="chip chip--accent">Mobile app</span><span class="chip">Travel</span></div>
+        <a class="tile tile--pacata" href="/pacata/">
+          <div class="tile-tags"><span class="chip">Mobile app</span><span class="chip">On Google Play</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
-          <h3 class="tile-title">Pacata</h3>
-          <p class="tile-desc">Our own app for passengers who feel sick reading in the car – 15 techniques based on ideas from motion sickness research.</p>
+          <div class="pacata-lockup">
+            <img class="pacata-icon" src="/assets/img/pacata-icon-large.webp" alt="" loading="lazy" width="400" height="400" srcset="/assets/img/w/pacata-icon-large-280.webp 280w, /assets/img/pacata-icon-large.webp 400w" sizes="132px" style="--ph:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQBQCdASogACAAPpVEmkolo6IhqAqosBKJYwCxDL0Er60YQ1bXtSGv70tJMIG7o8qBddVZAAD+/i8RsrwT9GoNoPOM0yfroyVxYmb/vyRwY0LmX5zYZMvsqgReObwNiQEpEAR/1wB/lRbWa5CSK3DLqXzEdJLUaZp1z+vC4aplVGFzP/53msQpgde0hzsbpaTm5aGzM6hwr4qViv4nSKVMG1QSquXkaWvFfqO9Qv9gRj1aobGXJkH63G6AAA==)">
+            <div>
+              <h3 class="pacata-name">Pacata</h3>
+              <p class="pacata-claim">Read longer in the car, <em>maybe without the nausea.</em></p>
+            </div>
+          </div>
+          <span class="device device--phone pacata-phone"><img src="/assets/img/pacata-screen-dots.webp" alt="" loading="lazy" width="540" height="1170" srcset="/assets/img/w/pacata-screen-dots-280.webp 280w, /assets/img/pacata-screen-dots.webp 540w" sizes="200px" style="--ph:url(data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBgCdASogAEYAPpVEmkolo6IhqakgsBKJZQDIXBDNQCzIqyZg+/Hc/69shc7I1zNf4JAe02c60b/3NLxAAP76G3iqK8Q4y76EByy/o0JAo6BvjNezJWn1+fEh25KjqJEU4RCBLEHXFGmIrq4j1XZTimaXNjmk/6UMIV9yjbIno9qmLKXGojwm5eqB2zA4b1KfdvHtWkViZ3dfGN8yqf6m+PJTLRZj1Lrgsi0+qLrsG8akXP+AouCW+53aMZeNFQ28BgUPaboh217Q+1RMj0SdeE/lzwXzCmoAAA==)"></span>
+          <p class="tile-desc">Our own app for passengers: 15 techniques based on ideas from motion sickness research.</p>
         </a>
         <button class="tile" type="button" data-popup="pop-duplicity" aria-haspopup="dialog">
-          <img class="tile-img" src="/assets/img/duplicity-key.svg" alt="" loading="lazy" width="1600" height="1000">
+          <img class="tile-img" src="/assets/img/duplicity-key.webp" alt="" loading="lazy" width="1600" height="1000" srcset="/assets/img/w/duplicity-key-480.webp 480w, /assets/img/w/duplicity-key-800.webp 800w, /assets/img/w/duplicity-key-1200.webp 1200w, /assets/img/duplicity-key.webp 1600w" sizes="(max-width: 640px) 123vw, (max-width: 1024px) 54vw, (max-width: 1800px) 429px, 521px" style="--ph:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwBACdASogABQAPpU+mEglo6KhMAgAsBKJYwCsACHhiGLx9cXCAJ2ZcL2KMNeAv1AA/vnD/ysRzVtXquYRBru/v8vGjUkTs0fGMLSmtkvHbJXNu82YzB8ida2YH+Ax6iE37wAA)">
           <div class="tile-tags"><span class="chip">Digital twin</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-plus"/></svg></span>
           <span class="tile-title">DupliCity</span>
         </button>
         <button class="tile" type="button" data-popup="pop-galeriaverse" aria-haspopup="dialog">
-          <img class="tile-img" src="/assets/img/galeriaverse.webp" alt="" loading="lazy" width="1200" height="750">
+          <img class="tile-img" src="/assets/img/galeriaverse.webp" alt="" loading="lazy" width="1200" height="750" srcset="/assets/img/w/galeriaverse-480.webp 480w, /assets/img/w/galeriaverse-800.webp 800w, /assets/img/galeriaverse.webp 1200w" sizes="(max-width: 640px) 123vw, (max-width: 1024px) 54vw, (max-width: 1800px) 429px, 521px" style="--ph:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBACdASogABQAPok4lUglI6IhN/qoAKARCWUAsOwhmEDMmr+S04/ZLrd/H9A8CADNmcjyfjmYy0WceKK3rtQKYsyfG9kUXusSMXFTWWzIOpfWMQzosOqyvhKkX+JNU6ab4WpddMoImcEpWOwEIjVngKl9MJZwcH49U9j/VW+gjOo4zilaYML5AAA=)">
           <div class="tile-tags"><span class="chip">Augmented retail</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-plus"/></svg></span>
           <span class="tile-title">GaleriaVerse</span>
         </button>
-        <button class="tile" type="button" data-popup="pop-navistride" aria-haspopup="dialog">
-          <img class="tile-img" src="/assets/img/navistride-key.svg" alt="" loading="lazy" width="1600" height="1000">
+        <button class="tile tile--fill" type="button" data-popup="pop-navistride" aria-haspopup="dialog">
+          <img class="tile-img" src="/assets/img/navistride-key.webp" alt="" loading="lazy" width="1600" height="1000" srcset="/assets/img/w/navistride-key-480.webp 480w, /assets/img/w/navistride-key-800.webp 800w, /assets/img/w/navistride-key-1200.webp 1200w, /assets/img/navistride-key.webp 1600w" sizes="(max-width: 640px) 124vw, (max-width: 1024px) 94vw, (max-width: 1800px) 34vw, 521px" style="--ph:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQBACdASogABQAPpU6mEgloyIhMBgMALASiWUAtsgQ6jKgqkSGNVKlzPinA8miQAD++cTcF3woguqTXseZtkJEa96WorYYX8W0NwHyQVgpgGOjoietnngojtylaEPG0Zw/6l8iLLBSmhYAAAA=)">
           <div class="tile-tags"><span class="chip">Accessibility</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-plus"/></svg></span>
           <span class="tile-title">NaviStride</span>
         </button>
         <a class="tile tile--xl" href="/projects/the-social-engineer/">
-          <img class="tile-img" src="/assets/img/tse-artwork-1-wide.webp" alt="A player in a VR headset infiltrating a virtual office in The Social Engineer" loading="lazy" width="1360" height="1081" style="object-position:50% 15%">
+          <img class="tile-img" src="/assets/img/tse-artwork-1-wide.webp" alt="A player in a VR headset infiltrating a virtual office in The Social Engineer" loading="lazy" width="1360" height="1081" style="--ph:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBACdASogABkAPpU4mkgloyKhMBgMALASiWUAtOgxOlBsCRemJH8PyMcfEBuaYACstP2qqH2GhVO5wzlpYMfMT6bjO9JKoKSCKAd8uzVGS4R5gT28p7wKe8/c3lyh/XkosXekG/EvIxrbSU4cSQzPp47qe/YR3u3YzE2iyagW/FH8w18Hn2HvddvupdLbZwAAAA==);--ph-at:50% 15%;object-position:50% 15%" srcset="/assets/img/w/tse-artwork-1-wide-800.webp 800w, /assets/img/tse-artwork-1-wide.webp 1360w" sizes="(max-width: 640px) 129vw, (max-width: 1024px) 92vw, (max-width: 1800px) 62vw, 1059px">
           <div class="tile-tags"><span class="chip chip--accent">VR Game</span><span class="chip">Serious Games</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">The Social Engineer</h3>
           <p class="tile-desc">An immersive VR game that teaches players to spot social engineering – by playing the attacker.</p>
         </a>
         <a class="tile" href="/workshops/empathy/">
-          <img class="tile-img" src="/assets/img/team-vr.webp" alt="Workshop participant wearing a VR headset" loading="lazy" width="1280" height="720">
+          <img class="tile-img" src="/assets/img/team-vr.webp" alt="Workshop participant wearing a VR headset" loading="lazy" width="1280" height="720" srcset="/assets/img/w/team-vr-480.webp 480w, /assets/img/w/team-vr-800.webp 800w, /assets/img/team-vr.webp 1280w" sizes="(max-width: 640px) 136vw, (max-width: 1024px) 60vw, (max-width: 1800px) 476px, 521px" style="--ph:url(data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADwBQCdASogABIAPpU+mkkloyKhMBgIALASiWMArDLT8+Qj9otnkDoI76WgsbDmga6R0jsZp+hqIAD+5FOHzlplRXcMqT3nGu1bxt4D26JvxoxVhtkg0ZeqslDZUyv58PiKk5WpWGiF5eT0VBE4hAGa/r8yjbybcLGrxl3v0/yyvufOU0x0eTyogmYH107oRN9bzZTNOh1oxZ7bwQR3OvadaLxUmNrn+tyY/F1Vgm6ekgAA)">
           <div class="tile-tags"><span class="chip">Immersive Simulation</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">Empathy Workshop</h3>
         </a>
         <a class="tile" href="https://assetstore.unity.com/publishers/45334" target="_blank" rel="noopener">
-          <img class="tile-img" src="/assets/img/research-assets-key.svg" alt="Illustration: a questionnaire in VR, answered with a controller and exported as a CSV table" loading="lazy" width="1600" height="1000">
+          <img class="tile-img" src="/assets/img/research-assets-key.webp" alt="Illustration: a questionnaire in VR, answered with a controller and exported as a CSV table" loading="lazy" width="1600" height="1000" srcset="/assets/img/w/research-assets-key-480.webp 480w, /assets/img/w/research-assets-key-800.webp 800w, /assets/img/w/research-assets-key-1200.webp 1200w, /assets/img/research-assets-key.webp 1600w" sizes="(max-width: 640px) 124vw, (max-width: 1024px) 54vw, (max-width: 1800px) 34vw, 521px" style="--ph:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwBACdASogABQAPpVAmkklo6IhMBgIALASiWUAv2fAgOjXmqybAHxabCAA/vnBixxt91xvwEQeXBX84S+/nZMzGdJe3kfQFIAnJYRQlCd2Eq45NfWAAA==)">
           <div class="tile-tags"><span class="chip">Unity Asset Store</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg></span>
           <h3 class="tile-title">Unity Research Assets</h3>
         </a>
         <a class="tile tile--wide" href="/projects/fainance-democratized/">
-          <img class="tile-img" src="/assets/img/fainance-key.svg" alt="Illustration: an app card with a price chart and an AI suggestion, next to a watchlist" loading="lazy" width="1600" height="1000">
+          <img class="tile-img" src="/assets/img/fainance-key.webp" alt="Illustration: an app card with a price chart and an AI suggestion, next to a watchlist" loading="lazy" width="1600" height="1000" srcset="/assets/img/w/fainance-key-480.webp 480w, /assets/img/w/fainance-key-800.webp 800w, /assets/img/w/fainance-key-1200.webp 1200w, /assets/img/fainance-key.webp 1600w" sizes="(max-width: 640px) 124vw, (max-width: 1024px) 54vw, (max-width: 1800px) 47vw, 790px" style="--ph:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBQCdASogABQAPpVCnEmlo6KhKAqosBKJZQCsOUAAcbeTrjIamQIV3vhKnIyMwvJcAP75wjGzsRyBjuwZWOPiLUqzeHniVi9Ez9oA5u3D5bipRIp8g9LgAAA=)">
           <div class="tile-tags"><span class="chip">AI in Finance</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">Fainance Democratized</h3>
         </a>
         <a class="tile tile--wide" href="/projects/neon-music-drums/">
-          <img class="tile-img" src="/assets/img/nmd-screen-1.webp" alt="Glowing neon drums in Neon Music Drums" loading="lazy" width="1920" height="1080">
+          <img class="tile-img" src="/assets/img/nmd-screen-1.webp" alt="Glowing neon drums in Neon Music Drums" loading="lazy" width="1920" height="1080" srcset="/assets/img/w/nmd-screen-1-480.webp 480w, /assets/img/w/nmd-screen-1-800.webp 800w, /assets/img/w/nmd-screen-1-1200.webp 1200w, /assets/img/nmd-screen-1.webp 1920w" sizes="(max-width: 640px) 136vw, (max-width: 1024px) 60vw, (max-width: 1800px) 47vw, 790px" style="--ph:url(data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAABwBwCdASogABIAPpU+mUglo6KhMAgAsBKJbACdMoR7WKtsK8rgQYKrqJPogKwAJBoFJieFs9mmaQF/AVYtelxN9xclgAD+7CStEptUnXoCFO/+4+KB/jbAAZcw4ECmF1f3382B/bDIJT0u19CNgeW2DzVl/OkAYJ2etgRRTjOTzib70DWiBE7WUIkl0T4BbJ0NMne44/YYLk7VgRH7w7yfGL2xgIP4SxYQ/3RKyqSRbUTg+1Eg+vuclcgw7GGu9L+6bKGwdBFXB0JrK0doPQDMUecc4Pu3Q6xF/vId73X+BWNAAAA=)">
           <div class="tile-tags"><span class="chip">VR Rhythm Game</span></div>
           <span class="tile-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"/></svg></span>
           <h3 class="tile-title">Neon Music Drums</h3>
@@ -451,7 +457,7 @@
 
       <div class="crew" data-stagger>
         <article class="crew-member" data-ring="outer">
-          <div class="crew-portrait"><img src="/assets/img/team-mark-colley.webp" alt="Portrait of Prof. Dr. Mark Colley" width="411" height="427" loading="lazy"></div>
+          <div class="crew-portrait"><img src="/assets/img/team-mark-colley.webp" alt="Portrait of Prof. Dr. Mark Colley" width="411" height="427" loading="lazy" srcset="/assets/img/w/team-mark-colley-280.webp 280w, /assets/img/team-mark-colley.webp 411w" sizes="(max-width: 640px) 30vw, (max-width: 1024px) 13vw, 144px"></div>
           <span class="crew-role">Human–AI interaction &amp; mobility</span>
           <h3 class="crew-name">Prof. Dr. Mark Colley</h3>
           <div class="crew-body">
@@ -467,7 +473,7 @@
           </div>
         </article>
         <article class="crew-member" data-ring="inner">
-          <div class="crew-portrait"><img src="/assets/img/team-fabian-fischbach.webp" alt="Portrait of Fabian Fischbach" width="133" height="137" loading="lazy"></div>
+          <div class="crew-portrait"><img src="/assets/img/team-fabian-fischbach.webp" alt="Portrait of Fabian Fischbach" width="133" height="137" loading="lazy" sizes="(max-width: 640px) 30vw, (max-width: 1024px) 13vw, 144px"></div>
           <span class="crew-role">Creative technology &amp; prototyping</span>
           <h3 class="crew-name">Fabian Fischbach</h3>
           <div class="crew-body">
@@ -483,7 +489,7 @@
           </div>
         </article>
         <article class="crew-member" data-ring="mid">
-          <div class="crew-portrait"><img src="/assets/img/team-pascal-jansen.webp" alt="Portrait of Dr. Pascal Jansen" width="432" height="432" loading="lazy"></div>
+          <div class="crew-portrait"><img src="/assets/img/team-pascal-jansen.webp" alt="Portrait of Dr. Pascal Jansen" width="432" height="432" loading="lazy" srcset="/assets/img/w/team-pascal-jansen-280.webp 280w, /assets/img/team-pascal-jansen.webp 432w" sizes="(max-width: 640px) 30vw, (max-width: 1024px) 13vw, 144px" style="--ph:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADwBQCdASogACAAPpU8mkmloyIhMBgIALASiWIAtsg0XlMaMMz6qr/NYqcSaEe8fqfHVFYUg3QkoAD+9g1PYAqU0vkFEvXJ4gnNeiF2mCKKZYZIX0W/fEBBuCOjzp6o8/9xhkGE6vjPr3tfBmAM62cJDNXFV02LNEfcO4u+aXOtPC1dbpx4RtwosbSK3Vn8sj7EaqyTU6gi/8li6H5ShCEpK3+sqhNj2MUfu4wNOWD+swzeeIEEHfAA)"></div>
           <span class="crew-role">Adaptive interfaces &amp; AI</span>
           <h3 class="crew-name">Dr. Pascal Jansen</h3>
           <div class="crew-body">
@@ -519,7 +525,7 @@
           <h3 class="aw-name">WDR: Platform of the Future</h3>
           <span class="aw-meta">Deutschland 4.0 Challenge 2023 · Project ‘Öffy’</span>
           <span class="aw-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
-          <span class="aw-thumb"><img src="/assets/img/award-wdr-2023.webp" alt="" width="758" height="720" loading="lazy"></span>
+          <span class="aw-thumb"><img src="/assets/img/award-wdr-2023.webp" alt="" width="758" height="720" loading="lazy" srcset="/assets/img/w/award-wdr-2023-280.webp 280w, /assets/img/award-wdr-2023.webp 758w" sizes="(max-width: 640px) 58px, (max-width: 1024px) 9vw, 91px" style="--ph:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBQCdASogAB4APpU+mkkloyIhMBgIALASiWUAUwAXwgFu3JW8jkBbeM2qc0zMMdLzsquvkAAA/v8SktSLePHOnmgk3s7lE70qf1pwne8lnKe/664Kt2OhV6Y3GW+4OFtYK7Yk1hsdB680y6XdHtb4Zwpbq9RfHru4aKPXloNzB6T4iaV05kMApElAEyezYPqJwc7ZNq91x23YJyAAAA==)"></span>
         </a>
       </li>
       <li class="aw-row reveal" id="award-d40-2022">
@@ -528,7 +534,7 @@
           <h3 class="aw-name">Gothaer: AR meets Insurance</h3>
           <span class="aw-meta">Deutschland 4.0 Challenge 2022 · Project ‘inSURE’</span>
           <span class="aw-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
-          <span class="aw-thumb"><img src="/assets/img/award-gothaer-2022.webp" alt="" width="758" height="839" loading="lazy"></span>
+          <span class="aw-thumb"><img src="/assets/img/award-gothaer-2022.webp" alt="" width="758" height="839" loading="lazy" srcset="/assets/img/w/award-gothaer-2022-280.webp 280w, /assets/img/award-gothaer-2022.webp 758w" sizes="(max-width: 640px) 52px, (max-width: 1024px) 8vw, 78px"></span>
         </a>
       </li>
       <li class="aw-row reveal" id="award-innovate2030-logistics">
@@ -537,7 +543,7 @@
           <h3 class="aw-name">Sustainable Solutions for Future Logistics</h3>
           <span class="aw-meta">Innovate2030 Challenge, set by Europe’s largest engineering and technology group</span>
           <span class="aw-go" aria-hidden="true"></span>
-          <span class="aw-thumb"><img src="/assets/img/award-argus.webp" alt="" width="500" height="500" loading="lazy"></span>
+          <span class="aw-thumb"><img src="/assets/img/award-argus.webp" alt="" width="500" height="500" loading="lazy" srcset="/assets/img/w/award-argus-280.webp 280w, /assets/img/award-argus.webp 500w" sizes="(max-width: 640px) 58px, (max-width: 1024px) 9vw, 86px"></span>
         </div>
       </li>
       <li class="aw-row reveal" id="award-innovate2030-mobility">
@@ -546,7 +552,7 @@
           <h3 class="aw-name">Sustainable Mobility</h3>
           <span class="aw-meta">Innovate2030 Challenge, set by one of Europe’s largest consulting and technology firms</span>
           <span class="aw-go" aria-hidden="true"></span>
-          <span class="aw-thumb"><img src="/assets/img/award-duplicity.webp" alt="" width="500" height="323" loading="lazy"></span>
+          <span class="aw-thumb"><img src="/assets/img/award-duplicity.webp" alt="" width="500" height="323" loading="lazy" sizes="(max-width: 640px) 58px, (max-width: 1024px) 13vw, 133px"></span>
         </div>
       </li>
       <li class="aw-row reveal" id="award-g4c-2022">
@@ -555,7 +561,7 @@
           <h3 class="aw-name">Best Student Game</h3>
           <span class="aw-meta">Games for Change Awards 2022</span>
           <span class="aw-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
-          <span class="aw-thumb"><img src="/assets/img/award-g4c-2022.webp" alt="" width="1200" height="707" loading="lazy"></span>
+          <span class="aw-thumb"><img src="/assets/img/award-g4c-2022.webp" alt="" width="1200" height="707" loading="lazy" srcset="/assets/img/w/award-g4c-2022-280.webp 280w, /assets/img/w/award-g4c-2022-480.webp 480w, /assets/img/w/award-g4c-2022-800.webp 800w, /assets/img/award-g4c-2022.webp 1200w" sizes="(max-width: 640px) 58px, (max-width: 1024px) 14vw, 138px"></span>
         </a>
       </li>
       <li class="aw-row reveal" id="award-xrc-2022">
@@ -564,7 +570,7 @@
           <h3 class="aw-name">Young Talent Award</h3>
           <span class="aw-meta">nextReality.Contest 2022</span>
           <span class="aw-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
-          <span class="aw-thumb"><img src="/assets/img/award-xrc-2022.webp" alt="" width="1200" height="675" loading="lazy"></span>
+          <span class="aw-thumb"><img src="/assets/img/award-xrc-2022.webp" alt="" width="1200" height="675" loading="lazy" srcset="/assets/img/w/award-xrc-2022-280.webp 280w, /assets/img/w/award-xrc-2022-480.webp 480w, /assets/img/w/award-xrc-2022-800.webp 800w, /assets/img/award-xrc-2022.webp 1200w" sizes="(max-width: 640px) 58px, (max-width: 1024px) 14vw, 138px"></span>
         </a>
       </li>
       <li class="aw-row reveal" id="award-dcp-2021">
@@ -573,7 +579,7 @@
           <h3 class="aw-name">Best Prototype</h3>
           <span class="aw-meta">Deutscher Computerspielpreis 2021 · Young Talent Award</span>
           <span class="aw-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
-          <span class="aw-thumb"><img src="/assets/img/award-dcp-2021.webp" alt="" width="846" height="432" loading="lazy"></span>
+          <span class="aw-thumb"><img src="/assets/img/award-dcp-2021.webp" alt="" width="846" height="432" loading="lazy" srcset="/assets/img/w/award-dcp-2021-280.webp 280w, /assets/img/w/award-dcp-2021-480.webp 480w, /assets/img/award-dcp-2021.webp 846w" sizes="(max-width: 640px) 58px, (max-width: 1024px) 14vw, 138px" style="--ph:url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAwBACdASogABAAPpVCm0ilpCKhMAgAsBKJZwATwAT6WLmnKVopWw91iAAA/vz+8Pg+6W1mJJ5xbq6586ljrOrvkqrL5GBfuBV+fWW/Bn7Nxy1RVL8wWcbtfWnZj92UjQxiy580n8XRah+8GmYuzDJ7Ahcgwxt5mogW4aB2nuY/eY+ufNqG+ehw8oJ5NQp/hcDb9QGWuJyb4MLa7pcYQUwyEBSAAA==)"></span>
         </a>
       </li>
       <li class="aw-row reveal" id="award-chiplay-2020">
@@ -582,7 +588,7 @@
           <h3 class="aw-name">Audience Choice Award</h3>
           <span class="aw-meta">CHI PLAY 2020 · Student Game Design Competition</span>
           <span class="aw-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
-          <span class="aw-thumb"><img src="/assets/img/award-chiplay-2020.webp" alt="" width="794" height="561" loading="lazy"></span>
+          <span class="aw-thumb"><img src="/assets/img/award-chiplay-2020.webp" alt="" width="794" height="561" loading="lazy" srcset="/assets/img/w/award-chiplay-2020-280.webp 280w, /assets/img/w/award-chiplay-2020-480.webp 480w, /assets/img/award-chiplay-2020.webp 794w" sizes="(max-width: 640px) 58px, (max-width: 1024px) 12vw, 122px" style="--ph:url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBQCdASogABcAPpE4l0gloyIhMAwAsBIJZwDH5CPt1DFarKFVIOk2dHkEhFF10C4jl6PAAP76TXsplXze8m/FlL5vTidnjteq7earUf9QSeBY9VUJ+mc9DGpMcf2k2EwmykW9gf4SigqbNXXdGdmR6tzi26jv3Ul444BX2quXzbQyO4NoovzZFzzH26c/PQtZIs/ZZ1cwSNvO0fk3OjS6LybaXTAA)"></span>
         </a>
       </li>
     </ol>
@@ -619,7 +625,7 @@
 
   <!-- Pop-ups for the highlights without a page of their own -->
   <dialog class="popup" id="pop-duplicity" aria-labelledby="pop-duplicity-title">
-    <figure class="popup-media"><img src="/assets/img/duplicity-key.svg" alt="Illustration: a city district model with suggested measures – charging points, a restricted lane, a bike lane, and new trees – and the quality-of-life score they raise" width="1600" height="1000" loading="lazy"></figure>
+    <figure class="popup-media"><img src="/assets/img/duplicity-key.webp" alt="Illustration: a city district model with suggested measures – charging points, a restricted lane, a bike lane, and new trees – and the quality-of-life score they raise" width="1600" height="1000" loading="lazy" srcset="/assets/img/w/duplicity-key-480.webp 480w, /assets/img/w/duplicity-key-800.webp 800w, /assets/img/w/duplicity-key-1200.webp 1200w, /assets/img/duplicity-key.webp 1600w" sizes="(max-width: 640px) 95vw, 678px" style="--ph:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwBACdASogABQAPpU+mEglo6KhMAgAsBKJYwCsACHhiGLx9cXCAJ2ZcL2KMNeAv1AA/vnD/ysRzVtXquYRBru/v8vGjUkTs0fGMLSmtkvHbJXNu82YzB8ida2YH+Ax6iE37wAA)"></figure>
     <div class="popup-body">
       <div class="popup-tags"><span class="chip chip--accent">Award winner</span><span class="chip">Digital twin</span><span class="chip">2022</span></div>
       <h2 class="popup-title" id="pop-duplicity-title">DupliCity</h2>
@@ -628,7 +634,7 @@
     <button class="popup-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"/></svg></button>
   </dialog>
   <dialog class="popup" id="pop-galeriaverse" aria-labelledby="pop-galeriaverse-title">
-    <figure class="popup-media"><img src="/assets/img/galeriaverse.webp" alt="GaleriaVerse concept render: a shopper follows an AR arrow through a department store atrium" width="1200" height="750" loading="lazy"></figure>
+    <figure class="popup-media"><img src="/assets/img/galeriaverse.webp" alt="GaleriaVerse concept render: a shopper follows an AR arrow through a department store atrium" width="1200" height="750" loading="lazy" srcset="/assets/img/w/galeriaverse-480.webp 480w, /assets/img/w/galeriaverse-800.webp 800w, /assets/img/galeriaverse.webp 1200w" sizes="(max-width: 640px) 95vw, 678px" style="--ph:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBACdASogABQAPok4lUglI6IhN/qoAKARCWUAsOwhmEDMmr+S04/ZLrd/H9A8CADNmcjyfjmYy0WceKK3rtQKYsyfG9kUXusSMXFTWWzIOpfWMQzosOqyvhKkX+JNU6ab4WpddMoImcEpWOwEIjVngKl9MJZwcH49U9j/VW+gjOo4zilaYML5AAA=)"></figure>
     <div class="popup-body">
       <div class="popup-tags"><span class="chip">Augmented retail</span><span class="chip">2021</span></div>
       <h2 class="popup-title" id="pop-galeriaverse-title">GaleriaVerse</h2>
@@ -637,7 +643,7 @@
     <button class="popup-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"/></svg></button>
   </dialog>
   <dialog class="popup" id="pop-navistride" aria-labelledby="pop-navistride-title">
-    <figure class="popup-media"><img src="/assets/img/navistride-key.svg" alt="Illustration: a runner with a chest harness on a path at dusk; the app scans the path ahead, marks a cone and says “Path bends left”" width="1600" height="1000" loading="lazy"></figure>
+    <figure class="popup-media"><img src="/assets/img/navistride-key.webp" alt="Illustration: a runner with a chest harness on a path at dusk; the app scans the path ahead, marks a cone and says “Path bends left”" width="1600" height="1000" loading="lazy" srcset="/assets/img/w/navistride-key-480.webp 480w, /assets/img/w/navistride-key-800.webp 800w, /assets/img/w/navistride-key-1200.webp 1200w, /assets/img/navistride-key.webp 1600w" sizes="(max-width: 640px) 95vw, 678px" style="--ph:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQBACdASogABQAPpU6mEgloyIhMBgMALASiWUAtsgQ6jKgqkSGNVKlzPinA8miQAD++cTcF3woguqTXseZtkJEa96WorYYX8W0NwHyQVgpgGOjoietnngojtylaEPG0Zw/6l8iLLBSmhYAAAA=)"></figure>
     <div class="popup-body">
       <div class="popup-tags"><span class="chip">Accessibility</span><span class="chip">Mobile app</span><span class="chip">2025</span></div>
       <h2 class="popup-title" id="pop-navistride-title">NaviStride</h2>
@@ -652,7 +658,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" loading="lazy"></a>
+        <a href="/" aria-label="Zefwih – Home"><img src="/assets/img/logo-light.webp" alt="Zefwih" width="640" height="216" srcset="/assets/img/w/logo-light-280.webp 280w, /assets/img/w/logo-light-480.webp 480w, /assets/img/logo-light.webp 640w" sizes="102px" loading="lazy"></a>
         <p>Researchers and developers in human–computer interaction. We consult, prototype, and build products for business, culture, entertainment, and research.</p>
         <div class="icon-links">
           <a class="icon-btn" href="https://www.linkedin.com/company/zefwih" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-linkedin"/></svg></a>
