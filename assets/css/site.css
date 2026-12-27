@@ -3185,8 +3185,8 @@ a.tab { display: inline-flex; align-items: center; }
 .title-row--loop > p { max-width: 40ch; }
 .learn-points { display: grid; gap: 32px; }
 .learn-points .row--static { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-@media (min-width: 1200px) {
-  .learn-points { grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (min-width: 1280px) {
+  .learn-points { grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
   .learn-points > .vloop { order: -1; }
 }
 @media (max-width: 900px) {
@@ -3196,12 +3196,12 @@ a.tab { display: inline-flex; align-items: center; }
   .learn-points > .vloop { justify-self: center; }
 }
 /* Silent video loops. The files are rectangles with a phone drawn into them, so the corners are cut here:
-   12 % of the width for the phones (a little more than drawn, so no light edge shows), 6 % for the small chart. The still image stays until the video runs. */
+   12 % of the width for the phones (a little more than drawn, so no light edge shows), 6 % for the small square one. The still image stays until the video runs. */
 .vloop { position: relative; overflow: hidden; border-radius: 12% / 5.81%; box-shadow: 0 40px 60px -42px rgba(0, 0, 0, 0.6); }
 .vloop > img, .vloop > video { display: block; width: 100%; height: auto; }
 .vloop > video { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; }
 .vloop.is-playing > video { opacity: 1; }
-.vloop--chart { width: 240px; border-radius: 6% / 6.2%; box-shadow: none; }
+.vloop--square { width: min(100%, 300px); border-radius: 6%; box-shadow: none; }
 /* Official store badges. The artwork stays unchanged; Google asks for free space of a quarter of its height (14px) all around. */
 .store-badge { display: inline-flex; border-radius: 7px; }
 .store-badge img { display: block; width: auto; height: 56px; }

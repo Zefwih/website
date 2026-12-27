@@ -34,6 +34,8 @@ Both come from tools/images.json; run tools/images.py after adding an image.
 
 CSS/JS URLs get a ?v=<content hash> so long browser caching stays safe:
 re-run the build after editing assets/css/site.css or assets/js/site.js.
+Files in assets/video/ that a page links with ?v= get theirs the same way, so a
+new video under the same name reaches people who still have the old one stored.
 """
 from __future__ import annotations
 
@@ -194,6 +196,11 @@ def asset_version(rel: str) -> str:
     return hashlib.sha1((ROOT / rel).read_bytes()).hexdigest()[:10]
 
 
+def video_version(m: re.Match) -> str:
+    """The same for a video or its still image: /assets/video/<name>?v=<hash>."""
+    return f"{m[1]}?v={hashlib.sha256((ROOT / m[1].lstrip('/')).read_bytes()).hexdigest()[:8]}"
+
+
 def main() -> None:
     # Optional: `python3 tools/build.py index.html about/index.html` rewrites only those pages
     # (the sitemap is still built from every page).
@@ -252,6 +259,7 @@ def main() -> None:
         new = region("header", hdr, new)
         new = region("footer", ftr, new)
         new = re.sub(r"<img\b[^>]*>", lambda m: fast_image(m[0], images), new)
+        new = re.sub(r"(/assets/video/[\w.-]+)\?v=[0-9a-f]+", video_version, new)
         if only and file.resolve() not in only:
             pass
         elif new != text:
