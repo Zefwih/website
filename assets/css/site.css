@@ -1725,6 +1725,9 @@ textarea.input { min-height: 150px; resize: vertical; }
 .cta-band .bg-grid { z-index: -1; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, #000, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, #000, transparent 75%); }
 .cta-band .btn-group { justify-content: center; }
 .cta-band h2 { max-width: 20ch; margin-inline: auto; }
+@media (max-width: 480px) { /* long labels wrap instead of touching the edge */
+  .cta-band .btn { height: auto; min-height: var(--h); padding-block: 12px; white-space: normal; line-height: 1.25; }
+}
 
 /* ---------- Spec table ---------- */
 .spec { display: grid; gap: 0; margin: 0; }
