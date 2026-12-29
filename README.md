@@ -93,7 +93,7 @@ The pages use root paths (`/assets/…`), so the site only works at the top of a
    - delete the test record `new`
 7. Wait for *DNS check successful* in *Settings → Pages*, then tick **Enforce HTTPS** once offered. If the check still says *in progress* after an hour although the records already resolve (`dig +short zefwih.com`), click **Remove**, enter `zefwih.com` again and **Save**: that restarts the check, and on launch day the certificate followed within a minute. Right after enforcing HTTPS, `http://zefwih.com/` can keep loading without the redirect for up to 10 minutes (GitHub's cache).
 8. Check `https://zefwih.com`, `http://www.zefwih.com` (should end on `https://zefwih.com`), old links, and send a test e-mail to confirm mail still arrives.
-9. To go back, restore the previous records at IONOS: `A` `@` and `A` `www` → `217.160.0.74`, `AAAA` `@` → `2001:8d8:100f:f000::200` (or reconnect the domain to the old hosting package there).
+9. There is no way back to the old web hosting: IONOS now only handles mail and DNS. To undo a bad update, revert its commit and push.
 
 ### Every update
 
@@ -103,10 +103,11 @@ Commit and push to `site-rebuild`; the *Publish site* workflow runs and the chan
 
 `.htaccess` (Apache shared hosting) and `_redirects` (Netlify, Cloudflare Pages) carry the same redirects as real 301s, for a move to another host.
 
-Old URL → new URL:
+Old URL → new URL. Keep these: store pages and search results still use them. Neon Music Drums on Steam links to `/neon-music-drums/`, and the itch.io page links to `games.zefwih.com` (its own small repo, `Zefwih/zefwih-games-redirect`).
 
 | Old | New |
 | --- | --- |
+| /home/ | / |
 | /the-social-engineer/ | /projects/the-social-engineer/ |
 | /neon-music-drums/ | /projects/neon-music-drums/ |
 | /fainance-democratized/ | /projects/fainance-democratized/ |
@@ -115,6 +116,8 @@ Old URL → new URL:
 | /ai-workshop-for-companies/ | /workshops/ai-for-companies/ |
 | /gamification-workshop/ | /workshops/gamification/ |
 | /social-engineering-awareness-training/ | /workshops/social-engineering/ |
+| /stories/logistics/ | /projects/argus/ |
+| games.zefwih.com | /games/ |
 
 ## Contact forms
 
@@ -131,4 +134,4 @@ A hidden honeypot field (`website`) filters simple bots.
 - No analytics, cookies or trackers are included.
 - YouTube videos are click-to-load facades (local thumbnail → `youtube-nocookie.com` embed only after a click).
 - Steam and Google Forms iframes were replaced with plain links.
-- **Legal pages:** the privacy policy describes the site as published on GitHub Pages: no cookies or analytics, YouTube only after a click, accessibility settings in the browser's local storage. Still open since launch: the `TODO(owner)` comments in `privacy-policy/` and `legal-notice/` (the processing agreement with IONOS for email, which the MX records show is hosted there; the GbR's official name; a possible eGbR register entry). Update the policy whenever hosting or embedded services change.
+- **Legal pages:** the privacy policy describes the site as published on GitHub Pages: no cookies or analytics, YouTube only after a click, accessibility settings in the browser's local storage. Update the policy whenever hosting or embedded services change.
